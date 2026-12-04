@@ -9,4 +9,6 @@ export const plugins = defineJuniorPlugins([
 	githubMembershipPlugin(),
 	googleGroupsPlugin(),
 	...googleWorkspacePlugins(),
+	"wpilib-simulator",
+	"wpilog-parser",
 ]);

@@ -25,6 +25,8 @@
 		"envalid": "9.0.0",
 		"google-auth-library": "11.3.4",
 		"h3": "2.0.8",
+		"wpilib-simulator": "1.0.1",
+		"wpilog-parser": "4.5.0",
 		"zod": "4.6.7"
 	},
 	"devDependencies": {

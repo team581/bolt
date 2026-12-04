@@ -31,6 +31,7 @@ Operational context for Team 581's software team.
 - Manage pull requests, issues, issue types, project fields, and GitHub Projects through `gh` and GraphQL.
 - The runtime supplies the GitHub App's Git author and committer identity.
 - Analyze WPILOG files with the `analyze-wpilog` skill.
+- Test and debug robot code in simulation with the `wpilib-simulator` skill.
 - Create and manage scheduled tasks using Junior's core scheduler.
 - Java 21 and Gradle are available in the sandbox.
 - The current robot repository is `/workspace/offseason-2026`.

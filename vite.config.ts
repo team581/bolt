@@ -7,7 +7,7 @@ export default defineConfig({
 	fmt: {
 		useTabs: true,
 		printWidth: 120,
-		ignorePatterns: ["**/*.hbs", "app/skills/analyze-wpilog/SKILL.md", ".agents/skills/**/*", "skills-lock.json"],
+		ignorePatterns: ["**/*.hbs", ".agents/skills/**/*", "skills-lock.json"],
 	},
 	lint: {
 		categories: {
