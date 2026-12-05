@@ -95,7 +95,6 @@ jobs:
       SLACK_BOT_TOKEN: xoxb-ci
       SLACK_SIGNING_SECRET: ci-slack-signing-secret
 
-      BOLT_PREVIOUS_CHECKOUT: ${{ runner.temp }}/bolt-previous
       BOLT_ROLLOUT_DATABASE_URL: postgresql://postgres@127.0.0.1:6412/bolt_junior_rollout
     steps:
       - name: Checkout candidate
@@ -109,9 +108,12 @@ jobs:
       - name: Install the exact previous deployment dependencies
         env:
           PREVIOUS_SHA: ${{ github.event.pull_request.base.sha }}
+          BOLT_PREVIOUS_CHECKOUT: ${{ runner.temp }}/bolt-previous
         run: |
           git worktree add --detach "$BOLT_PREVIOUS_CHECKOUT" "$PREVIOUS_SHA"
           cd "$BOLT_PREVIOUS_CHECKOUT"
           vp install --frozen-lockfile --ignore-scripts
       - name: Test actual old/new entry points against disposable PostgreSQL
+        env:
+          BOLT_PREVIOUS_CHECKOUT: ${{ runner.temp }}/bolt-previous
         run: vp test test/junior-rollout.test.ts
