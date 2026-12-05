@@ -48,7 +48,6 @@ async function archive(r: Runtime, viewer: User, id: string, archived: boolean) 
 	const d = await detail(r, viewer, id);
 	const res = await api(r, viewer, "/" + encodeURIComponent(id) + "/archive", { archived, lastSeenAt: d.lastSeenAt });
 	assert.equal(res.status, 200, await res.clone().text());
-	return (await res.json()) as { lastSeenAt: string; archivedAt?: string | null; childArchivedAt?: string | null };
 }
 async function feed(r: Runtime, viewer: User, status: string) {
 	const res = await api(r, viewer, "?status=" + status);
