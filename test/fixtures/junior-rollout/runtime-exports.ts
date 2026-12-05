@@ -42,21 +42,33 @@ interface RuntimeFunctions {
 	disconnectStateAdapter(): Promise<void>;
 }
 
+function bundleExportEntries(file: string): Array<readonly [string, { file: string; alias: string }]> {
+	const source = readFileSync(file, "utf8");
+	const block = /export \{([^}]+)\};?\s*$/u.exec(source)?.[1];
+	if (block === undefined) return [];
+	return block.split(",").map((part) => {
+		const [name = "", alias] = part.trim().split(" as ");
+		return [name, { file, alias: alias ?? name }] as const;
+	});
+}
+
+function indexRuntimeExports(dist: string) {
+	const exports = new Map<string, { file: string; alias: string }>();
+	const files = readdirSync(dist).filter((name) => name.endsWith(".js"));
+	for (const file of files) {
+		for (const [name, entry] of bundleExportEntries(join(dist, file))) {
+			if (!exports.has(name)) exports.set(name, entry);
+		}
+	}
+	return exports;
+}
+
 /** Load real installed bundle exports, failing when upstream moves an entry point. */
 export function runtime(root: string | undefined) {
 	if (root === undefined) throw new Error("A rollout checkout is required");
 	const require = createRequire(join(root, "package.json"));
 	const dist = dirname(require.resolve("@sentry/junior"));
-	const exports = new Map<string, { file: string; alias: string }>();
-	for (const file of readdirSync(dist).filter((name) => name.endsWith(".js"))) {
-		const source = readFileSync(join(dist, file), "utf8");
-		const block = /export \{([^}]+)\};?\s*$/u.exec(source)?.[1];
-		if (block === undefined) continue;
-		for (const part of block.split(",")) {
-			const [name, alias] = part.trim().split(" as ");
-			if (name !== undefined && !exports.has(name)) exports.set(name, { file: join(dist, file), alias: alias ?? name });
-		}
-	}
+	const exports = indexRuntimeExports(dist);
 	return {
 		dist,
 		require,
