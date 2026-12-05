@@ -4,13 +4,22 @@
 	// - nitro.config.ts: read by the Nitro CLI
 	// - instrument.mjs: loaded via NODE_OPTIONS=--import in package.json scripts
 	// - plugins.ts: passed to juniorNitro as "./plugins" and dynamically imported by server.ts
-	"entry": ["instrument.mjs", "nitro.config.ts", "plugins.ts", "server.ts"],
+	// Rollout fixtures run in separate Node processes to exercise deployment overlap.
+	"entry": [
+		"instrument.mjs",
+		"nitro.config.ts",
+		"plugins.ts",
+		"server.ts",
+		"test/fixtures/junior-rollout/rollout.ts",
+		"test/fixtures/junior-rollout/agent-entry.ts",
+	],
 	// Dependencies used without a direct static import:
 	// - h3: Nitro's HTTP engine, bundled at runtime and pinned via traceDeps in nitro.config.ts
 	// - @sentry/junior-dashboard: dashboard assets served by the juniorNitro module
 	// - railway: CLI/IaC SDK imported by .railway/railway.ts; fallow does not traverse hidden directories
 	// - skills: CLI invoked from node_modules/.bin in .github/workflows/autofix.yml
-	"ignoreDependencies": ["@sentry/junior-dashboard", "h3", "railway", "skills"],
+	// - wpilib-simulator and wpilog-parser: named Junior packages in plugins.ts; provide packaged skills and sandbox CLIs.
+	"ignoreDependencies": ["@sentry/junior-dashboard", "h3", "railway", "skills", "wpilib-simulator", "wpilog-parser"],
 	// Railway IaC lives in a hidden directory that fallow does not traverse.
 	"ignorePatterns": [".railway/**"],
 	// Google and GitHub membership tools are separate integrations imported by module path.

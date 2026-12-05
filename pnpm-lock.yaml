@@ -192,8 +192,9 @@ overrides:
   vitest: 5.1.2
 
 patchedDependencies:
-  '@sentry/junior-plugin-api@0.285.0': 116a7a16129c3cef367dd940c562f3eb4f27e52870a30c1775c7f04a9b781ecf
-  '@sentry/junior@0.285.0': c9c0c9dd45c6b4a4462e583bd3e662854e0346a71ebfc06d9d5c8a092921da97
+  '@sentry/junior-dashboard@0.286.0': 06e40a9c98b1c492b49c3823d66483660e3bf471012f7099fd67c01b2f846ed2
+  '@sentry/junior-plugin-api@0.286.0': 454458695f2187eb4a440bb0296d49512f82e2785b85300bdf63202bd0b9f656
+  '@sentry/junior@0.286.0': a9260f6134a79cb62a6fa6dc006dba53147e5668f9df6a8200f2050fef31187d
 
 importers:
 
@@ -209,14 +210,14 @@ importers:
         specifier: 10.0.19
         version: 10.0.19
       '@sentry/junior':
-        specifier: 0.285.0
-        version: 0.285.0(patch_hash=c9c0c9dd45c6b4a4462e583bd3e662854e0346a71ebfc06d9d5c8a092921da97)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0)
+        specifier: 0.286.0
+        version: 0.286.0(patch_hash=a9260f6134a79cb62a6fa6dc006dba53147e5668f9df6a8200f2050fef31187d)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0)
       '@sentry/junior-dashboard':
-        specifier: 0.285.0
-        version: 0.285.0(@sentry/junior@0.285.0(patch_hash=c9c0c9dd45c6b4a4462e583bd3e662854e0346a71ebfc06d9d5c8a092921da97)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(supports-color@8.1.1)
+        specifier: 0.286.0
+        version: 0.286.0(patch_hash=06e40a9c98b1c492b49c3823d66483660e3bf471012f7099fd67c01b2f846ed2)(@sentry/junior@0.286.0(patch_hash=a9260f6134a79cb62a6fa6dc006dba53147e5668f9df6a8200f2050fef31187d)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(supports-color@8.1.1)
       '@sentry/junior-plugin-api':
-        specifier: 0.285.0
-        version: 0.285.0(patch_hash=116a7a16129c3cef367dd940c562f3eb4f27e52870a30c1775c7f04a9b781ecf)
+        specifier: 0.286.0
+        version: 0.286.0(patch_hash=454458695f2187eb4a440bb0296d49512f82e2785b85300bdf63202bd0b9f656)
       '@slack/socket-mode':
         specifier: 3.2.0
         version: 3.2.0(undici@7.29.0)
@@ -257,6 +258,9 @@ importers:
       nitro:
         specifier: 3.0.260522-beta
         version: 3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0)
+      nock:
+        specifier: 14.0.17
+        version: 14.0.17
       railway:
         specifier: 3.20.3
         version: 3.20.3
@@ -897,6 +901,10 @@ packages:
     resolution: {integrity: sha512-mQ2s0pYYiav+tzCDR05Zptem8Ey2v8s11lri5RKGhTtL4COVCvVCk5vtyRYNT+9L8qSfyOqqefF9UtnW8mC5jA==}
     engines: {node: '>= 20.19.0'}
 
+  '@mswjs/interceptors@0.41.9':
+    resolution: {integrity: sha512-VVPPgHyQ6ShqnrmDWuxjmUIsO9gWyOZFmuOfLd9LfBGQJwZfy0gvv9pbHSJuoFNIYC7ZDX9aoFwowjcdSC4E8w==}
+    engines: {node: '>=18'}
+
   '@neondatabase/serverless@1.1.0':
     resolution: {integrity: sha512-r3ZZhRjEcfEdKIZnoB1RusNgvHuaBRqfCzV4Gi+5A9yUX0S4HTws/ASWqt13wL4y4I+0rqsWGdA2w7EQXHi3+Q==}
     engines: {node: '>=19.0.0'}
@@ -953,6 +961,15 @@ packages:
 
   '@octokit/types@18.0.0':
     resolution: {integrity: sha512-l6bAF43PNxkJp6g+W4PjoUSSkxHomXw2nOum5CTftJz1NlV3vu93NImgOYtLf6CbBUb5j+fiuzW0PPQ5JTSvZA==}
+
+  '@open-draft/deferred-promise@2.2.0':
+    resolution: {integrity: sha512-CecwLWx3rhxVQF6V4bAgPS5t+So2sTbPgAzafKkVizyi7tlwpcFpdFqq+wqF2OwNBmqFuu6tOyouTuxgpMfzmA==}
+
+  '@open-draft/logger@0.3.0':
+    resolution: {integrity: sha512-X2g45fzhxH238HKO4xbSr7+wBS8Fvw6ixhTDuvLd5mqh6bJJCFAPwU9mPDxbcrRtfxv4u5IHCEH77BmxvXmmxQ==}
+
+  '@open-draft/until@2.1.0':
+    resolution: {integrity: sha512-U69T3ItWHvLwGg5eJ0n3I62nWuE6ilHlmz7zM0npLBRvPRd7e6NYmg54vvRtP5mZG7kZqZCFVdsTWo7BPtBujg==}
 
   '@opentelemetry/api@1.9.0':
     resolution: {integrity: sha512-3giAOQvZiH5F9bMlMiv8+GSPMeqg0dbaeo58/0SlA9sxSqZhnUtxzX9/2FzyhS9sWQf5S0GJE0AKBrFqjpeYcg==}
@@ -1719,16 +1736,16 @@ packages:
     resolution: {integrity: sha512-jZqxVHPoUeZ6W7xSlhJdTMuM/GUJLA/K4U9OFmkP+g+TvtXhdwWxeiT23m2Wm5NmTHjaB07jSc05ayuflD8ETw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/junior-dashboard@0.285.0':
-    resolution: {integrity: sha512-K+pXyD+iLDr4EXlB5WR6Q0aKU31gKEviQW5x0/SVmJMaf+zjON3KpoB2vgYZ/6vaTK2w8+D7/YMm/YzG1xq5iA==}
+  '@sentry/junior-dashboard@0.286.0':
+    resolution: {integrity: sha512-c24ifGQIqiPPmDjdeCMfagOBYup03T0HLEFTuIJ96in9UFQ4t2fg/OP09ozBoPjKnOSfarOJMl28luzFpTGwPg==}
     peerDependencies:
-      '@sentry/junior': 0.285.0
+      '@sentry/junior': 0.286.0
 
-  '@sentry/junior-plugin-api@0.285.0':
-    resolution: {integrity: sha512-+lJgfEGRwCBUcVzMcoBADuXGpxc6j6Hzf4lbs9gjonlltyHiueUvuycLoMneHWQ6/TXSbjaboUoMH12PhnhVtA==}
+  '@sentry/junior-plugin-api@0.286.0':
+    resolution: {integrity: sha512-YjCn1efm/J86Q+DezTaO5FCYUNKF7+Au5WddBwZh+/XaognXF5oY+sUYw70gau0b79ZHMMAa1qKkt/Vv+yf03Q==}
 
-  '@sentry/junior@0.285.0':
-    resolution: {integrity: sha512-y8yoy4E0tnC/e9MqH60TWx4k9DfdPAoCbkQ2vggBvze9D/kDMLudqHYqa5C1ZQGBtF5XwUDv+4gA6nfyX70dIg==}
+  '@sentry/junior@0.286.0':
+    resolution: {integrity: sha512-7NN+46CWUQYteIBU8Znv3oeTl6+hczIFoeg38cA9qTC+Tr5hFxhEjQa8NVPOboF7F7/Eqy3XOg14oCKXVOJJCQ==}
     hasBin: true
     peerDependencies:
       bullmq: ^6.5.0
@@ -3504,6 +3521,9 @@ packages:
   json-schema@0.4.0:
     resolution: {integrity: sha512-es94M3nTIfsEPisRafak+HDLfHXnKBhV3vU5eqPcS3flIWqcxJWgXHXiey3YrpaNsanY5ei1VoYEbOzijuq9BA==}
 
+  json-stringify-safe@5.0.1:
+    resolution: {integrity: sha512-ZClg6AaYvamvYEE82d3Iyd3vSSIjQ+odgjaTzRuO3s7toCdFKczob2i0zCh7JE8kWn17yvAWhUVxvqGwUalsRA==}
+
   json-with-bigint@3.5.12:
     resolution: {integrity: sha512-uwbF/wSSuOgC7qqlq27Xp5B6a2MHVug3t0idZdTqu0JnlFvgJuH7ju+KAk/J06C7GfhoYy2gnb9wz2INqcne7w==}
 
@@ -3889,6 +3909,10 @@ packages:
       zephyr-agent:
         optional: true
 
+  nock@14.0.17:
+    resolution: {integrity: sha512-EjRr1weMa4ALQX35AgZTEnP+weJJjlW1KGDiNM2IQC2069YDHas4f4B4UUYR+TTLyKWxJvOz2wObDKQs/LNreA==}
+    engines: {node: '>=18.20.0 <20 || >=20.12.1'}
+
   node-abi@3.96.0:
     resolution: {integrity: sha512-rebQ/lz7i0EkoLzUVSrKRzA69zMkwLp95kKMWoMDkkM00Suxz0D7zEQPwRml5fQum24mj7bPvmlgLAmu2JCiYg==}
     engines: {node: '>=10'}
@@ -4001,6 +4025,9 @@ packages:
     resolution: {integrity: sha512-BgyxMwX3aqjKBbFETQZWaJHI9faQyRzn0+tYCUL32UsnyuDyI2GZo3MtTv+uO+oVQhB4vN/PYAIPpLETDusWWg==}
     engines: {node: '>=22'}
 
+  outvariant@1.4.3:
+    resolution: {integrity: sha512-+Sl2UErvtsoajRDKCE5/dBz4DIvHXQQnAxtQTF04OJxY0+DyZXSo5P5Bb7XYWOh81syohlYL24hbDwxedPUJCA==}
+
   oxc-parser@0.152.0:
     resolution: {integrity: sha512-ZztsZgaCWmPeKYMdoTT5e0oV/oxD1NeLWNR3kAtr/G707cUPYaaozRlVDHLCGnszHJRszN9mJwmPNpqgwloC0A==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -4037,6 +4064,10 @@ packages:
   p-finally@1.0.0:
     resolution: {integrity: sha512-LICb2p9CB7FS+0eR1oqWnHhp0FljGLZCWBE9aix0Uye9W8LTQPwMTYVGWQWIw9RdQiDg4+epXQODwIYJtSJaow==}
     engines: {node: '>=4'}
+
+  p-limit@7.3.3:
+    resolution: {integrity: sha512-SKgVvDU5TNIxQ4r30U75BNLC6a+6GOEjngrk/ysM5+Zu3oJuk1SC5ApzIzY/7PjCEjoVPMWJ0zho/4QUiEB7TQ==}
+    engines: {node: '>=20'}
 
   p-queue@6.6.2:
     resolution: {integrity: sha512-RwFpb72c/BhQLEXIZ5K2e+AhgNVmIejGlTgiB9MzZ0e93GRvqZ7uSi0dvRF7/XIXDeNkra2fNHBxTyPDGySpjQ==}
@@ -4169,6 +4200,10 @@ packages:
   pretty-format@27.5.1:
     resolution: {integrity: sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
+
+  propagate@2.0.1:
+    resolution: {integrity: sha512-vGrhOavPSTz4QVNuBNdcNXePNdNMaO1xj9yBeH1ScQPjk/rhg9sSlCXPhMkFuaNNW/syTvYqsnbIJxMBfRbbag==}
+    engines: {node: '>= 8'}
 
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
@@ -4532,6 +4567,9 @@ packages:
 
   streamx@2.28.0:
     resolution: {integrity: sha512-1Yowhzjf0ivGMrTIkY9hav5TxobO9qIVqUE41fiCGMGgc3CLlf4MY+9AHmZqBWgDTue0fY9zWjYFVyf6Diuobw==}
+
+  strict-event-emitter@0.5.1:
+    resolution: {integrity: sha512-vMgjE/GGEPEFnhFub6pa4FmJBRBVOLpIII2hvCZ8Kzb7K0hlHo7mQv6xYrBvCL2LtAIBwFUK8wvuJgTVSQ5MFQ==}
 
   string_decoder@1.3.0:
     resolution: {integrity: sha512-hkRX8U1WjJFd8LsDJ2yQ/wWWxaopEsABU1XfkM8A+j0+85JAGppt16cr1Whg6KIbb4okU6Mql6BOj+uup/wKeA==}
@@ -4906,6 +4944,10 @@ packages:
     resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
     engines: {node: '>= 14.6'}
     hasBin: true
+
+  yocto-queue@1.2.2:
+    resolution: {integrity: sha512-4LCcse/U2MHZ63HAJVE+v71o7yOdIe4cZ70Wpf8D/IyjDKYQLV5GD46B+hSTjJsvV5PztjvHoU580EftxjDZFQ==}
+    engines: {node: '>=12.20'}
 
   yuku@0.29.0:
     resolution: {integrity: sha512-OH6BnKyiWne+Wl66epz46J1+QfmX1MGu238R/NUsMqsLA06xz2XiaTnFpa93w2y/iT7m39Z3nntSPCbMIH53Iw==}
@@ -5675,6 +5717,15 @@ snapshots:
       prebuild-install: 7.1.3
     optional: true
 
+  '@mswjs/interceptors@0.41.9':
+    dependencies:
+      '@open-draft/deferred-promise': 2.2.0
+      '@open-draft/logger': 0.3.0
+      '@open-draft/until': 2.1.0
+      is-node-process: 1.2.0
+      outvariant: 1.4.3
+      strict-event-emitter: 0.5.1
+
   '@neondatabase/serverless@1.1.0': {}
 
   '@noble/ciphers@2.4.0': {}
@@ -5749,6 +5800,15 @@ snapshots:
   '@octokit/types@18.0.0':
     dependencies:
       '@octokit/openapi-types': 29.0.1
+
+  '@open-draft/deferred-promise@2.2.0': {}
+
+  '@open-draft/logger@0.3.0':
+    dependencies:
+      is-node-process: 1.2.0
+      outvariant: 1.4.3
+
+  '@open-draft/until@2.1.0': {}
 
   '@opentelemetry/api@1.9.0': {}
 
@@ -6207,14 +6267,14 @@ snapshots:
     dependencies:
       '@sentry/core': 11.10.0
 
-  '@sentry/junior-dashboard@0.285.0(@sentry/junior@0.285.0(patch_hash=c9c0c9dd45c6b4a4462e583bd3e662854e0346a71ebfc06d9d5c8a092921da97)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(supports-color@8.1.1)':
+  '@sentry/junior-dashboard@0.286.0(patch_hash=06e40a9c98b1c492b49c3823d66483660e3bf471012f7099fd67c01b2f846ed2)(@sentry/junior@0.286.0(patch_hash=a9260f6134a79cb62a6fa6dc006dba53147e5668f9df6a8200f2050fef31187d)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(supports-color@8.1.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/core': 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       '@sentry/browser': 11.10.0
-      '@sentry/junior': 0.285.0(patch_hash=c9c0c9dd45c6b4a4462e583bd3e662854e0346a71ebfc06d9d5c8a092921da97)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0)
-      '@sentry/junior-plugin-api': 0.285.0(patch_hash=116a7a16129c3cef367dd940c562f3eb4f27e52870a30c1775c7f04a9b781ecf)
+      '@sentry/junior': 0.286.0(patch_hash=a9260f6134a79cb62a6fa6dc006dba53147e5668f9df6a8200f2050fef31187d)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0)
+      '@sentry/junior-plugin-api': 0.286.0(patch_hash=454458695f2187eb4a440bb0296d49512f82e2785b85300bdf63202bd0b9f656)
       '@tanstack/react-query': 5.102.8(react@19.2.8)
       '@tanstack/react-virtual': 3.14.28(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@uidotdev/usehooks': 2.4.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -6242,12 +6302,12 @@ snapshots:
       - redux
       - supports-color
 
-  '@sentry/junior-plugin-api@0.285.0(patch_hash=116a7a16129c3cef367dd940c562f3eb4f27e52870a30c1775c7f04a9b781ecf)':
+  '@sentry/junior-plugin-api@0.286.0(patch_hash=454458695f2187eb4a440bb0296d49512f82e2785b85300bdf63202bd0b9f656)':
     dependencies:
       commander: 14.0.3
       zod: 4.6.7
 
-  '@sentry/junior@0.285.0(patch_hash=c9c0c9dd45c6b4a4462e583bd3e662854e0346a71ebfc06d9d5c8a092921da97)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0)':
+  '@sentry/junior@0.286.0(patch_hash=a9260f6134a79cb62a6fa6dc006dba53147e5668f9df6a8200f2050fef31187d)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(kysely@0.29.5)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redis@5.12.1(@opentelemetry/api@1.9.0))(sql.js@1.14.2)(supports-color@8.1.1)(vitest@5.1.2)(ws@8.23.0)':
     dependencies:
       '@agentclientprotocol/sdk': 1.3.0(zod@4.6.7)
       '@ai-sdk/gateway': 4.0.131(zod@4.6.7)
@@ -6261,7 +6321,7 @@ snapshots:
       '@logtape/logtape': 2.3.2
       '@modelcontextprotocol/sdk': 1.32.0(supports-color@8.1.1)(zod@4.6.7)
       '@neondatabase/serverless': 1.1.0
-      '@sentry/junior-plugin-api': 0.285.0(patch_hash=116a7a16129c3cef367dd940c562f3eb4f27e52870a30c1775c7f04a9b781ecf)
+      '@sentry/junior-plugin-api': 0.286.0(patch_hash=454458695f2187eb4a440bb0296d49512f82e2785b85300bdf63202bd0b9f656)
       '@sentry/nitro': 11.10.0(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0))
       '@sentry/node': 11.10.0
       '@sentry/server-utils': 11.10.0
@@ -6286,6 +6346,7 @@ snapshots:
       just-bash: 3.0.1(supports-color@8.1.1)
       nitro: 3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.0))(dotenv@17.4.2)(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))(jiti@2.7.0)
       node-html-markdown: 2.0.0
+      p-limit: 7.3.3
       pg: 8.23.0
       sharp: 0.35.5(@types/node@26.6.11)
       web-push: 3.6.7(supports-color@8.1.1)
@@ -7922,6 +7983,8 @@ snapshots:
 
   json-schema@0.4.0: {}
 
+  json-stringify-safe@5.0.1: {}
+
   json-with-bigint@3.5.12: {}
 
   jsonlines@0.1.1: {}
@@ -8476,6 +8539,12 @@ snapshots:
       - sqlite3
       - wrangler
 
+  nock@14.0.17:
+    dependencies:
+      '@mswjs/interceptors': 0.41.9
+      json-stringify-safe: 5.0.1
+      propagate: 2.0.1
+
   node-abi@3.96.0:
     dependencies:
       semver: 7.8.5
@@ -8568,6 +8637,8 @@ snapshots:
 
   osc-status@1.0.0: {}
 
+  outvariant@1.4.3: {}
+
   oxc-parser@0.152.0:
     dependencies:
       '@oxc-project/types': 0.152.0
@@ -8641,6 +8712,10 @@ snapshots:
       vite-plus: 1.9.0(@opentelemetry/api@1.9.0)(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.0)
 
   p-finally@1.0.0: {}
+
+  p-limit@7.3.3:
+    dependencies:
+      yocto-queue: 1.2.2
 
   p-queue@6.6.2:
     dependencies:
@@ -8773,6 +8848,8 @@ snapshots:
       ansi-regex: 5.0.1
       ansi-styles: 5.2.0
       react-is: 17.0.2
+
+  propagate@2.0.1: {}
 
   property-information@7.2.0: {}
 
@@ -9251,6 +9328,8 @@ snapshots:
       - bare-abort-controller
       - react-native-b4a
 
+  strict-event-emitter@0.5.1: {}
+
   string_decoder@1.3.0:
     dependencies:
       safe-buffer: 5.2.1
@@ -9685,6 +9764,8 @@ snapshots:
   yaml@2.9.0: {}
 
   yaml@2.9.1: {}
+
+  yocto-queue@1.2.2: {}
 
   yuku@0.29.0:
     optionalDependencies:
