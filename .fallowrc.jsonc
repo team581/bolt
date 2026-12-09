@@ -9,8 +9,8 @@
 	// - h3: Nitro's HTTP engine, bundled at runtime and pinned via traceDeps in nitro.config.ts
 	// - @sentry/junior-dashboard: dashboard assets served by the juniorNitro module
 	// - railway: CLI/IaC SDK imported by .railway/railway.ts; fallow does not traverse hidden directories
-	// - skills: CLI invoked from node_modules/.bin in .github/workflows/autofix.yml
-	"ignoreDependencies": ["@sentry/junior-dashboard", "h3", "railway", "skills"],
+	// - wpilib-simulator and wpilog-parser: skill packages registered by name in plugins.ts
+	"ignoreDependencies": ["@sentry/junior-dashboard", "h3", "railway", "wpilib-simulator", "wpilog-parser"],
 	// Railway IaC lives in a hidden directory that fallow does not traverse.
 	"ignorePatterns": [".railway/**"],
 	// Google and GitHub membership tools are separate integrations imported by module path.
