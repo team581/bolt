@@ -200,8 +200,8 @@ importers:
   .:
     dependencies:
       '@googleapis/cloudidentity':
-        specifier: 29.1.1
-        version: 29.1.1(supports-color@8.1.1)
+        specifier: 29.1.2
+        version: 29.1.2(supports-color@8.1.1)
       '@octokit/auth-app':
         specifier: 8.3.1
         version: 8.3.1
@@ -644,8 +644,8 @@ packages:
       '@modelcontextprotocol/sdk':
         optional: true
 
-  '@googleapis/cloudidentity@29.1.1':
-    resolution: {integrity: sha512-UZ4FlRH8CI6AJrEJQ+azTsUn4HkplJoE+5AelhTxrxpeNxOk/yhlS+SZqEkYvleekgO+tB2Ep2rwqP+JQpFRrQ==}
+  '@googleapis/cloudidentity@29.1.2':
+    resolution: {integrity: sha512-xzwiXFJrDxWRya8/capwezeHI0MLOoAllrRgc1Ltr3vrrwGPHwIYQ0EUd3fg3C9/Vw896tp5hFsz8kYTAG2Hgw==}
     engines: {node: '>=22.0.0'}
 
   '@graphql-typed-document-node/core@3.2.0':
@@ -3266,10 +3266,6 @@ packages:
     resolution: {integrity: sha512-eAmLkjDjAFCVXg7A1unxHsLf961m6y17QFqXqAXGj/gVkKFrEICfStRfwUlGNfeCEjNRa32JEWOUTlYXPyyKvA==}
     engines: {node: '>=14'}
 
-  google-logging-utils@2.0.1:
-    resolution: {integrity: sha512-HMhaQghlOTvbcb3c4T5jmmOMtG3JUF1iOQMezaJXL86CDS+Tm2vHd0IeLFRAx3+ewd+bo9E1HFHoy17X5aJa9A==}
-    engines: {node: '>=22'}
-
   google-logging-utils@2.1.1:
     resolution: {integrity: sha512-jYZOPMaRGS3Hldyudft6bdibW9ZWUKBkMdB2TeSETkV1c2T9TR4zxEWZETHv9xJ8KHr2hgkNLaSa8kcEcwlpeQ==}
     engines: {node: '>=22'}
@@ -5421,7 +5417,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@googleapis/cloudidentity@29.1.1(supports-color@8.1.1)':
+  '@googleapis/cloudidentity@29.1.2(supports-color@8.1.1)':
     dependencies:
       googleapis-common: 9.3.0(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -7673,8 +7669,6 @@ snapshots:
 
   google-logging-utils@1.1.3: {}
 
-  google-logging-utils@2.0.1: {}
-
   google-logging-utils@2.1.1: {}
 
   googleapis-common@9.3.0(supports-color@8.1.1):
@@ -7682,7 +7676,7 @@ snapshots:
       extend: 3.0.2
       gaxios: 7.3.1(supports-color@8.1.1)
       google-auth-library: 11.3.4(supports-color@8.1.1)
-      google-logging-utils: 2.0.1
+      google-logging-utils: 2.1.1
       qs: 6.15.3
       url-template: 2.0.8
     transitivePeerDependencies:
