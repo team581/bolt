@@ -1,5 +1,5 @@
 [tools]
-pitchfork = "2.37.0"
+pitchfork = "2.38.0"
 
 [settings]
 env_file = ".env.local"
