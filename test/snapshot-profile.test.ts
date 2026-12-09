@@ -14,8 +14,8 @@ it("retains the complete profile of Bolt's current production sandbox snapshot",
 		const module = (await import(pathToFileURL(bundle.path).href)) as Record<string, unknown>;
 		expect(module[runtimeName]).toBe("node22");
 		const create = module[createName] as (runtime: string) => { hash: string };
-		// The full dependency/postinstall profile after adding the wpilib-simulator CLI on 2026-12-04.
-		expect(create("node22").hash).toBe("524b73e39bc58dae448a03354fff112af14bb8c7bd32e2ff23fdd4e3108e38ea");
+		// The full dependency/postinstall profile after patching robot sim libraries for glibc 2.34 on 2026-12-09.
+		expect(create("node22").hash).toBe("f6608b3a2093d04b4a63e19f866a5d6d5115084f837e48fd0705a79564e07bba");
 	} finally {
 		vi.unstubAllEnvs();
 	}

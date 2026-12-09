@@ -132,6 +132,66 @@ const warmRepository = [
 	"git clean -ffdX",
 ].join("\n");
 
+// WPILib's and CTRE's Linux sim libraries ask libm for hypot@GLIBC_2.35 and hypotf@GLIBC_2.35, but Amazon
+// Linux 2023 ships glibc 2.34. In Gradle's cached native zips, point that version reference at GLIBC_2.2.5,
+// which every x86-64 glibc has for both functions. Gradle unzips by content, so builds pick up the patched zips.
+const patchSimGlibc = `
+import glob, os, struct, zipfile
+
+def elf_hash(name):
+    h = 0
+    for c in name:
+        h = (h << 4) + c
+        g = h & 0xF0000000
+        h = (h ^ (g >> 24)) & ~g
+    return h
+
+def patch(data):
+    if data[:6] != bytes([0x7F]) + b"ELF" + bytes([2, 1]):
+        return None
+    shoff, = struct.unpack_from("<Q", data, 0x28)
+    shentsize, shnum = struct.unpack_from("<HH", data, 0x3A)
+    sections = [struct.unpack_from("<IIQQQQIIQQ", data, shoff + i * shentsize) for i in range(shnum)]
+    verneed = next((s for s in sections if s[1] == 0x6FFFFFFE), None)
+    if verneed is None:
+        return None
+    strtab, strsize = sections[verneed[6]][4:6]
+    string = lambda offset: bytes(data[strtab + offset : data.index(0, strtab + offset)])
+    target = b"GLIBC_2.2.5"
+    target_offset = data.find(bytes(1) + target + bytes(1), strtab, strtab + strsize) + 1 - strtab
+    changed = False
+    need = verneed[4]
+    while True:
+        _, count, file_name, aux, next_need = struct.unpack_from("<HHIII", data, need)
+        entry = need + aux
+        for _ in range(count):
+            _, flags, other, name, next_aux = struct.unpack_from("<IHHII", data, entry)
+            if string(file_name) == b"libm.so.6" and string(name) == b"GLIBC_2.35":
+                if target_offset <= 0:
+                    raise SystemExit("no GLIBC_2.2.5 string to point hypot at")
+                struct.pack_into("<IHHII", data, entry, elf_hash(target), flags, other, target_offset, next_aux)
+                changed = True
+            entry += next_aux
+        if not next_need:
+            break
+        need += next_need
+    return bytes(data) if changed else None
+
+zips = glob.glob(os.path.expanduser("~/.gradle/caches/modules-2/files-2.1/*/*/*/*/*-linuxx86-64*.zip"))
+print(f"checking {len(zips)} native zips")
+for path in zips:
+    with zipfile.ZipFile(path) as source:
+        entries = [(info, source.read(info)) for info in source.infolist()]
+    patched = [(info, patch(bytearray(data)) if ".so" in info.filename else None) for info, data in entries]
+    if not any(data for _, data in patched):
+        continue
+    with zipfile.ZipFile(path + ".tmp", "w") as target:
+        for (info, original), (_, data) in zip(entries, patched):
+            target.writestr(info, data or original)
+    os.replace(path + ".tmp", path)
+    print(f"patched {path}")
+`;
+
 export function boltRuntimePlugin() {
 	return defineJuniorPlugin({
 		hooks: {
@@ -154,6 +214,7 @@ export function boltRuntimePlugin() {
 				{ args: ["-c", installOwlet], cmd: "sh", sudo: true },
 				{ args: ["add", "--global", "wpilog-parser", "wpilib-simulator"], cmd: "pnpm" },
 				{ args: ["-c", warmRepository], cmd: "sh" },
+				{ args: ["-I", "-c", patchSimGlibc], cmd: "python3" },
 			],
 		},
 	});
