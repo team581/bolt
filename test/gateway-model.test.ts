@@ -31,6 +31,8 @@ describe("Bolt's gateway model", () => {
 			baseUrl: "https://ai-gateway.vercel.sh",
 			reasoning: true,
 			input: ["text", "image"],
+			// Kimi's thinking blocks are unsigned; without this, pi-ai replays them as visible text.
+			compat: { allowEmptySignature: true },
 			cost: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2 },
 			contextWindow: 1048576,
 			maxTokens: 1048576,

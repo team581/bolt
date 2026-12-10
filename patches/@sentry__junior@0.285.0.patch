@@ -67,7 +67,7 @@ diff --git a/dist/app.js b/dist/app.js
 diff --git a/dist/client-DDbBucBw.js b/dist/client-DDbBucBw.js
 --- a/dist/client-DDbBucBw.js
 +++ b/dist/client-DDbBucBw.js
-@@ -305,6 +305,23 @@
+@@ -305,6 +305,24 @@
  const GATEWAY_PROVIDER = "vercel-ai-gateway";
  const GATEWAY_BASE_URL = "https://ai-gateway.vercel.sh";
  const GATEWAY_MODEL_OVERRIDES = {
@@ -79,6 +79,7 @@ diff --git a/dist/client-DDbBucBw.js b/dist/client-DDbBucBw.js
 +		baseUrl: GATEWAY_BASE_URL,
 +		reasoning: true,
 +		input: ["text", "image"],
++		compat: { allowEmptySignature: true },
 +		cost: {
 +			input: 2,
 +			output: 10,
