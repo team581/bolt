@@ -6,6 +6,20 @@ import { googleWorkspacePlugins } from "./app/plugins/google-workspace.ts";
 
 export const plugins = defineJuniorPlugins([
 	boltRuntimePlugin(),
+	{
+		manifest: {
+			accounts: {
+				userOAuth: false,
+				// The Junior patch lets DogLog decide which tools the team grant exposes.
+				serviceAccount: { tools: ["*"] },
+			},
+			name: "doglog",
+			displayName: "DogLog Cloud",
+			description:
+				"Find DogLog Cloud runs, download robot logs with file_get, and work with shared dashboards and robot projects",
+			mcp: { transport: "http", url: "https://api.doglog.studio/mcp" },
+		},
+	},
 	githubMembershipPlugin(),
 	googleGroupsPlugin(),
 	...googleWorkspacePlugins(),

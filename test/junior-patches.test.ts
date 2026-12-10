@@ -144,6 +144,35 @@ describe("Junior's dynamic MCP bearer-token patch", () => {
 	});
 });
 
+it("exposes all remote tools for a wildcard service account and keeps named grants scoped", async () => {
+	const { source } = juniorBundle("service-account-B");
+	const policy = bundledSection(source, "function serviceAccountAllows(", "/** Return the plugins whose");
+	const manager = bundledSection(runner.source, "// src/chat/mcp/tool-manager.ts", "// src/chat/tools/sandbox/bash.ts");
+	const McpToolManager = new Script(`${policy}\n${manager}\nMcpToolManager`).runInNewContext({
+		PluginMcpClient: class {
+			listTools() {
+				return ["file_get", "run_list", "run_update"].map((name) => ({ name, inputSchema: { type: "object" } }));
+			}
+		},
+		missingToolAnnotationKeys: () => [],
+	}) as new (
+		plugins: object[],
+		options: object,
+	) => { activateProvider: (name: string) => Promise<boolean>; getActiveToolCatalog: () => { rawName: string }[] };
+
+	for (const [allowed, expected] of [
+		[["*"], ["file_get", "run_list", "run_update"]],
+		[["run_list"], ["run_list"]],
+	] as const) {
+		const client = new McpToolManager(
+			[{ manifest: { name: "doglog", mcp: {}, accounts: { userOAuth: false, serviceAccount: { tools: allowed } } } }],
+			{ serviceAccountProviderFactory: () => ({}) },
+		);
+		await client.activateProvider("doglog");
+		expect(client.getActiveToolCatalog().map(({ rawName }) => rawName)).toEqual(expected);
+	}
+});
+
 describe("Junior's Slack and Dashboard access separation", () => {
 	it("passes the domain allowlist to Dashboard while leaving Slack workspace access open", () => {
 		const { source } = juniorBundle("app.js");

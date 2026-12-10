@@ -91,6 +91,19 @@ diff --git a/dist/client-DDbBucBw.js b/dist/client-DDbBucBw.js
  	"anthropic/claude-opus-5.5": {
  		id: "anthropic/claude-opus-5.5",
  		name: "Claude Opus 5.5",
+diff --git a/dist/service-account-BI5Wgx22.js b/dist/service-account-BI5Wgx22.js
+--- a/dist/service-account-BI5Wgx22.js
++++ b/dist/service-account-BI5Wgx22.js
+@@ -601,7 +601,8 @@
+ */
+ /** Return whether the plugin's service account may serve this request. */
+ function serviceAccountAllows(manifest, request) {
+-	return manifest.accounts?.serviceAccount?.tools.includes(request.tool) ?? false;
++	const tools = manifest.accounts?.serviceAccount?.tools;
++	return tools?.includes("*") === true || tools?.includes(request.tool) === true;
+ }
+ /**
+ * Return whether the plugin uses only its service account.
 diff --git a/dist/turn-session-routing-CGMKrYOj.js b/dist/turn-session-routing-CGMKrYOj.js
 --- a/dist/turn-session-routing-CGMKrYOj.js
 +++ b/dist/turn-session-routing-CGMKrYOj.js

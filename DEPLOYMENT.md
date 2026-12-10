@@ -39,6 +39,11 @@ The `google-groups` plugin uses the Cloud Identity Groups API with Bolt's existi
 
 The Workspace plugins mint read-only tokens and the group plugin mints separate membership-write tokens from the same key. The group tools hardcode the student group and the `MEMBER` role. Coach changes remain manual because Bolt has no trusted mapping of Slack requesters to coach authorization. Junior's normal tool approval review also applies to student writes.
 
+## Connect DogLog Cloud as the team
+
+1. After deploying, open **Admin → Service accounts** in the Bolt Dashboard and select **Connect** next to **DogLog Cloud**.
+2. Sign in to DogLog Studio as a team admin, choose **Everyone on [your team]**, and select **Connect**.
+
 ## Cutover
 
 1. Confirm the Vercel deployment is healthy and `JUNIOR_CONVERSATION_WORK_ENABLED` is not disabled.
