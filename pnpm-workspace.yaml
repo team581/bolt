@@ -25,5 +25,6 @@ minimumReleaseAgeExclude:
   - "@sentry/junior-plugin-api"
   - wpilib-simulator@1.0.1
 patchedDependencies:
-  "@sentry/junior-plugin-api@0.285.0": patches/@sentry__junior-plugin-api@0.285.0.patch
-  "@sentry/junior@0.285.0": patches/@sentry__junior@0.285.0.patch
+  "@sentry/junior-plugin-api@0.286.0": patches/@sentry__junior-plugin-api@0.286.0.patch
+  "@sentry/junior@0.286.0": patches/@sentry__junior@0.286.0.patch
+  "@sentry/junior-dashboard@0.286.0": patches/@sentry__junior-dashboard@0.286.0.patch

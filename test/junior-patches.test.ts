@@ -145,7 +145,7 @@ describe("Junior's dynamic MCP bearer-token patch", () => {
 });
 
 it("exposes all remote tools for a wildcard service account and keeps named grants scoped", async () => {
-	const { source } = juniorBundle("service-account-B");
+	const { source } = juniorBundle("service-account-", "function serviceAccountAllows(");
 	const policy = bundledSection(source, "function serviceAccountAllows(", "/** Return the plugins whose");
 	const manager = bundledSection(runner.source, "// src/chat/mcp/tool-manager.ts", "// src/chat/tools/sandbox/bash.ts");
 	const McpToolManager = new Script(`${policy}\n${manager}\nMcpToolManager`).runInNewContext({
