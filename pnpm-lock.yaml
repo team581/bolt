@@ -227,8 +227,8 @@ importers:
         specifier: 11.4.0
         version: 11.4.0(supports-color@8.1.1)
       h3:
-        specifier: 2.1.0
-        version: 2.1.0(crossws@0.4.12(srvx@0.11.22))(ocache@0.1.5)
+        specifier: 2.1.1
+        version: 2.1.1(crossws@0.4.12(srvx@0.11.22))(ocache@0.1.5)
       wpilib-simulator:
         specifier: 1.0.1
         version: 1.0.1
@@ -3279,8 +3279,8 @@ packages:
     resolution: {integrity: sha512-Chq1s4CY7jmh8gO2qvLIJyfCDIN+EHLFW/9iShnp1z8FjBQMoodWP1kDC36VAMXXIvAjj4ARa7ntfAV2BrjsbA==}
     engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
 
-  h3@2.1.0:
-    resolution: {integrity: sha512-wyJkpg7aRVmuGetgeHUGzhY69EcF1uyhj8PnOrputSrIdWEiwKL5eGz7ZwaiqhyC0BW/0bQ5bsWGsOZssswbiw==}
+  h3@2.1.1:
+    resolution: {integrity: sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -4488,8 +4488,8 @@ packages:
     engines: {node: '>=20.16.0'}
     hasBin: true
 
-  srvx@1.0.9:
-    resolution: {integrity: sha512-F3Wi32GRJltb2BV7lhLlja8ppkQAFjFLWDCyDvQsRv2kmirPZv92Zju5llHtpN8hroj+9DFkY+5vyHc6lnHMDQ==}
+  srvx@1.0.10:
+    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -7683,10 +7683,10 @@ snapshots:
 
   graphql@16.14.2: {}
 
-  h3@2.1.0(crossws@0.4.12(srvx@0.11.22))(ocache@0.1.5):
+  h3@2.1.1(crossws@0.4.12(srvx@0.11.22))(ocache@0.1.5):
     dependencies:
       rou3: 1.0.0
-      srvx: 1.0.9
+      srvx: 1.0.10
     optionalDependencies:
       crossws: 0.4.12(srvx@0.11.22)
       ocache: 0.1.5
@@ -8403,7 +8403,7 @@ snapshots:
       crossws: 0.4.12(srvx@0.11.22)
       db0: 0.3.4(drizzle-orm@0.45.2(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.0)(kysely@0.29.5)(pg@8.23.0)(sql.js@1.14.2))
       env-runner: 0.1.16(@vercel/queue@0.2.1)
-      h3: 2.1.0(crossws@0.4.12(srvx@0.11.22))(ocache@0.1.5)
+      h3: 2.1.1(crossws@0.4.12(srvx@0.11.22))(ocache@0.1.5)
       hookable: 6.1.1
       nf3: 0.3.24
       ocache: 0.1.5
@@ -9178,7 +9178,7 @@ snapshots:
 
   srvx@0.11.22: {}
 
-  srvx@1.0.9: {}
+  srvx@1.0.10: {}
 
   standardwebhooks@1.1.1:
     dependencies:
