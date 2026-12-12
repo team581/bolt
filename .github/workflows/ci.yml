@@ -17,7 +17,7 @@ jobs:
       - name: Checkout git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Run Fallow
-        uses: fallow-rs/fallow@1b963786a9816c2ff87ad6caf9b43ee6d97fb9f2 # v3
+        uses: fallow-rs/fallow@0300a5aee919a1627338fdffd55adc25b9c3e6b7 # v3
 
   build:
     name: Build
