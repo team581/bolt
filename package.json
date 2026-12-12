@@ -33,7 +33,7 @@
 		"@modelcontextprotocol/sdk": "1.32.2",
 		"@sindresorhus/slugify": "4.0.1",
 		"@types/node": "26.6.12",
-		"@vercel/config": "0.15.2",
+		"@vercel/config": "0.15.3",
 		"handlebars": "4.7.10",
 		"nitro": "3.0.260522-beta",
 		"railway": "3.21.0",
