@@ -1,4 +1,5 @@
 import { defineJuniorPlugins } from "@sentry/junior";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { boltRuntimePlugin } from "./app/plugins/bolt-runtime.ts";
 import { githubMembershipPlugin } from "./app/plugins/github-membership.ts";
 import { googleGroupsPlugin } from "./app/plugins/google-groups.ts";
@@ -18,6 +19,16 @@ export const plugins = defineJuniorPlugins([
 			description:
 				"Find DogLog Cloud runs, download robot logs with file_get, and work with shared dashboards and robot projects",
 			mcp: { transport: "http", url: "https://api.doglog.studio/mcp" },
+		},
+	},
+	{
+		// Fetch accepts Bolt's Vercel OIDC token; `mcpAccessToken` comes from the Junior patches in patches/.
+		hooks: { mcpAccessToken: () => getVercelOidcToken() },
+		manifest: {
+			name: "fetch",
+			displayName: "Fetch",
+			description: "Read and make Fetch metrics, and link Fetch runs and side-by-side video reviews",
+			mcp: { transport: "http", url: "https://fetch.frc581.com/api/mcp" },
 		},
 	},
 	githubMembershipPlugin(),

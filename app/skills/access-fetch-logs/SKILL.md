@@ -1,43 +1,17 @@
 ---
 name: access-fetch-logs
-description: Find Team 581 WPILOG files, run metadata, and canvas notes in the Fetch GCS bucket. Use when a user asks about a Fetch-hosted log, match, recording, canvas, survey, metric, or timestamped note.
+description: Answer questions with Fetch's metrics, make Fetch metrics, and link Fetch runs and side-by-side video reviews. Use when a user asks about a metric, an average or trend across runs, a Fetch recording, or wants a run or comparison linked.
 license: MIT
 ---
 
-# Access Fetch logs and canvases
+# Fetch metrics and links
 
-Fetch's read-only GCS bucket is mounted at `/workspace/fetch` in Bolt's Junior sandbox. The mount is restored whenever a persistent sandbox resumes.
+Fetch (https://fetch.frc581.com) computes every metric value. Use its `fetch` tools for numbers and links, and keep finding runs and logs through DogLog Cloud.
 
-## Bucket layout
-
-- `/workspace/fetch/team_0581/logs/*.wpilog` contains Team 581 robot logs.
-- `/workspace/fetch/team_0581/videos/*.mp4` contains field-side recordings, which shouldn't be used for any analysis.
-- `/workspace/fetch/manifests/*.json` indexes both artifact types.
-- `/workspace/fetch/metric-runs/<team>/<season>.json` contains the canvases attached to runs and recordings.
-- `/workspace/fetch/metric-catalogs/<team>/<season>.json` defines the metrics referenced by canvases.
-- `/workspace/fetch/comments/*.json` contains the legacy video-comment records.
-
-Manifest fields include `team`, `type`, `filename`, `path`, `uploaded_at`, and optional run/pairing metadata such as `enable_runs`, `matched_log`, and `pairing`.
-
-## Resolve a request to a log
-
-1. For a match number, search log filenames for its event code. For example, qualification 49 ends in `_Q49.wpilog` and elimination 3 ends in `_E3.wpilog`.
-2. For a video filename or recording time, find its video manifest and use `matched_log` to select the corresponding WPILOG.
-3. If multiple event codes or logs still match, ask one focused question before analyzing anything.
-4. Read the selected WPILOG directly from the mount; it does not need to be copied into `/workspace/uploads`.
-
-Once the log is resolved, use the analyze-wpilog skill for parsing and analysis.
-
-## Read Fetch canvases
-
-- Read the team's `metric-runs` and matching `metric-catalogs` season files directly
-- `runs`: object keyed by run ID. Resolve recordings/logs through `sourceRefs`, `targetKey`, and `snapshot`.
-- Common refs: `<team>|video-name|<filename>`, `<team>|video|<path>`, `<team>|log|<filename>`.
-- `canvases[].content`: authoritative Tiptap document in schema v3; use when order or rich-text structure matters.
-- `canvases[].nodes`: flat compatibility index for compact extraction:
-  - `text`: note text; `@0:12` and `@[1:09]` are video timestamps; annotations may preserve the original author.
-  - `metric`: keep `value`, `expression`, and `evidence`; join `metricId` to the catalog for name, type, choices, and unit.
-  - `comment`: legacy reference; deduplicate against canvas annotations and `/comments` records.
-- `canvases[].purpose == "survey"`: configured metric survey.
-- Date ranges: use canvas/node `updatedAt` or canvas events in `history`, not the run's `createdAt`.
-- Summaries: include text plus metric/survey values; preserve recording/log identity and timestamp; omit empty boundaries and irrelevant test noise.
+- For a question about numbers, look for a metric in `metrics_board` first, then call `metric_values`. Never work out a metric's value from the logs yourself.
+- If no metric fits, find entry names and states with `metric_catalog`, then `metric_save` a new one. It stays on the Metrics page; say so and link it.
+- Make new metrics. Edit an existing one only when explicitly asked. Never delete one. Choose a fitting folder; a new folder name creates it.
+- While `metric_values` says `computing`, wait and ask again. Answer only once it is complete.
+- Dates are Pacific time, weeks run Monday to Sunday, and "past month" means the last 30 days. Always say the range you used.
+- When you mention a run, link it: `run_link` to open runs, `share` for a moment, clip, lock or layout. Both take DogLog video paths, `<log>.wpilog#<take>`, Fetch run IDs and metric row runs.
+- For best vs worst, use `metric_values` with `list` and `per_run`, then `share` both runs side by side with `lock: true`.
