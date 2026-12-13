@@ -252,8 +252,8 @@ importers:
         specifier: 26.6.12
         version: 26.6.12
       '@vercel/config':
-        specifier: 0.15.3
-        version: 0.15.3
+        specifier: 0.16.0
+        version: 0.16.0
       handlebars:
         specifier: 4.7.10
         version: 4.7.10
@@ -2203,8 +2203,8 @@ packages:
     resolution: {integrity: sha512-g9XerViJ/paZujufXYcu5XYI2vU2rtB4sgdpjUHde5RnOkdmpu0ngH46LCFGHoPXO/C+qDPSczIHIRN+8Q2YKQ==}
     engines: {node: '>= 18'}
 
-  '@vercel/config@0.15.3':
-    resolution: {integrity: sha512-nEZ+hzCcjqRaDTrKsYx4EnxXdwtvE4QNfaFuHlBnxKx/LfPM77+cG4TqEfwlNQzflaFzvRSvEW4BT5F71v3Gpw==}
+  '@vercel/config@0.16.0':
+    resolution: {integrity: sha512-fNnyP8D/gLTzugBS4NKSk9NEs6+WQ8EcEyO96C1PSJRIdqHO6mElNLcKyGbOtz6TLjgCwXHBxTyLpB2AgFRpwQ==}
     hasBin: true
 
   '@vercel/functions@3.9.5':
@@ -6762,7 +6762,7 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/config@0.15.3':
+  '@vercel/config@0.16.0':
     dependencies:
       '@vercel/routing-utils': 6.6.2
       pretty-cache-header: 1.0.0
