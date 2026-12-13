@@ -220,6 +220,9 @@ importers:
       '@slack/socket-mode':
         specifier: 3.2.0
         version: 3.2.0(undici@7.29.0)
+      '@vercel/oidc':
+        specifier: 3.8.5
+        version: 3.8.5
       envalid:
         specifier: 9.0.0
         version: 9.0.0

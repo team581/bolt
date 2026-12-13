@@ -22,6 +22,7 @@
 		"@sentry/junior-dashboard": "0.285.0",
 		"@sentry/junior-plugin-api": "0.285.0",
 		"@slack/socket-mode": "3.2.0",
+		"@vercel/oidc": "3.8.5",
 		"envalid": "9.0.0",
 		"google-auth-library": "11.4.0",
 		"h3": "2.1.1",
