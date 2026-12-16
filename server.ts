@@ -1,3 +1,4 @@
+import { identityDomain, pawthAuth } from "./src/pawth.ts";
 import { initSentry } from "@sentry/junior/instrumentation";
 
 initSentry();
@@ -8,11 +9,11 @@ const [{ createApp }, { config }, { plugins }] = await Promise.all([
 	import("./plugins.ts"),
 ]);
 
-const dashboard = config.JUNIOR_BASE_URL === undefined ? {} : { trustedOrigins: [config.JUNIOR_BASE_URL] };
+const baseURL = config.JUNIOR_BASE_URL ?? "http://localhost:3000";
+const dashboard = { baseURL, authRequired: true, auth: pawthAuth(baseURL) };
 
 export default await createApp({
-	// The Junior runtime patch keeps Slack workspace access independent of this Dashboard allowlist.
-	allowedDomains: ["team581.com"],
+	allowedDomains: [identityDomain],
 	dashboard,
 	experimental: { "passive-routing": true },
 	fastModelId: config.BOLT_REPLY_GATE_MODEL_ID,

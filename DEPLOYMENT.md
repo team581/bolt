@@ -20,12 +20,32 @@
    - Generate independent, stable values for `JUNIOR_SECRET` and `CRON_SECRET`.
    - Keep `VERCEL_SANDBOX_KEEPALIVE_MS=0` and `VERCEL_SANDBOX_WORKSPACE_DIR=/workspace`.
    - Reuse the existing bucket-scoped read-only `GCS_SERVICE_ACCOUNT_KEY` and GitHub App credentials.
-   - Configure Dashboard Google OAuth credentials and allow the production origin as an OAuth redirect/trusted origin.
+   - Set `PAWTH_CLIENT_SECRET` to the original secret for Pawth’s `bolt` client.
 5. Deploy. Vercel runs Junior's SQL upgrade against the new database, prepares the sandbox snapshot, and builds Nitro.
 
 Do not point the Slack app at the new deployment until `/health`, Dashboard sign-in, Railway connectivity, queue/cron bindings, Blob storage, and the sandbox snapshot have been verified.
 
-Junior 0.266 normally shares `createApp({ allowedDomains })` between Dashboard and Slack. Bolt's Junior runtime patch keeps Slack open to every verified workspace member, including personal-email profiles, while `allowedDomains: ["team581.com"]` restricts Dashboard sign-in and authenticated APIs. Dashboard users need a Google Workspace account with the `team581.com` hosted domain. Slack webhook signatures and workspace-membership checks remain required; no `users:read.email` scope or Slack app reinstall is needed for this policy. Keep this separation when rebasing the Junior patch. Unset `JUNIOR_DASHBOARD_GOOGLE_DOMAINS` if previously configured: Junior rejects that legacy variable at startup.
+## Dashboard sign-in
+
+Any Team 581 member can sign in through Pawth. Both clients request only `openid` and use the authorization code flow with S256 PKCE.
+
+| Client       | Type         | Callback                                          |
+| ------------ | ------------ | ------------------------------------------------- |
+| `bolt`       | Confidential | `https://bolt.frc581.com/api/auth/callback/pawth` |
+| `bolt-local` | Public       | `http://localhost:3000/api/auth/callback/pawth`   |
+
+Pawth syncs these registrations from its `src/config.ts` on deployment. Bolt ends each session when the ID token expires or the member signs out.
+
+Keep the Junior patch that lets Bolt supply Dashboard authentication. Slack checks request signatures and workspace membership independently.
+
+### Switch existing accounts to Pawth
+
+Junior finds Dashboard users by email. Bolt derives an internal address at `pawth.invalid` from each member’s Pawth issuer and subject. A member who signs in before migration can create a second account.
+
+1. Ask existing Dashboard users to link their original Google accounts in Pawth. Match Junior’s Google subject to Pawth’s Google account ID. Check linked Slack IDs against the same Pawth user. Stop on conflicting matches or an existing destination account.
+2. Back up Junior Postgres and pause Dashboard sign-ins. For each confirmed match, derive the address with the same algorithm as `src/pawth.ts`. Update both primary email fields on the existing user and both email fields on linked identities that use the old verified address. Update the `junior` web identity’s subject to the new address. Preserve all user IDs, identity IDs, Google subjects, and Slack subjects.
+3. Check the links and admin role in the same transaction before committing. Keep unmatched accounts for review. Leave Slack-only accounts unchanged unless you confirm a match.
+4. Deploy Bolt and verify that the admin can open an existing conversation and that a regular member has no admin privileges. If you roll back, restore the original account keys along with the previous deployment.
 
 ## Google student group membership
 

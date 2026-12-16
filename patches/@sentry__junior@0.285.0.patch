@@ -54,6 +54,9 @@ diff --git a/dist/agent-runner-BsWhHe4N.js b/dist/agent-runner-BsWhHe4N.js
 diff --git a/dist/app.js b/dist/app.js
 --- a/dist/app.js
 +++ b/dist/app.js
+@@ -7845,1 +7845,1 @@
+-	const signInAuth = signInConfig ? createSignInAuth(signInConfig) : void 0;
++	const signInAuth = dashboard?.auth;
 @@ -7849,7 +7849,8 @@
  			services: runtimeServiceOverrides
  		}),

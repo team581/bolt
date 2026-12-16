@@ -27,3 +27,8 @@ minimumReleaseAgeExclude:
 patchedDependencies:
   "@sentry/junior-plugin-api@0.285.0": patches/@sentry__junior-plugin-api@0.285.0.patch
   "@sentry/junior@0.285.0": patches/@sentry__junior@0.285.0.patch
+# Nitro imports std-env in its dev worker but lists it as a dev dependency.
+packageExtensions:
+  "nitro@3.0.260522-beta":
+    dependencies:
+      std-env: 4.3.0
