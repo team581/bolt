@@ -244,8 +244,8 @@ importers:
         specifier: 1.0.1
         version: 1.0.1
       wpilog-parser:
-        specifier: 4.7.0
-        version: 4.7.0(commander@14.0.3)
+        specifier: 4.8.0
+        version: 4.8.0(commander@14.0.3)
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -4852,8 +4852,8 @@ packages:
   wpilib-struct@1.1.1:
     resolution: {integrity: sha512-8E3FEJgqp9221XV5UUlx4Gy/ci4o2Hcr/kmC+CiXjcltwg9YACwbKqT7rq7qn75BjHr01oIBWOaeAtRVRYEEcg==}
 
-  wpilog-parser@4.7.0:
-    resolution: {integrity: sha512-pTZ4/YbDV9DI/lR2NbhqQGAb4XnzVaK6QHnj79hacIeJylsV3lRBDkH0AwOU556PFahjPjm6QT9Szxcw1bSH9g==}
+  wpilog-parser@4.8.0:
+    resolution: {integrity: sha512-kEx8gWTO917IFazWwLjd84HaB4JUg5BhgUc4sMDwR0R7JxphMAXteTYhB4Pdb35oTN0CCDy/lnBi5IlMch+uaA==}
     hasBin: true
 
   wrappy@1.0.2:
@@ -4890,6 +4890,10 @@ packages:
   xtend@4.0.2:
     resolution: {integrity: sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ==}
     engines: {node: '>=0.4'}
+
+  xz-decompress@0.2.3:
+    resolution: {integrity: sha512-O8v6HG8T0PrKBcpyWA13GkSYWFvncwzuzcLx5A7++l3HsE3atmoetXjIxrZ/JV/nbvSZ7WS4+3XvREZuVn+rEA==}
+    engines: {node: '>=16'}
 
   yaml@2.9.0:
     resolution: {integrity: sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==}
@@ -9639,7 +9643,7 @@ snapshots:
 
   wpilib-struct@1.1.1: {}
 
-  wpilog-parser@4.7.0(commander@14.0.3):
+  wpilog-parser@4.8.0(commander@14.0.3):
     dependencies:
       '@bomb.sh/tab': 0.0.24(commander@14.0.3)
       '@drizzle-team/brocli': 0.12.1
@@ -9648,6 +9652,7 @@ snapshots:
       osc-status: 1.0.0
       wpilib-protobuf: 1.0.1
       wpilib-struct: 1.1.1
+      xz-decompress: 0.2.3
     transitivePeerDependencies:
       - cac
       - citty
@@ -9673,6 +9678,8 @@ snapshots:
   xml-naming@0.3.0: {}
 
   xtend@4.0.2: {}
+
+  xz-decompress@0.2.3: {}
 
   yaml@2.9.0: {}
 
