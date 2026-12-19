@@ -2,7 +2,7 @@ import { Script } from "node:vm";
 import { expect, it, vi } from "vitest";
 import { bundledSection, juniorBundle } from "./junior-bundle.ts";
 
-const bundle = juniorBundle("turn-session-routing-");
+const bundle = juniorBundle("task-runner-");
 const columnsCode = bundledSection(
 	bundle.source,
 	"function eventAutomationColumns(",
