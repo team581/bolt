@@ -33,7 +33,7 @@
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
-		"@modelcontextprotocol/sdk": "1.32.2",
+		"@modelcontextprotocol/sdk": "1.32.3",
 		"@sindresorhus/slugify": "4.0.1",
 		"@types/node": "26.6.12",
 		"@vercel/config": "0.16.2",
