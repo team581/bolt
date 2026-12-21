@@ -5,8 +5,13 @@ import { dirname, join } from "node:path";
 const require = createRequire(import.meta.url);
 const dist = dirname(require.resolve("@sentry/junior"));
 
-export function juniorBundle(prefix: string): { path: string; source: string } {
-	const matches = readdirSync(dist).filter((name) => name.startsWith(prefix) && name.endsWith(".js"));
+export function juniorBundle(prefix: string, contains?: string): { path: string; source: string } {
+	const matches = readdirSync(dist).filter(
+		(name) =>
+			name.startsWith(prefix) &&
+			name.endsWith(".js") &&
+			(contains === undefined || readFileSync(join(dist, name), "utf8").includes(contains)),
+	);
 	if (matches.length !== 1) throw new Error(`Expected one Junior bundle matching ${prefix}, got ${matches.length}`);
 	const path = join(dist, matches[0]!);
 	return { path, source: readFileSync(path, "utf8") };
