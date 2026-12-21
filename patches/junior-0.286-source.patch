@@ -5176,6 +5176,27 @@ index 4d029749d..74a75788f 100644
  /**
   * SQL: the Review item is not assigned only to other people. It is assigned
   * to this User, to Everyone, or to no one. This is the assignee rule of
+diff --git a/packages/junior/src/chat/sandbox/docker/runtime-image.ts b/packages/junior/src/chat/sandbox/docker/runtime-image.ts
+index 6bc6898cf..8b9d2253c 100644
+--- a/packages/junior/src/chat/sandbox/docker/runtime-image.ts
++++ b/packages/junior/src/chat/sandbox/docker/runtime-image.ts
+@@ -23,6 +23,7 @@ const BASE_IMAGE = { name: "amazonlinux", tag: "2023" };
+ const RUNTIME_REPOSITORY = "junior-sandbox-runtime";
+ /** System packages for each runtime, installed on top of the base image. */
+ const RUNTIME_PACKAGES: Record<string, string[]> = {
++  node22: ["nodejs22", "nodejs22-npm"],
+   node24: ["nodejs24", "nodejs24-npm"],
+ };
+ const COMMON_PACKAGES = [
+diff --git a/packages/junior/src/chat/sandbox/snapshot/runtime.ts b/packages/junior/src/chat/sandbox/snapshot/runtime.ts
+index f1f39ef1a..fc174fce9 100644
+--- a/packages/junior/src/chat/sandbox/snapshot/runtime.ts
++++ b/packages/junior/src/chat/sandbox/snapshot/runtime.ts
+@@ -1,2 +1,2 @@
+-/** Runtime used to build and start reusable Sandbox snapshots. */
+-export const SANDBOX_RUNTIME = "node24";
++/** Bolt retains its existing Node 22 snapshots; Node 24 is a separate rollout. */
++export const SANDBOX_RUNTIME = "node22";
 diff --git a/packages/junior/src/chat/services/mcp-auth-orchestration.ts b/packages/junior/src/chat/services/mcp-auth-orchestration.ts
 index e7c335746..8f353a3f5 100644
 --- a/packages/junior/src/chat/services/mcp-auth-orchestration.ts
@@ -5403,6 +5424,64 @@ index 2db37343d..a867a86ed 100644
        { conversationId: ROOT_ID, kind: "root" },
      ]);
      await expect(readConversationLineage("agent:missing")).resolves.toEqual([]);
+diff --git a/packages/junior/tests/component/misc/sandbox-executor.test.ts b/packages/junior/tests/component/misc/sandbox-executor.test.ts
+index f3f68193b..cf6a3878e 100644
+--- a/packages/junior/tests/component/misc/sandbox-executor.test.ts
++++ b/packages/junior/tests/component/misc/sandbox-executor.test.ts
+@@ -1181,7 +1181,7 @@ describe("createTestSandbox", () => {
+     expect(sandboxGetMock).not.toHaveBeenCalled();
+     expect(sandboxCreateMock).toHaveBeenCalledWith({
+       timeout: 1000 * 60 * 30,
+-      runtime: "node24",
++      runtime: "node22",
+       token: "sandbox-token",
+       teamId: "team_123",
+       projectId: "prj_123",
+@@ -1518,7 +1518,7 @@ describe("createTestSandbox", () => {
+ 
+     expect(getReadyWorkspaceMock).toHaveBeenCalledWith({
+       workspace,
+-      runtime: "node24",
++      runtime: "node22",
+     });
+     expect(resolveMock).not.toHaveBeenCalled();
+     // The Workspace size wins over the app setting.
+@@ -1789,7 +1789,7 @@ describe("createTestSandbox", () => {
+ 
+     expect(sandboxCreateMock).toHaveBeenCalledWith({
+       timeout: 1000 * 60 * 30,
+-      runtime: "node24",
++      runtime: "node22",
+     });
+   });
+ 
+@@ -1805,7 +1805,7 @@ describe("createTestSandbox", () => {
+ 
+     expect(sandboxCreateMock).toHaveBeenCalledWith({
+       timeout: 1000 * 60 * 30,
+-      runtime: "node24",
++      runtime: "node22",
+       resources: { vcpus: 4 },
+     });
+   });
+@@ -3364,7 +3364,7 @@ describe("createTestSandbox", () => {
+     expect(resolveMock).toHaveBeenNthCalledWith(
+       2,
+       expect.objectContaining({
+-        runtime: "node24",
++        runtime: "node22",
+         timeoutMs: 1000 * 60 * 30,
+         forceRebuild: true,
+         staleSnapshotId: "snap_missing",
+@@ -3516,7 +3516,7 @@ describe("createTestSandbox", () => {
+     expect(getReadyWorkspaceMock).toHaveBeenNthCalledWith(
+       2,
+       expect.objectContaining({
+-        runtime: "node24",
++        runtime: "node22",
+         staleSnapshotId: "snap_workspace_missing",
+         workspace: expect.objectContaining({
+           id: "workspace-missing-snapshot",
 diff --git a/packages/junior/tests/integration/agent-invocation-message.test.ts b/packages/junior/tests/integration/agent-invocation-message.test.ts
 index 8e13ac566..ae0080800 100644
 --- a/packages/junior/tests/integration/agent-invocation-message.test.ts
@@ -5922,3 +6001,16 @@ index 02ac3b93d..400baef57 100644
    });
  
    it("keeps the viewer's Pinned order until a pin changes", async () => {
+diff --git a/packages/junior/tests/unit/cli/snapshot-create-cli.test.ts b/packages/junior/tests/unit/cli/snapshot-create-cli.test.ts
+index b21a76063..5304f4f82 100644
+--- a/packages/junior/tests/unit/cli/snapshot-create-cli.test.ts
++++ b/packages/junior/tests/unit/cli/snapshot-create-cli.test.ts
+@@ -55,7 +55,7 @@ describe("snapshot create cli", () => {
+ 
+     expect(resolveMock).toHaveBeenCalledTimes(1);
+     expect(resolveMock).toHaveBeenCalledWith({
+-      runtime: "node24",
++      runtime: "node22",
+       timeoutMs: 10 * 60 * 1000,
+       onProgress: expect.any(Function),
+     });

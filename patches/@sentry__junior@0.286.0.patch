@@ -1,5 +1,5 @@
 diff --git a/dist/agent-runner-DGCwOEyL.js b/dist/agent-runner-DGCwOEyL.js
-index f565700..2f62748 100644
+index f565700..ec686fb 100644
 --- a/dist/agent-runner-DGCwOEyL.js
 +++ b/dist/agent-runner-DGCwOEyL.js
 @@ -1,12 +1,12 @@
@@ -18,6 +18,15 @@ index f565700..2f62748 100644
  import { _ as instructionProvenanceFor, a as KNOWN_CONVERSATION_EVENT_TYPES, g as instructionActors, h as contextProvenance, m as agentInstructionProvenance, r as detectImageMediaType, v as sameActorIdentity } from "./media-B-BpXo41.js";
  import { a as listReferenceFiles } from "./package-discovery-DJhGdS4c.js";
  import { c as fetchWithBoundedOAuthErrorBodies, d as actorLogContext, f as credentialContextForActor, g as credentialUserSubjectId, i as resolvePluginHeaderEnvRefs, l as getOAuthProviderErrorAttributes, s as OAuthProviderError } from "./registry-u-sFYtx_.js";
+@@ -2559,7 +2559,7 @@ function createSandboxRuntime(options) {
+ 	const timeoutMs = options.timeoutMs ?? 18e5;
+ 	const traceContext = options.traceContext ?? {};
+ 	let activeWorkspace = options.workspace;
+-	let dependencyProfileHash = options.sandboxRef?.profileHash ?? hash("node24", activeWorkspace);
++	let dependencyProfileHash = options.sandboxRef?.profileHash ?? hash("node22", activeWorkspace);
+ 	const resolveCommandEnv = options.commandEnv ?? (async () => ({}));
+ 	const withSandboxSpan = (name, op, attributes, callback) => withSpan(name, op, traceContext, callback, attributes);
+ 	/** Drop unavailable live state; keep the durable hint for reacquire. */
 @@ -4791,35 +4791,6 @@ function createBashTool() {
  		}
  	});
@@ -814,7 +823,7 @@ index 714eceb..d3d69b4 100644
  import { G as admitAutomatedTurn, S as EVENT_WAIT_MS, V as postAutomatedTurnLimitNoticeForConversation } from "./session-stop-CGz5DByb.js";
  import { r as appendAndEnqueueInboundMessage } from "./store-D0-8plWp.js";
 diff --git a/dist/projection-CoeMNxJ4.js b/dist/projection-CoeMNxJ4.js
-index e5fb288..e6377e9 100644
+index e5fb288..deb9738 100644
 --- a/dist/projection-CoeMNxJ4.js
 +++ b/dist/projection-CoeMNxJ4.js
 @@ -3,9 +3,9 @@ import { a as completeText, c as resolveGatewayModel, i as completeObject, m as
@@ -881,7 +890,39 @@ index e5fb288..e6377e9 100644
  	};
  }
  /** True when one user pinned this root. Feeds sort these rows first. */
-@@ -8510,13 +8520,6 @@ function reviewItemNeedsUser(userId) {
+@@ -3620,7 +3630,10 @@ const BASE_IMAGE = {
+ };
+ const RUNTIME_REPOSITORY = "junior-sandbox-runtime";
+ /** System packages for each runtime, installed on top of the base image. */
+-const RUNTIME_PACKAGES = { node24: ["nodejs24", "nodejs24-npm"] };
++const RUNTIME_PACKAGES = {
++	node22: ["nodejs22", "nodejs22-npm"],
++	node24: ["nodejs24", "nodejs24-npm"]
++};
+ const COMMON_PACKAGES = [
+ 	"coreutils",
+ 	"diffutils",
+@@ -3745,8 +3758,8 @@ async function ensureRuntimeImage(runtime, signal) {
+ 	}
+ }
+ // src/chat/sandbox/snapshot/runtime.ts
+-/** Runtime used to build and start reusable Sandbox snapshots. */
+-const SANDBOX_RUNTIME = "node24";
++/** Bolt retains its existing Node 22 snapshots; Node 24 is a separate rollout. */
++const SANDBOX_RUNTIME = "node22";
+ // src/chat/sandbox/docker/relay.ts
+ /** Host name of the Docker host as seen from a container. */
+ const RELAY_PROXY_HOST = "host.docker.internal";
+@@ -5103,7 +5116,7 @@ function adaptSession$1(container, options) {
+ // src/chat/sandbox/docker/provider.ts
+ /** Create a sandbox container and return a session for it. */
+ async function createSession(input) {
+-	const image = input.snapshotId ?? await ensureRuntimeImage(input.runtime ?? "node24", input.signal);
++	const image = input.snapshotId ?? await ensureRuntimeImage(input.runtime ?? "node22", input.signal);
+ 	const container = await createContainer({
+ 		name: input.name ?? newSandboxName(),
+ 		image,
+@@ -8510,13 +8523,6 @@ function reviewItemNeedsUser(userId) {
  	return and(eq(juniorReviewItems.status, "open"), eq(juniorReviewItems.kind, "action"), reviewItemAssignedTo(userId));
  }
  /**
@@ -895,7 +936,7 @@ index e5fb288..e6377e9 100644
  * SQL: the Review item is not assigned only to other people. It is assigned
  * to this User, to Everyone, or to no one. This is the assignee rule of
  * `canActOnReviewItem`; keep the two the same.
-@@ -15486,4 +15489,4 @@ async function recordGuardianActionReviewed(args) {
+@@ -15486,4 +15492,4 @@ async function recordGuardianActionReviewed(args) {
  		createdAtMs: Date.now()
  	}]);
  }
