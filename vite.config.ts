@@ -20,7 +20,7 @@ export default defineConfig({
 		options: { typeAware: true, typeCheck: true },
 		overrides: [
 			{
-				files: ["**/*.test.ts", "scripts/**/*.ts", "test/fixtures/junior-rollout/**/*.ts"],
+				files: ["**/*.test.ts", "scripts/**/*.ts"],
 				rules: { "typescript/no-unsafe-type-assertion": "off" },
 			},
 		],

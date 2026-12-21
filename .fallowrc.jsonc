@@ -4,14 +4,7 @@
 	// - nitro.config.ts: read by the Nitro CLI
 	// - instrument.mjs: loaded via NODE_OPTIONS=--import in package.json scripts
 	// - plugins.ts: passed to juniorNitro as "./plugins" and dynamically imported by server.ts
-	"entry": [
-		"instrument.mjs",
-		"nitro.config.ts",
-		"plugins.ts",
-		"server.ts",
-		"test/fixtures/junior-rollout/rollout.ts",
-		"test/fixtures/junior-rollout/agent-entry.ts",
-	],
+	"entry": ["instrument.mjs", "nitro.config.ts", "plugins.ts", "server.ts"],
 	// Dependencies used without a direct static import:
 	// - h3: Nitro's HTTP engine, bundled at runtime and pinned via traceDeps in nitro.config.ts
 	// - @sentry/junior-dashboard: dashboard assets served by the juniorNitro module
