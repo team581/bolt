@@ -261,8 +261,8 @@ importers:
         specifier: 26.6.12
         version: 26.6.12
       '@vercel/config':
-        specifier: 0.16.3
-        version: 0.16.3
+        specifier: 0.16.5
+        version: 0.16.5
       handlebars:
         specifier: 4.7.10
         version: 4.7.10
@@ -2244,8 +2244,8 @@ packages:
     resolution: {integrity: sha512-aHF6cO0yruJlX3qAQ3PvPMmOE089gIeWCMFmfqSXOpFPtBaHkh8Tdf2+k7dFDW8qzjWNpG9i7vFNrsYO2m8ywA==}
     engines: {node: '>= 22'}
 
-  '@vercel/config@0.16.3':
-    resolution: {integrity: sha512-toFd80a3LeRRMGugXCswmGYteWxYdtXrireWJujI/0sK6I1T5JQVCrO8bWIganb3ZXOz3ZT+IIuDXePrz6a21w==}
+  '@vercel/config@0.16.5':
+    resolution: {integrity: sha512-whaeiqJzx1i1pgYVRLtizWa8C2r1t9QMLWR2SphMkp9oDjJzlU6bYVpyR4p9XZq5Axv/t4s0WlzVf0Pthz9ycA==}
     hasBin: true
 
   '@vercel/functions@3.9.5':
@@ -2280,8 +2280,8 @@ packages:
     resolution: {integrity: sha512-18jVWNj/jroyQ+/GM3XFyr1/deFkinosg7RKjovrJbgQRRjusq9Y+pSGOKfpzus6vVRun2mqDlNI82hm5Rwi5Q==}
     engines: {node: '>=20.0.0'}
 
-  '@vercel/routing-utils@6.6.4':
-    resolution: {integrity: sha512-GKyPohh/5NeyM6wmjVpMlpnP8rp9DZkKW4If1k4sZQPt/EMJ5L2IrzWKhKfWBx9pif5ZTwRZMAnX6VfbIHstgQ==}
+  '@vercel/routing-utils@6.6.6':
+    resolution: {integrity: sha512-P5Q2PXLTvdJHb02q+Hrq/r5BrDRMW9vQDiXq1TY2XiPFM3YTLGQeg2VlCaw6cDYRFVvUVTQqWyJQRIYulQsZJA==}
 
   '@vercel/sandbox@2.8.0':
     resolution: {integrity: sha512-1gmIXWgueeBBwBitVl1xqOsYmVv7xr7qX1qXeqwLGZTKGG1SkkpYkDzpWZ8LIDN0PmPGCqE6lvYao3zP8iz5uw==}
@@ -6874,9 +6874,9 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/config@0.16.3':
+  '@vercel/config@0.16.5':
     dependencies:
-      '@vercel/routing-utils': 6.6.4
+      '@vercel/routing-utils': 6.6.6
       pretty-cache-header: 1.0.0
       zod: 4.6.7
 
@@ -6913,7 +6913,7 @@ snapshots:
       mixpart: 0.0.6
       picocolors: 1.1.1
 
-  '@vercel/routing-utils@6.6.4':
+  '@vercel/routing-utils@6.6.6':
     dependencies:
       path-to-regexp: 6.1.0
       path-to-regexp-updated: path-to-regexp@6.3.0
