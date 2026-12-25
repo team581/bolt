@@ -23,7 +23,7 @@
 		"@sentry/junior-plugin-api": "0.286.0",
 		"@slack/socket-mode": "3.2.1",
 		"@vercel/oidc": "6.0.8",
-		"better-auth": "1.7.31",
+		"better-auth": "1.7.32",
 		"envalid": "9.0.0",
 		"google-auth-library": "11.4.1",
 		"h3": "2.1.2",
