@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/config.ts";
 import { juniorBundle } from "./junior-bundle.ts";
 
-const client = juniorBundle("client-");
+const client = juniorBundle("", "function resolveGatewayModel(");
 const exportName = /resolveGatewayModel as (\w+)/u.exec(client.source)?.[1];
 if (exportName === undefined) throw new Error("Junior no longer exports its gateway model resolver");
 const clientModule = (await import(pathToFileURL(client.path).href)) as Record<string, unknown>;

@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { juniorBundle } from "./junior-bundle.ts";
 
 it("keeps unsigned Kimi thinking separate from visible answers when replaying history", async () => {
-	const bundle = juniorBundle("client-");
+	const bundle = juniorBundle("", "function resolveGatewayModel(");
 	const alias = /resolveGatewayModel as (\w+)/u.exec(bundle.source)?.[1];
 	if (alias === undefined) throw new Error("Junior's gateway resolver moved");
 	const client = (await import(pathToFileURL(bundle.path).href)) as Record<string, unknown>;
