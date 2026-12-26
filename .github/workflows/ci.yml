@@ -105,7 +105,7 @@ jobs:
           cache: true
       - name: Install the exact previous deployment dependencies
         env:
-          PREVIOUS_SHA: ${{ github.event.pull_request.base.sha }}
+          PREVIOUS_SHA: a5156b76c7e44e9b32d1381c765ebd99b33de593 # verified deployed baseline
           BOLT_PREVIOUS_CHECKOUT: ${{ runner.temp }}/bolt-previous
         run: |
           git worktree add --detach "$BOLT_PREVIOUS_CHECKOUT" "$PREVIOUS_SHA"

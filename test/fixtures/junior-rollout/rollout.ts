@@ -148,8 +148,9 @@ try {
 					[late],
 				);
 				assert.ok(raw);
-				assert.equal(raw.destination_id, null);
-				assert.equal(raw.location_json, null);
+				// The actual deployed 0.286 baseline already writes child Locations.
+				// Preserve both native populated rows and legacy null rows if encountered.
+				assert.ok(raw.location_json !== null || raw.destination_id === null);
 				const resolved = await ns.get({ conversationId: late });
 				const parent = await ns.get({ conversationId: id });
 				assert.ok(resolved);
@@ -190,14 +191,19 @@ try {
 				kind: "task",
 				nowMs: time,
 			});
-			await q.query("UPDATE junior_conversations SET parent_conversation_id=conversation_id WHERE conversation_id=$1", [
-				"agent:fixture-cycle",
-			]);
+			await q.query(
+				"UPDATE junior_conversations SET parent_conversation_id=conversation_id, destination_id=NULL, location_json=NULL WHERE conversation_id=$1",
+				["agent:fixture-cycle"],
+			);
 			const broken = await ns.get({ conversationId: "agent:fixture-cycle" });
 			assert.equal(broken?.location, undefined);
 			assert.equal(broken?.visibility, undefined);
 			const access = await next.get("readConversationAccessFromSql");
 			const db = (await next.get("getDb"))();
+			const publicAccess = await access(db, [root, privateRoot], outsider);
+			assert.equal(publicAccess.get(root)?.canViewPrivateContent, true);
+			assert.equal(publicAccess.get(privateRoot)?.canViewPrivateContent, false);
+			assert.equal((await access(db, [privateRoot], a)).get(privateRoot)?.canViewPrivateContent, true);
 			const deniedAccess = (await access(db, ["agent:fixture-late-private"], outsider)).get(
 				"agent:fixture-late-private",
 			);
@@ -205,8 +211,51 @@ try {
 			console.log(
 				"PASS actual old/new stores: late public/private children, old/new/old nesting, backfill, existing own Location, cyclic fail-closed, outsider private denial",
 			);
+
+			const participantsBefore = await q.query(
+				"SELECT user_id,root_conversation_id FROM junior_conversation_participants ORDER BY user_id,root_conversation_id",
+			);
+			const rowsBefore = await q.query(
+				"SELECT conversation_id,child_archived_at,archived_at FROM junior_conversations ORDER BY conversation_id",
+			);
+			for (const id of [root, privateRoot]) {
+				const deniedUnsubscribe = await api(next, outsider, "/" + encodeURIComponent(id) + "/subscription", {
+					subscribed: false,
+				});
+				assert.equal(deniedUnsubscribe.status, 404);
+			}
+			const unsubscribe = await api(next, a, "/" + encodeURIComponent(root) + "/subscription", { subscribed: false });
+			assert.equal(unsubscribe.status, 200, await unsubscribe.clone().text());
+			assert.equal((await feed(next, a, "active")).includes(root), false);
+			assert.equal((await feed(next, b, "active")).includes(root), true);
+			const last = await api(next, b, "/" + encodeURIComponent(root) + "/subscription", { subscribed: false });
+			assert.equal(last.status, 200);
+			assert.equal(await isArchived(old, b, root), true);
+			assert.equal((await feed(next, a, "archived")).includes(root), true);
+			assert.deepEqual(
+				await q.query(
+					"SELECT conversation_id,child_archived_at,archived_at FROM junior_conversations ORDER BY conversation_id",
+				),
+				rowsBefore,
+			);
+			assert.equal(await isArchived(old, a, root), true);
+			assert.deepEqual(
+				await q.query(
+					"SELECT user_id,root_conversation_id FROM junior_conversation_participants ORDER BY user_id,root_conversation_id",
+				),
+				participantsBefore,
+			);
+			console.log(
+				"PASS native subscription route: public/private outsider denied, member unsubscribe, other viewer unchanged, old reader, all conversation rows retained",
+			);
 		} else if (mode === "rollback") {
 			await archive(old, a, root, false);
+			const unsub = await q.query(
+				"SELECT unsubscribed_at FROM junior_conversation_participants WHERE user_id=$1 AND root_conversation_id=$2",
+				[a.id, root],
+			);
+			assert.equal(unsub.length, 1);
+			assert.ok(unsub[0]?.unsubscribed_at !== null && unsub[0]?.unsubscribed_at !== undefined);
 			assert.equal(await isArchived(old, a, root), false);
 			await os.createChild({
 				childConversationId: "agent:fixture-rollback",
@@ -218,6 +267,10 @@ try {
 			assert.equal(chain[0]?.visibility, "private");
 			console.log("PASS fresh old process: rollback restore and late private child write/read after 88 migrations");
 		} else if (mode === "reupgrade") {
+			assert.equal((await feed(next, a, "active")).includes(root), false);
+			const sub = await api(next, a, "/" + encodeURIComponent(root) + "/subscription", { subscribed: true });
+			assert.equal(sub.status, 200);
+			assert.equal((await feed(next, a, "active")).includes(root), true);
 			assert.equal(await isArchived(next, a, root), false);
 			assert.equal((await ns.get({ conversationId: "agent:fixture-rollback" }))?.visibility, "private");
 			await archive(next, b, root, true);

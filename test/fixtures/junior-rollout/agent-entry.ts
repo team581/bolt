@@ -53,7 +53,7 @@ try {
 			model.stream,
 		);
 		assert.equal(observed, visibility);
-		assert.ok(delivered.length > 0);
+		assert.equal(delivered.length, 1);
 		assert.notEqual(result, undefined);
 		console.log(
 			"PASS actual executeAgentRun for legacy late " +
