@@ -181,6 +181,93 @@ index ae0789161..e48374a9d 100644
      : (serviceAccount?.operations?.includes(request.operation) ?? false);
  }
  
+diff --git a/packages/junior/src/chat/sandbox/docker/runtime-image.ts b/packages/junior/src/chat/sandbox/docker/runtime-image.ts
+index 26436a7b8..590ff58a7 100644
+--- a/packages/junior/src/chat/sandbox/docker/runtime-image.ts
++++ b/packages/junior/src/chat/sandbox/docker/runtime-image.ts
+@@ -15,59 +15,46 @@ import { DOCKER_SANDBOX_LABEL } from "@/chat/sandbox/docker/settings";
+ import { SANDBOX_WORKSPACE_ROOT } from "@/chat/sandbox/paths";
+ import type { BaseContext } from "@/base-context";
+ 
+-const BASE_IMAGE = { name: "ubuntu", tag: "26.04" };
++const BASE_IMAGE = { name: "amazonlinux", tag: "2023" };
+ const RUNTIME_REPOSITORY = "junior-sandbox-runtime";
+-const NODE_RELEASES: Record<
+-  string,
+-  { version: string; sha256: { x64: string; arm64: string } }
+-> = {
+-  "vercel/sandbox/node:24": {
+-    version: "24.24.0",
+-    sha256: {
+-      x64: "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+-      arm64: "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31",
+-    },
+-  },
++/** System packages for each runtime, installed on top of the base image. */
++const RUNTIME_PACKAGES: Record<string, string[]> = {
++  node22: ["nodejs22", "nodejs22-npm"],
++  node24: ["nodejs24", "nodejs24-npm"],
+ };
+ const COMMON_PACKAGES = [
+-  "ca-certificates",
+-  "curl",
++  "coreutils",
++  "diffutils",
++  "findutils",
+   "git",
+-  "iptables",
++  "gzip",
++  "iptables-nft",
+   "openssl",
+-  "procps",
++  "procps-ng",
++  "shadow-utils",
++  // The egress relay runs `socat`. See `relay.ts`.
+   "socat",
+   "sudo",
++  "tar",
+   "unzip",
+-  "xz-utils",
++  "util-linux",
++  "which",
+ ];
+ 
+ function buildScript(runtime: string): string {
+-  const node = NODE_RELEASES[runtime];
+-  if (!node) {
++  const packages = RUNTIME_PACKAGES[runtime];
++  if (!packages) {
+     throw new Error(`The Docker sandbox provider has no runtime ${runtime}`);
+   }
+-  const archive = `node-v${node.version}-linux-$arch.tar.xz`;
+   return [
+     "set -eu",
+-    "export DEBIAN_FRONTEND=noninteractive",
+-    "apt-get update",
+-    `apt-get install -y --no-install-recommends ${COMMON_PACKAGES.join(" ")}`,
+-    "rm -rf /var/lib/apt/lists/*",
+-    'case "$(uname -m)" in',
+-    `  x86_64) arch=x64; sha256=${node.sha256.x64} ;;`,
+-    `  aarch64) arch=arm64; sha256=${node.sha256.arm64} ;;`,
+-    '  *) echo "unsupported architecture: $(uname -m)" >&2; exit 1 ;;',
+-    "esac",
+-    `curl --fail --location --silent --show-error --output /tmp/node.tar.xz "https://nodejs.org/dist/v${node.version}/${archive}"`,
+-    'echo "$sha256  /tmp/node.tar.xz" | sha256sum -c - >/dev/null',
+-    "tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner",
+-    "rm /tmp/node.tar.xz",
+-    `usermod --home /vercel ${SANDBOX_USER}`,
+-    `mkdir -p ${SANDBOX_WORKSPACE_ROOT}`,
+-    `chown -R ${SANDBOX_USER}:${SANDBOX_USER} /vercel`,
++    `dnf install -y --allowerasing ${[...packages, ...COMMON_PACKAGES].join(" ")}`,
++    "dnf clean all",
++    `useradd --create-home --uid 1000 ${SANDBOX_USER}`,
+     `echo '${SANDBOX_USER} ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/${SANDBOX_USER}`,
+     `chmod 0440 /etc/sudoers.d/${SANDBOX_USER}`,
++    `mkdir -p ${SANDBOX_WORKSPACE_ROOT}`,
++    `chown ${SANDBOX_USER}:${SANDBOX_USER} ${SANDBOX_WORKSPACE_ROOT}`,
+     `mkdir -p -m 1777 ${COMMAND_STATE_DIR}`,
+   ].join("\n");
+ }
 diff --git a/packages/junior/src/chat/sandbox/guest-docker.ts b/packages/junior/src/chat/sandbox/guest-docker.ts
 index b05da59ff..bcd19cc68 100644
 --- a/packages/junior/src/chat/sandbox/guest-docker.ts
@@ -1628,3 +1715,38 @@ index 000000000..5edd3da25
 +    expect(participant?.archivedAt).toBeInstanceOf(Date);
 +  });
 +});
+diff --git a/packages/junior/tests/unit/api/threads/access.test.ts b/packages/junior/tests/unit/api/threads/access.test.ts
+index 6b02af010..dbba9741a 100644
+--- a/packages/junior/tests/unit/api/threads/access.test.ts
++++ b/packages/junior/tests/unit/api/threads/access.test.ts
+@@ -8,6 +8,7 @@ function reach(overrides: Partial<ThreadReach> = {}): ThreadReach {
+   return {
+     rootThreadId: `root:${nextRoot++}`,
+     visibility: "public",
++    tenant: { provider: "slack", providerTenantId: "fixture-team" },
+     ...overrides,
+   };
+ }
+@@ -25,10 +26,10 @@ const scenarios: [
+     true,
+   ],
+   [
+-    "row 2: private target at the same Destination",
++    "private target at the same Destination stays outside the requester tree",
+     reach({ destinationId: "dest:a", visibility: "private" }),
+     reach({ destinationId: "dest:a", visibility: "private" }),
+-    true,
++    false,
+   ],
+   ["row 3: public target from a public requester", reach(), reach(), true],
+   [
+@@ -61,6 +62,9 @@ const scenarios: [
+     reach({ rootThreadId: undefined, visibility: null }),
+     false,
+   ],
++  ["another workspace's public thread", reach(), reach({ tenant: { provider: "slack", providerTenantId: "other-team" } }), false],
++  ["another provider's public thread", reach(), reach({ tenant: { provider: "web", providerTenantId: "fixture-team" } }), false],
++  ["missing requester tenant fails closed", reach({ tenant: undefined }), reach(), false],
+ ];
+ 
+ describe("canAccessConversation", () => {

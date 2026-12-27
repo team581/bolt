@@ -12,7 +12,7 @@ const [{ createApp }, { config }, { plugins }] = await Promise.all([
 const baseURL = config.JUNIOR_BASE_URL ?? "http://localhost:3000";
 const dashboard = { baseURL, authRequired: true, auth: pawthAuth(baseURL) };
 
-export const { app, context } = await createApp({
+const { app, context } = await createApp({
 	allowedDomains: [identityDomain],
 	dashboard,
 	experimental: { "passive-routing": true },
@@ -24,4 +24,5 @@ export const { app, context } = await createApp({
 	sandbox: { vcpus: 2 },
 });
 
+export { context };
 export default app;

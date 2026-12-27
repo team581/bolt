@@ -1,14 +1,14 @@
-diff --git a/dist/admin-DQ9gQ-2c.js b/dist/admin-B8yDWvmX.js
+diff --git a/dist/admin-DQ9gQ-2c.js b/dist/admin-DdR6cYv5.js
 similarity index 92%
 rename from dist/admin-DQ9gQ-2c.js
-rename to dist/admin-B8yDWvmX.js
-index f71e4d7..9fe6ce4 100644
+rename to dist/admin-DdR6cYv5.js
+index f71e4d7..a03b70c 100644
 --- a/dist/admin-DQ9gQ-2c.js
-+++ b/dist/admin-B8yDWvmX.js
++++ b/dist/admin-DdR6cYv5.js
 @@ -1,5 +1,5 @@
 -import { t as withCliAppContext } from "./context-DOiqJFGK.js";
 -import { Hc as listAdminUsersFromSql, Yc as setUserAdminFromSql } from "./channel-access-CT4ocYyK.js";
-+import { t as withCliAppContext } from "./context-BJpMEkYA.js";
++import { t as withCliAppContext } from "./context-CFalO9jo.js";
 +import { Hc as listAdminUsersFromSql, Yc as setUserAdminFromSql } from "./channel-access-ikrnVbrX.js";
  import { CLI_USAGE } from "./cli/run.js";
  // src/cli/admin.ts
@@ -141,7 +141,7 @@ index a521ecc..a8de00f 100644
  export { JUNIOR_VERSION, JuniorApp, JuniorAppOptions, type JuniorAppPaths, type JuniorBuild, type JuniorDashboardOptions, type JuniorPluginInput, type JuniorPluginSet, type JuniorPluginSetOptions, type MemoryOptions, createApp, defineJuniorPlugins };
 \ No newline at end of file
 diff --git a/dist/app.js b/dist/app.js
-index f07005d..04bd89e 100644
+index f07005d..c7219ed 100644
 --- a/dist/app.js
 +++ b/dist/app.js
 @@ -1,33 +1,33 @@
@@ -151,7 +151,7 @@ index f07005d..04bd89e 100644
 -import { Ad as serveArtifactPreview, Ar as reviewItemChange, As as markMessageAuthorTrusted, Au as isPluginInboxItem, Bc as findUserByEmail, Bf as McpAuthorizationRequiredError, Bm as StateAdapterTokenStore, Df as readObjectLinkTypes, Dr as actOnInboxItem, En as getSlackClient, Eo as isInboundMessageSaved, Fd as renderHtmlPage, Ff as createMcpOAuthClientProvider, Fm as readSandboxEgressSignals, Gf as McpToolError, Gr as createEventAppPublisher, Gt as syncInboxItemSlackCards, Hf as McpProviderError, Id as requestHasSameOrigin, Ir as createPluginEventPublisher, Jc as resolveViewerUser, Jn as readThreadTitle, Jt as buildSlackInboxItemModal, Kr as ingestEvent, Kt as findSlackThreadOwnerId, Lc as queueCallback, Ld as refuseUnhookedUpgrades, Lf as getMcpOAuthCallbackPath, Lr as getPluginApiRoutes, Md as handleArtifactSignIn, Mf as publicAddressLookup, Mn as runWithWorkspaceTeamId, Mp as deleteMessageLinks, Nc as createVercelPluginTaskCallback, Nd as readArtifactSession, Nm as createSandboxEgressCredentialToken, Nn as SlackActionError, Oc as turnInputPayloadSchema, Om as isWorkspaceSnapshotNotReadyError, Or as closeInboxItemsAnsweredByReply, Os as getMessageAuthorIdentityId, Pc as createVercelPluginTaskSender, Pd as escapeHtml, Pm as parseSandboxEgressCredentialToken, Qm as SANDBOX_RUNTIME, Qt as parseSlackUserInputSubmission, Qu as slackChannelMessageEvent, Rc as getTurnRequestDeadline, Rf as getMcpOAuthClientMetadataPath, Rl as blockEventAutomation, Rn as resumeThreadDelivery, Rr as getPluginRoutes, Sf as readLiveAnnotations, Sn as verifySlackSignature, Tl as blockScheduledAutomation, Ts as bindMessageAuthorIdentityId, Tu as inboxItemReaderForUser, Uc as readActorIdentity, Um as getOAuthAccountProviders, Ut as createInboxItemShow, Vm as legacyWebActorUserId, Vn as pushThreadInboxItemsNow, Wf as McpServiceAccountToolError, Wp as withThreadMutationLock, Wt as resolveSlackInboxItemCardThreadId, Xs as projectThreadMessages, Xt as parseSlackInboxItemFormTarget, Yf as getMcpProviderErrorAttributes, Yt as parseSlackInboxItemClick, Zu as SLACK_EVENT_NAMESPACE, _i as collectAttachmentUploadGarbage, _l as listPendingDispatchMailboxAppends, _p as getDashboardThreadLink, _u as canAnswerInboxItem, ad as workspaceSnapshotFinishedEvent, ai as renderInboxItemMessage, as as loadTurnAgentHistory, bd as artifactFileKey, bn as slackExternalRefIdSchema, cn as decodeAnnotationRef, dc as findStaleUnpublishedEnds, di as createAndEnqueueThread, dl as getDispatchIdForThread, dm as listedThread, ea as readViewerAutomationEdit, eh as normalizeSandboxEgressTracePropagationDomains, en as sendSlackReply, eo as InboxItemActionError, fc as publishEndedTurns, fl as getDispatchInputMessageId, ft as isExperimentalFeatureEnabled, gc as publishWake, gl as isTerminalDispatchStatus, go as readThreadAutomationRun, gp as getDashboardTaskLink, ii as deliverInboxItemChange, io as readViewerAutomationExecutions, it as joinPublicChannel, iu as searchInboxItems, jd as createArtifactOpenRoute, jf as isPublicAddress, jn as getWorkspaceTeamId, kd as readVisibleArtifactPreview, kr as readInboxItemForUser, ks as isMessageAuthorTrusted, ll as confirmDispatchMailboxAppend, mc as resendUnhandledEnd, mi as threadTurnIdForMessage, mn as postSlackEphemeralMessage, mp as getDashboardSettingsLink, oi as inboxItemInput, on as renderSlackObjectCard, oo as readViewerAutomationSummary, p as readThreadAuthors, pl as getDispatchRecord, pn as openSlackModal, pt as parseSlackThreadId, qm as buildSandboxEgressNetworkPolicy, rp as getMcpStoredOAuthCredentials, rs as turnFailureLabels, sm as createSlackDestination, sn as annotationKeyDigest, to as ViewerTaskNotFoundError, uc as findStaleUnhandledEnds, ui as appendAndEnqueueWebMessage, vl as markDispatchSettled, wi as requestAttachmentDeletion, xi as collectAttachmentGarbage, xn as runWithSlackInstallation, yn as slackEntitySchema, zf as createClientMetadata, zm as createUserTokenStore, zr as getRegistrations } from "./channel-access-CT4ocYyK.js";
 -import { $t as storedMessageJson, At as SubscribedReplyReason, Ct as serializedSlackThreadSchema, Ft as isRetryableSlackPostError, Gt as isTurnReplyMessage, It as saveSkippedSlackMessage, Mt as startProcessingReaction, Nt as stripLeadingBotMention, Pt as getSlackErrorObservabilityAttributes, St as settledTurnReplies, Ut as saveSlackUserNames, W as readCodeChannelThreadId, _t as slackPassiveRouteConsumer, an as automationCardStatus, bt as TurnRepliesPendingError, dn as blockDispatchedAutomation, en as backfillThreadEmbeddings, fn as recordDispatchOutcome, gn as proxyVercelSandboxEgressRequest, gt as interruptsRunningTurn, h as assistantThreadTitleConsumer, hn as isVercelSandboxEgressRequest, ht as holdSubscribedSlackMessage, jt as getSlackThreadStopDecision, kt as stripLeadingSteeringOverride, m as saveSlackTeamDomain, mn as createSandboxProvider, mt as createSlackWebApiStatusSender, on as ingestEventAutomations, pn as notifyAutomationBlocked, sn as createHeartbeatContext, t as createAppContext, tn as createThreadEmbedder, un as enqueueAgentDispatch, vt as appendSlackMessage, x as readTurnSettledMessages, xt as retryWhileRepliesPending, y as slackReceiptTurnEndedConsumer, zt as parseContent } from "./context-XNN2dlA9.js";
 +import { Ad as serveArtifactPreview, Ar as reviewItemChange, As as markMessageAuthorTrusted, Au as isPluginInboxItem, Bc as findUserByEmail, Bf as McpAuthorizationRequiredError, Bm as StateAdapterTokenStore, Df as readObjectLinkTypes, Dr as actOnInboxItem, En as getSlackClient, Eo as isInboundMessageSaved, Fd as renderHtmlPage, Ff as createMcpOAuthClientProvider, Fm as readSandboxEgressSignals, Gf as McpToolError, Gr as createEventAppPublisher, Gt as syncInboxItemSlackCards, Hf as McpProviderError, Id as requestHasSameOrigin, Ir as createPluginEventPublisher, Jc as resolveViewerUser, Jn as readThreadTitle, Jt as buildSlackInboxItemModal, Kr as ingestEvent, Kt as findSlackThreadOwnerId, Lc as queueCallback, Ld as refuseUnhookedUpgrades, Lf as getMcpOAuthCallbackPath, Lr as getPluginApiRoutes, Md as handleArtifactSignIn, Mf as publicAddressLookup, Mn as runWithWorkspaceTeamId, Mp as deleteMessageLinks, Nc as createVercelPluginTaskCallback, Nd as readArtifactSession, Nm as createSandboxEgressCredentialToken, Nn as SlackActionError, Oc as turnInputPayloadSchema, Om as isWorkspaceSnapshotNotReadyError, Or as closeInboxItemsAnsweredByReply, Os as getMessageAuthorIdentityId, Pc as createVercelPluginTaskSender, Pd as escapeHtml, Pm as parseSandboxEgressCredentialToken, Qm as SANDBOX_RUNTIME, Qt as parseSlackUserInputSubmission, Qu as slackChannelMessageEvent, Rc as getTurnRequestDeadline, Rf as getMcpOAuthClientMetadataPath, Rl as blockEventAutomation, Rn as resumeThreadDelivery, Rr as getPluginRoutes, Sf as readLiveAnnotations, Sn as verifySlackSignature, Tl as blockScheduledAutomation, Ts as bindMessageAuthorIdentityId, Tu as inboxItemReaderForUser, Uc as readActorIdentity, Um as getOAuthAccountProviders, Ut as createInboxItemShow, Vm as legacyWebActorUserId, Vn as pushThreadInboxItemsNow, Wf as McpServiceAccountToolError, Wp as withThreadMutationLock, Wt as resolveSlackInboxItemCardThreadId, Xs as projectThreadMessages, Xt as parseSlackInboxItemFormTarget, Yf as getMcpProviderErrorAttributes, Yt as parseSlackInboxItemClick, Zu as SLACK_EVENT_NAMESPACE, _i as collectAttachmentUploadGarbage, _l as listPendingDispatchMailboxAppends, _p as getDashboardThreadLink, _u as canAnswerInboxItem, ad as workspaceSnapshotFinishedEvent, ai as renderInboxItemMessage, as as loadTurnAgentHistory, bd as artifactFileKey, bn as slackExternalRefIdSchema, cn as decodeAnnotationRef, dc as findStaleUnpublishedEnds, di as createAndEnqueueThread, dl as getDispatchIdForThread, dm as listedThread, ea as readViewerAutomationEdit, eh as normalizeSandboxEgressTracePropagationDomains, en as sendSlackReply, eo as InboxItemActionError, fc as publishEndedTurns, fl as getDispatchInputMessageId, ft as isExperimentalFeatureEnabled, gc as publishWake, gl as isTerminalDispatchStatus, go as readThreadAutomationRun, gp as getDashboardTaskLink, ii as deliverInboxItemChange, io as readViewerAutomationExecutions, it as joinPublicChannel, iu as searchInboxItems, jd as createArtifactOpenRoute, jf as isPublicAddress, jn as getWorkspaceTeamId, kd as readVisibleArtifactPreview, kr as readInboxItemForUser, ks as isMessageAuthorTrusted, ll as confirmDispatchMailboxAppend, mc as resendUnhandledEnd, mi as threadTurnIdForMessage, mn as postSlackEphemeralMessage, mp as getDashboardSettingsLink, oi as inboxItemInput, on as renderSlackObjectCard, oo as readViewerAutomationSummary, p as readThreadAuthors, pl as getDispatchRecord, pn as openSlackModal, pt as parseSlackThreadId, qm as buildSandboxEgressNetworkPolicy, rp as getMcpStoredOAuthCredentials, rs as turnFailureLabels, sm as createSlackDestination, sn as annotationKeyDigest, to as ViewerTaskNotFoundError, uc as findStaleUnhandledEnds, ui as appendAndEnqueueWebMessage, vl as markDispatchSettled, wi as requestAttachmentDeletion, xi as collectAttachmentGarbage, xn as runWithSlackInstallation, yn as slackEntitySchema, zf as createClientMetadata, zm as createUserTokenStore, zr as getRegistrations } from "./channel-access-ikrnVbrX.js";
-+import { $t as storedMessageJson, At as SubscribedReplyReason, Ct as serializedSlackThreadSchema, Ft as isRetryableSlackPostError, Gt as isTurnReplyMessage, It as saveSkippedSlackMessage, Mt as startProcessingReaction, Nt as stripLeadingBotMention, Pt as getSlackErrorObservabilityAttributes, St as settledTurnReplies, Ut as saveSlackUserNames, W as readCodeChannelThreadId, _t as slackPassiveRouteConsumer, an as automationCardStatus, bt as TurnRepliesPendingError, dn as blockDispatchedAutomation, en as backfillThreadEmbeddings, fn as recordDispatchOutcome, gn as proxyVercelSandboxEgressRequest, gt as interruptsRunningTurn, h as assistantThreadTitleConsumer, hn as isVercelSandboxEgressRequest, ht as holdSubscribedSlackMessage, jt as getSlackThreadStopDecision, kt as stripLeadingSteeringOverride, m as saveSlackTeamDomain, mn as createSandboxProvider, mt as createSlackWebApiStatusSender, on as ingestEventAutomations, pn as notifyAutomationBlocked, sn as createHeartbeatContext, t as createAppContext, tn as createThreadEmbedder, un as enqueueAgentDispatch, vt as appendSlackMessage, x as readTurnSettledMessages, xt as retryWhileRepliesPending, y as slackReceiptTurnEndedConsumer, zt as parseContent } from "./context-CykOEfTz.js";
++import { $t as storedMessageJson, At as SubscribedReplyReason, Ct as serializedSlackThreadSchema, Ft as isRetryableSlackPostError, Gt as isTurnReplyMessage, It as saveSkippedSlackMessage, Mt as startProcessingReaction, Nt as stripLeadingBotMention, Pt as getSlackErrorObservabilityAttributes, St as settledTurnReplies, Ut as saveSlackUserNames, W as readCodeChannelThreadId, _t as slackPassiveRouteConsumer, an as automationCardStatus, bt as TurnRepliesPendingError, dn as blockDispatchedAutomation, en as backfillThreadEmbeddings, fn as recordDispatchOutcome, gn as proxyVercelSandboxEgressRequest, gt as interruptsRunningTurn, h as assistantThreadTitleConsumer, hn as isVercelSandboxEgressRequest, ht as holdSubscribedSlackMessage, jt as getSlackThreadStopDecision, kt as stripLeadingSteeringOverride, m as saveSlackTeamDomain, mn as createSandboxProvider, mt as createSlackWebApiStatusSender, on as ingestEventAutomations, pn as notifyAutomationBlocked, sn as createHeartbeatContext, t as createAppContext, tn as createThreadEmbedder, un as enqueueAgentDispatch, vt as appendSlackMessage, x as readTurnSettledMessages, xt as retryWhileRepliesPending, y as slackReceiptTurnEndedConsumer, zt as parseContent } from "./context-r15Okq7a.js";
  import { t as isMissingVirtualModule } from "./virtual-module-BjrIMb1H.js";
  import { a as resolveAppPaths, s as withBuiltInSkills } from "./package-discovery-MoDvYfl4.js";
  import { n as validatePluginRegistrations, t as validatePluginEgressCredentialHooks } from "./validation-Cw1tnjp5.js";
@@ -170,7 +170,7 @@ index f07005d..04bd89e 100644
 -import { A as ACP_THREAD_PREFIX, B as processBackgroundCompaction, C as readSlackActionToken, D as publishAppHomeView, E as GET$9, F as ANSWER_TOOL_ENDINGS, H as verifyBackgroundCompactionMessage, I as GLOBAL_GAPS_MAX, L as GLOBAL_GAPS_TTL_MS, M as findExpiredWaits, O as GET$8, P as GET$7, R as THREAD_STATE_TTL_MS, S as processPluginTask, T as withoutSlackActionToken, U as createVercelCacheWarmupCallback, V as createVercelBackgroundCompactionQueue, _ as deliverSlackSignIn, a as turnEndTasksConsumer, b as hasTurnEnded, c as chooseMcpServiceAccount, d as turnWakeConsumer, f as DeliveryRejectedError, g as loadPendingMessageCards, h as removeUnopenableLinks, i as turnEndedConsumer, j as expireWaits, k as getLocationConfigurationService, l as McpToolManager, m as deliveryRetryConsumer, o as createTurnTools, p as DeliveryRetryableError, r as createEngineContext, s as createJwtBearerMcpClientProvider, t as receiveLocalOAuthCredential, u as createGatewayModelClient, v as answerDestinations, w as sealSlackActionToken, x as publishDeliveryRetry, y as findRunAnswerTurn, z as segmentGapsKey } from "./credential-sync-ZULW4Ee0.js";
 -import { m as takeDueTimerWatches } from "./store-Dkf8oYIf.js";
 -import { d as settleStaleWorkingThreads } from "./child-agents-BvBfIZLQ.js";
-+import { A as ACP_THREAD_PREFIX, B as processBackgroundCompaction, C as readSlackActionToken, D as publishAppHomeView, E as GET$9, F as ANSWER_TOOL_ENDINGS, H as verifyBackgroundCompactionMessage, I as GLOBAL_GAPS_MAX, L as GLOBAL_GAPS_TTL_MS, M as findExpiredWaits, O as GET$8, P as GET$7, R as THREAD_STATE_TTL_MS, S as processPluginTask, T as withoutSlackActionToken, U as createVercelCacheWarmupCallback, V as createVercelBackgroundCompactionQueue, _ as deliverSlackSignIn, a as turnEndTasksConsumer, b as hasTurnEnded, c as chooseMcpServiceAccount, d as turnWakeConsumer, f as DeliveryRejectedError, g as loadPendingMessageCards, h as removeUnopenableLinks, i as turnEndedConsumer, j as expireWaits, k as getLocationConfigurationService, l as McpToolManager, m as deliveryRetryConsumer, o as createTurnTools, p as DeliveryRetryableError, r as createEngineContext, s as createJwtBearerMcpClientProvider, t as receiveLocalOAuthCredential, u as createGatewayModelClient, v as answerDestinations, w as sealSlackActionToken, x as publishDeliveryRetry, y as findRunAnswerTurn, z as segmentGapsKey } from "./credential-sync-DE73EY-7.js";
++import { A as ACP_THREAD_PREFIX, B as processBackgroundCompaction, C as readSlackActionToken, D as publishAppHomeView, E as GET$9, F as ANSWER_TOOL_ENDINGS, H as verifyBackgroundCompactionMessage, I as GLOBAL_GAPS_MAX, L as GLOBAL_GAPS_TTL_MS, M as findExpiredWaits, O as GET$8, P as GET$7, R as THREAD_STATE_TTL_MS, S as processPluginTask, T as withoutSlackActionToken, U as createVercelCacheWarmupCallback, V as createVercelBackgroundCompactionQueue, _ as deliverSlackSignIn, a as turnEndTasksConsumer, b as hasTurnEnded, c as chooseMcpServiceAccount, d as turnWakeConsumer, f as DeliveryRejectedError, g as loadPendingMessageCards, h as removeUnopenableLinks, i as turnEndedConsumer, j as expireWaits, k as getLocationConfigurationService, l as McpToolManager, m as deliveryRetryConsumer, o as createTurnTools, p as DeliveryRetryableError, r as createEngineContext, s as createJwtBearerMcpClientProvider, t as receiveLocalOAuthCredential, u as createGatewayModelClient, v as answerDestinations, w as sealSlackActionToken, x as publishDeliveryRetry, y as findRunAnswerTurn, z as segmentGapsKey } from "./credential-sync-DPlcqQzN.js";
 +import { m as takeDueTimerWatches } from "./store-wumArKPd.js";
 +import { d as settleStaleWorkingThreads } from "./child-agents-BnMsngsJ.js";
  import { a as readTurnAnswer, z as createPluginLogger } from "./turn-answer-DhbICEEz.js";
@@ -184,7 +184,7 @@ index f07005d..04bd89e 100644
 +import { a as resolveSlackActingUser, i as unfurlDashboardThreadLinks, n as handleSlackContinueHereClick, o as isSlackWorkspaceMember, s as slackWorkspaceBotId, t as SLACK_CONTINUE_HERE_ACTION_ID } from "./slack-thread-unfurl-CbjBFA36.js";
  import { o as inboxItemQuestion, u as buttonUserInputField } from "./request-Bj5Jru8C.js";
 -import { F as adoptCodeChannel, f as vercelWaitUntil, g as unpublishedImageHeaders, h as readPublicImage, m as publicImageHeaders, o as createToolsFor, p as PUBLIC_IMAGE_PATHS, s as staticToolDefinitions } from "./capability-pool-DlliyE64.js";
-+import { F as adoptCodeChannel, f as vercelWaitUntil, g as unpublishedImageHeaders, h as readPublicImage, m as publicImageHeaders, o as createToolsFor, p as PUBLIC_IMAGE_PATHS, s as staticToolDefinitions } from "./capability-pool-B-rOnYtB.js";
++import { F as adoptCodeChannel, f as vercelWaitUntil, g as unpublishedImageHeaders, h as readPublicImage, m as publicImageHeaders, o as createToolsFor, p as PUBLIC_IMAGE_PATHS, s as staticToolDefinitions } from "./capability-pool-DNq8NEXh.js";
  import { _ as JUNIOR_TURN_END_TASKS_CALLBACK_ROUTE, a as JUNIOR_AUTO_ARCHIVE_ROUTE, c as JUNIOR_DELIVERY_RETRY_CALLBACK_ROUTE, d as JUNIOR_PLUGIN_TASK_CALLBACK_ROUTE, g as JUNIOR_TURN_ENDED_CALLBACK_ROUTE, h as JUNIOR_SLACK_TURN_ENDED_CALLBACK_ROUTE, m as JUNIOR_SLACK_PASSIVE_ROUTE_CALLBACK_ROUTE, n as JUNIOR_ASSISTANT_THREAD_TITLE_CALLBACK_ROUTE, o as JUNIOR_CACHE_WARMUP_CALLBACK_ROUTE, r as JUNIOR_AUTOMATION_TURN_ENDED_CALLBACK_ROUTE, s as JUNIOR_CONTEXT_COMPACTION_CALLBACK_ROUTE, t as JUNIOR_ARTIFACT_PUBLISH_CALLBACK_ROUTE, v as JUNIOR_TURN_WAKE_CALLBACK_ROUTE, y as JUNIOR_WORKSPACE_SNAPSHOT_JOB_CALLBACK_ROUTE } from "./deployment-B7X9iBJ3.js";
 -import { A as sha256Hex, B as threadAfterFeedCursor, D as refreshGrant, E as issueAuthorizationCode, F as parseMcpScopes, H as decodeThreadFeedCursor, I as MCP_PATH, L as LOOPBACK_HOSTNAMES, M as MCP_SCOPE_DESCRIPTIONS, N as ONLY_SCOPE_DESCRIPTIONS, O as oauthStateKey, P as grantScopeValueSchema, R as resolvePublicOrigin, S as MCP_GATEWAY_PATH, T as exchangeAuthorizationCode, U as encodeThreadFeedCursor, V as threadFeedMembershipFilter, W as createVercelArtifactPublishJobCallback, _ as OAUTH_SERVERS, b as protectedResourceMetadata, c as inboxItemPayloads, g as OAUTH_ROUTE_PATHS, j as MCP_ALL_SCOPES, k as readRecord, m as createThreadForViewer, n as readThreadFeed, o as mcpInboxItem, p as appendThreadMessageForViewer, s as mcpInboxItemSchema, t as operations, v as authorizationServerMetadata, w as authenticateMcpAccessToken, x as resolveOAuthUrls, y as enabledOAuthServers, z as threadActivityCursor } from "./operations-ChOoKnjS.js";
 -import { t as create } from "./profile-DTzNN6r6.js";
@@ -227,13 +227,13 @@ index aa7282b..96b57ff 100644
  import { N as REDIS_STATE_KEY_PREFIX, P as REDIS_STATE_VALUE_KEY_PREFIX } from "./chat-span-DjxHp8am.js";
  import { z as createPluginLogger } from "./turn-answer-DhbICEEz.js";
  import { randomUUID } from "node:crypto";
-diff --git a/dist/capability-pool-DlliyE64.js b/dist/capability-pool-B-rOnYtB.js
+diff --git a/dist/capability-pool-DlliyE64.js b/dist/capability-pool-DNq8NEXh.js
 similarity index 98%
 rename from dist/capability-pool-DlliyE64.js
-rename to dist/capability-pool-B-rOnYtB.js
-index 10a0963..c1f4e11 100644
+rename to dist/capability-pool-DNq8NEXh.js
+index 10a0963..103a343 100644
 --- a/dist/capability-pool-DlliyE64.js
-+++ b/dist/capability-pool-B-rOnYtB.js
++++ b/dist/capability-pool-DNq8NEXh.js
 @@ -1,29 +1,29 @@
 -import { B as CORE_ANNOTATION_PLUGIN, C as INBOX_SUBJECT_KINDS, Gt as normalizeSlackChannelId, Jt as parseSlackTeamId, Kt as parseSlackChannelId, N as ANNOTATION_SUBJECT_KINDS, P as createPluginAnnotations, Rt as isUserActor, Ut as isThreadChannel, Wt as isThreadScopedChannel, Yt as parseSlackUserId, _ as inboxItemHeadline, en as parseSlackMessageTs, fn as TURN_REASONING_LEVELS, kt as credentialContextForActor, p as cutInboxItemTitle, sn as normalizeEmojiName } from "./oauth-service-account-o2mlflhF.js";
 -import { M as normalizeIdentityEmail, S as withSpan, _ as setSpanAttributes, d as logException, f as logInfo, m as runBestEffort, p as logWarn, u as logError } from "./logging-C9yR2vSQ.js";
@@ -244,7 +244,7 @@ index 10a0963..c1f4e11 100644
 -import { Bt as extractAttachmentFiles, G as readThreadCodeChannel, H as archiveCodeChannel, Ht as slackAttachmentSourceReader, Jt as searchedEventTextSql, Kt as isEventEmbeddingsEnabled, Qt as excerptTerms, U as createCodeChannel, Ut as saveSlackUserNames, Vt as renderAttachmentText, Wt as searchThreads, Xt as callsToolSql, Yt as seqIn, Zt as eventExcerpt, a as EVERYONE_ASSIGNEE, at as parseToolInput, f as findSlackMentionedUserId, ft as parseMcpProviderFromToolName, l as PARENT_AGENT_TARGET, lt as summarizeInputSchema, n as slackChannelTarget, nn as createThreadSearchEmbedder, o as resolveAssignee, ot as zodTool, p as parseSlackMessageReference, pt as nestedArgumentsErrorMap, qt as lexemesSql, r as slackFileTarget, rn as embedThreadQuery, st as zodToolDefinition, u as agentNameSchema, yt as resolveDestinationVisibility } from "./context-XNN2dlA9.js";
 -import { c as SANDBOX_SCRATCH_ROOT, t as ATTACHMENT_DIR, u as SANDBOX_WORKSPACE_ROOT } from "./paths-D2KNwf6F.js";
 +import { $c as createPluginEmbedder, $l as getOpenInboxItemBySubject, Aa as triggerKind, An as withSlackRetries, Ap as eventFromRow, Au as isPluginInboxItem, B as readThreadSpace, Ba as completeText, Ca as automationToolResult, Ci as readLiveAttachment, Cn as downloadPrivateSlackFile, Co as resolveTaskOutcomes, Dd as startPreviewServer, Ea as automationTriggerSchema, Ed as previewServerLog, En as getSlackClient, Ep as resolveAnnotationFilter, Fr as STOP_WATCHING_TOOL_NAME, Ga as NoAudioError, Gc as readIdentityById, Gd as installDependencies, Gf as McpToolError, Gi as fuseRankedLists, Ha as generateImages, Hl as saveEventAutomation, Hr as isCoreRegistrationName, Ia as scheduledAutomationAttributes, In as isThreadDeliveryPaused, J as validateConfigValue, Jr as isChildAgent, Kd as logTail, Kf as McpToolResultError, Ma as juniorToolOutputSchema, Mr as RESOURCE_SUBSCRIPTION_DEFAULT_TTL_MS, Nn as SlackActionError, Nr as RESOURCE_SUBSCRIPTION_MAX_TTL_MS, Nu as questionSubject, Oa as editedAutomationTask, Ol as saveScheduledAutomation, Om as isWorkspaceSnapshotNotReadyError, Pa as getThreadAccess, Pp as readAncestorAndDescendantIds, Pr as RESOURCE_WATCH_TOOL_SOURCE, Qa as editEventAutomation, Qc as createPluginDecider, Qd as ARTIFACTS_TOOL_SOURCE, Ql as getInboxItem, Qp as unbindWholeChannel, Sa as automationSkillToolSchema, Sd as DEV_SERVER_PORT, Sl as fallbackShortTitle, So as moveTaskOutcomes, Ta as automationTriggerChangesSchema, Td as pollPreviewServer, Ti as storeAttachments, Tt as recordAttachmentsDelivered, Ua as searchWeb, Um as getOAuthAccountProviders, Ut as createInboxItemShow, Vd as createArtifactBranch, Vp as readLastMessageAtMs, Wa as transcribeFromUrl, Wd as hasUncommittedChanges, Xi as changeAutomationLifecycle, Xu as buildEventCatalog, Y as configValueSchema, Ya as editScheduledAutomation, Yd as runArtifactStep, Yi as automationEditor, Za as resolveUserTimezone, Zc as createPluginState, Zd as updateArtifactBranch, _a as resolveOptionalSlackChannelRef, _f as annotateToolResult, _m as bufferBody, _p as getDashboardThreadLink, aa as automationDestinationParam, af as artifactUrl, al as slackMention, at as listChannelMessages, au as updateInboxItemContent, ba as createAutomation, cd as agentWatch, cf as requireArtifact, cp as createPluginEgress, dn as getSlackMessagePermalink, do as requireEventAutomationTrigger, dp as getDashboardInboxItemLink, ef as annotateArtifact, el as createPluginModel, en as sendSlackReply, eu as insertInboxItem, fa as automationToolsDisabledReason, ft as isExperimentalFeatureEnabled, ga as getSlackToolContext, gf as unpublishArtifact, go as readThreadAutomationRun, gt as matchSlackAttachments, ha as requireToolCreator, hf as reserveArtifact, ho as readRootAutomationRun, ia as automationDeliveryTarget, id as WORKSPACE_SNAPSHOT_READY_EVENT, if as artifactToolConfig, ii as deliverInboxItemChange, il as labelSlackMentions, it as joinPublicChannel, iu as searchInboxItems, jr as createPluginWatches, ju as isSameTenant, ka as newAutomationTask, lf as artifactSlugStem, lm as sameDestination, ln as addReactionToMessage, ma as requireToolCaller, n as joinPublicChannelForRead, nd as WORKSPACE_SNAPSHOT_FAILED_EVENT, nf as artifactDirectory, nn as getConfigDefaults, nt as isPublicSlackChannel, oa as resolveToolDestination, od as workspaceSnapshotWatch, ol as slackMentionedUserIds, ot as listSlackThreadReplies, pa as requireToolAutomation, pt as parseSlackThreadId, q as validateConfigKey, qd as openArtifactCheckout, ql as automationRevision, qp as claimProviderThread, qr as deliveredQuietEvents, rf as artifactPreviewUrl, ri as publishAgentUpdate, rs as turnFailureLabels, ru as ownerThreadId, sa as storedAutomationDeliveryTarget, sf as pageTitle, t as checkSlackChannelReadAccess, td as slackChannelMessageTrigger, tf as artifactBranch, ti as closeInboxItem, tl as createPluginReranker, tt as getThreadInfo, ua as automationToolContext, ud as starterWatchId, uo as changedEventMatch, va as resolveSlackChannelRef, vn as uploadFilesToThread, vs as AGENT_TYPES, vu as canReadInboxItem, wa as automationToolResultSchema, wl as resolveTaskTitle, wn as getFilePermalink, xr as resolveMentions, ya as slackChannelRefParam, yf as saveObjectAnnotations, yo as requireAutomationSkill, ys as formatAgentTypes, z as readSpace, zd as LONG_COMMAND_TIMEOUT_MS, zr as getRegistrations } from "./channel-access-ikrnVbrX.js";
-+import { Bt as extractAttachmentFiles, G as readThreadCodeChannel, H as archiveCodeChannel, Ht as slackAttachmentSourceReader, Jt as searchedEventTextSql, Kt as isEventEmbeddingsEnabled, Qt as excerptTerms, U as createCodeChannel, Ut as saveSlackUserNames, Vt as renderAttachmentText, Wt as searchThreads, Xt as callsToolSql, Yt as seqIn, Zt as eventExcerpt, a as EVERYONE_ASSIGNEE, at as parseToolInput, f as findSlackMentionedUserId, ft as parseMcpProviderFromToolName, l as PARENT_AGENT_TARGET, lt as summarizeInputSchema, n as slackChannelTarget, nn as createThreadSearchEmbedder, o as resolveAssignee, ot as zodTool, p as parseSlackMessageReference, pt as nestedArgumentsErrorMap, qt as lexemesSql, r as slackFileTarget, rn as embedThreadQuery, st as zodToolDefinition, u as agentNameSchema, yt as resolveDestinationVisibility } from "./context-CykOEfTz.js";
++import { Bt as extractAttachmentFiles, G as readThreadCodeChannel, H as archiveCodeChannel, Ht as slackAttachmentSourceReader, Jt as searchedEventTextSql, Kt as isEventEmbeddingsEnabled, Qt as excerptTerms, U as createCodeChannel, Ut as saveSlackUserNames, Vt as renderAttachmentText, Wt as searchThreads, Xt as callsToolSql, Yt as seqIn, Zt as eventExcerpt, a as EVERYONE_ASSIGNEE, at as parseToolInput, f as findSlackMentionedUserId, ft as parseMcpProviderFromToolName, l as PARENT_AGENT_TARGET, lt as summarizeInputSchema, n as slackChannelTarget, nn as createThreadSearchEmbedder, o as resolveAssignee, ot as zodTool, p as parseSlackMessageReference, pt as nestedArgumentsErrorMap, qt as lexemesSql, r as slackFileTarget, rn as embedThreadQuery, st as zodToolDefinition, u as agentNameSchema, yt as resolveDestinationVisibility } from "./context-r15Okq7a.js";
 +import { c as SANDBOX_SCRATCH_ROOT, t as ATTACHMENT_DIR, u as SANDBOX_WORKSPACE_ROOT } from "./paths-BVzz7vLc.js";
  import { t as mapBounded } from "./fan-out-DjAwQL0W.js";
  import { h as readImageDimensions, u as claudeMaxImageSize } from "./chat-span-DjxHp8am.js";
@@ -559,22 +559,22 @@ index df80878..3534677 100644
  		pinnedAt: args.pinnedAtMs === void 0 ? null : new Date(args.pinnedAtMs).toISOString(),
  		...args.pinPosition === void 0 ? void 0 : { pinPosition: args.pinPosition },
  		...slackThread ? { channel: slackThread.channelId } : void 0,
-diff --git a/dist/chat-core-engine-BSdxnXfk.js b/dist/chat-core-engine-IGvYGxhQ.js
+diff --git a/dist/chat-core-engine-BSdxnXfk.js b/dist/chat-core-engine-CB9yTsVT.js
 similarity index 97%
 rename from dist/chat-core-engine-BSdxnXfk.js
-rename to dist/chat-core-engine-IGvYGxhQ.js
-index 8b6396a..1dbfe50 100644
+rename to dist/chat-core-engine-CB9yTsVT.js
+index 8b6396a..928ab61 100644
 --- a/dist/chat-core-engine-BSdxnXfk.js
-+++ b/dist/chat-core-engine-IGvYGxhQ.js
++++ b/dist/chat-core-engine-CB9yTsVT.js
 @@ -1,12 +1,12 @@
 -import { Op as createSqlThreadEventStore, Po as turnGroupKey, Zs as appendInput, cm as destinationKey, ds as inputMessageOf, kc as INPUT_MESSAGE_PAYLOAD_FIELD, zm as createUserTokenStore } from "./channel-access-CT4ocYyK.js";
 -import { d as threadEventText, o as createToolsFor, s as staticToolDefinitions } from "./capability-pool-DlliyE64.js";
 +import { Op as createSqlThreadEventStore, Po as turnGroupKey, Zs as appendInput, cm as destinationKey, ds as inputMessageOf, kc as INPUT_MESSAGE_PAYLOAD_FIELD, zm as createUserTokenStore } from "./channel-access-ikrnVbrX.js";
-+import { d as threadEventText, o as createToolsFor, s as staticToolDefinitions } from "./capability-pool-B-rOnYtB.js";
++import { d as threadEventText, o as createToolsFor, s as staticToolDefinitions } from "./capability-pool-DNq8NEXh.js";
  import { t as startLocalVercelQueueServer } from "./local-server-B65dsOXP.js";
 -import { E as GET$1, N as createLocalOAuthState, O as GET, _ as deliverSlackSignIn, a as turnEndTasksConsumer, d as turnWakeConsumer, i as turnEndedConsumer, n as syncLocalOAuthCredential, o as createTurnTools, r as createEngineContext, u as createGatewayModelClient } from "./credential-sync-ZULW4Ee0.js";
 -import { dt as SYSTEM_IDENTITY_ID } from "./state-0ZqpjdY1.js";
-+import { E as GET$1, N as createLocalOAuthState, O as GET, _ as deliverSlackSignIn, a as turnEndTasksConsumer, d as turnWakeConsumer, i as turnEndedConsumer, n as syncLocalOAuthCredential, o as createTurnTools, r as createEngineContext, u as createGatewayModelClient } from "./credential-sync-DE73EY-7.js";
++import { E as GET$1, N as createLocalOAuthState, O as GET, _ as deliverSlackSignIn, a as turnEndTasksConsumer, d as turnWakeConsumer, i as turnEndedConsumer, n as syncLocalOAuthCredential, o as createTurnTools, r as createEngineContext, u as createGatewayModelClient } from "./credential-sync-DPlcqQzN.js";
 +import { dt as SYSTEM_IDENTITY_ID } from "./state-DhF01wBx.js";
  import { n as TURN_ENDED_TOPIC, r as TURN_WAKE_TOPIC } from "./wake-topic-CWWq8W_4.js";
 -import { a as findInputTurn } from "./inbox-wMyAWIYs.js";
@@ -582,25 +582,25 @@ index 8b6396a..1dbfe50 100644
 -import { Ut as saveSlackUserNames, x as readTurnSettledMessages } from "./context-XNN2dlA9.js";
 +import { a as findInputTurn } from "./inbox-D_KWR4Hp.js";
 +import { U as juniorTurns } from "./schema-ChGjSZWR.js";
-+import { Ut as saveSlackUserNames, x as readTurnSettledMessages } from "./context-CykOEfTz.js";
++import { Ut as saveSlackUserNames, x as readTurnSettledMessages } from "./context-r15Okq7a.js";
  import { n as TURN_SETTLED_TOPIC } from "./title-topic-BRGqXlEi.js";
  import { randomUUID } from "node:crypto";
  import { createServer } from "node:http";
-diff --git a/dist/check-findability-nNW1VZpk.js b/dist/check-findability-24qjaTxJ.js
+diff --git a/dist/check-findability-nNW1VZpk.js b/dist/check-findability-CRaAJU2G.js
 similarity index 95%
 rename from dist/check-findability-nNW1VZpk.js
-rename to dist/check-findability-24qjaTxJ.js
-index 5a66f31..cd81e25 100644
+rename to dist/check-findability-CRaAJU2G.js
+index 5a66f31..8f30bf5 100644
 --- a/dist/check-findability-nNW1VZpk.js
-+++ b/dist/check-findability-24qjaTxJ.js
++++ b/dist/check-findability-CRaAJU2G.js
 @@ -1,7 +1,7 @@
  import { t as discoverSkills } from "./skills-BLG7oB9y.js";
 -import { D as planToolExposure, a as createTools, i as createToolState, t as capabilityPool, w as searchCapabilities } from "./capability-pool-DlliyE64.js";
 -import { mt as turnBehavior } from "./trust-DzBw5OcB.js";
 -import { t as withCliAppContext } from "./context-DOiqJFGK.js";
-+import { D as planToolExposure, a as createTools, i as createToolState, t as capabilityPool, w as searchCapabilities } from "./capability-pool-B-rOnYtB.js";
++import { D as planToolExposure, a as createTools, i as createToolState, t as capabilityPool, w as searchCapabilities } from "./capability-pool-DNq8NEXh.js";
 +import { ht as turnBehavior } from "./trust-DmNoWf8j.js";
-+import { t as withCliAppContext } from "./context-BJpMEkYA.js";
++import { t as withCliAppContext } from "./context-CFalO9jo.js";
  import { loadCliPluginSet } from "./cli/plugins.js";
  import * as z from "zod";
  import { readFile } from "node:fs/promises";
@@ -622,7 +622,7 @@ index caab325..6f1d7a4 100644
  import { and, desc, eq, inArray, isNotNull, isNull, ne, sql } from "drizzle-orm";
  import { alias } from "drizzle-orm/pg-core";
 diff --git a/dist/cli/chat.js b/dist/cli/chat.js
-index 9ceb143..23867f4 100644
+index 9ceb143..cd269bf 100644
 --- a/dist/cli/chat.js
 +++ b/dist/cli/chat.js
 @@ -1,7 +1,7 @@
@@ -630,7 +630,7 @@ index 9ceb143..23867f4 100644
  import { pluginCatalogConfigFromEnv } from "../plugins.js";
  import { n as validatePluginRegistrations, t as validatePluginEgressCredentialHooks } from "../validation-Cw1tnjp5.js";
 -import { t as withCliAppContext } from "../context-DOiqJFGK.js";
-+import { t as withCliAppContext } from "../context-BJpMEkYA.js";
++import { t as withCliAppContext } from "../context-CFalO9jo.js";
  import path from "node:path";
  import { createHash, randomUUID } from "node:crypto";
  import { createServer } from "node:net";
@@ -640,13 +640,13 @@ index 9ceb143..23867f4 100644
  	}, async (context) => {
 -		const { startCoreChatSession } = await import("../chat-core-engine-BSdxnXfk.js");
 -		const { createLocalSandboxEgressSignalTransport } = await import("../sandbox-egress-signals-BWi769Tb.js");
-+		const { startCoreChatSession } = await import("../chat-core-engine-IGvYGxhQ.js");
++		const { startCoreChatSession } = await import("../chat-core-engine-CB9yTsVT.js");
 +		const { createLocalSandboxEgressSignalTransport } = await import("../sandbox-egress-signals-ClZg46Uj.js");
  		const session = await startCoreChatSession(context, {
  			sandboxEgressSignals: createLocalSandboxEgressSignalTransport(localDevServerUrl()),
  			deliverSignInLink: (request) => reportSignInLink(io, request)
 diff --git a/dist/cli/check.js b/dist/cli/check.js
-index 2309b68..568db22 100644
+index 2309b68..3ff504c 100644
 --- a/dist/cli/check.js
 +++ b/dist/cli/check.js
 @@ -1,6 +1,6 @@
@@ -662,12 +662,12 @@ index 2309b68..568db22 100644
  	}
  	const findabilityPath = path.join(resolvedRoot, SKILL_FINDABILITY_FILE);
 -	const findability = await pathIsFile(findabilityPath) ? await (await import("../check-findability-nNW1VZpk.js")).checkSkillFindability(resolvedRoot, findabilityPath, env) : void 0;
-+	const findability = await pathIsFile(findabilityPath) ? await (await import("../check-findability-24qjaTxJ.js")).checkSkillFindability(resolvedRoot, findabilityPath, env) : void 0;
++	const findability = await pathIsFile(findabilityPath) ? await (await import("../check-findability-CRaAJU2G.js")).checkSkillFindability(resolvedRoot, findabilityPath, env) : void 0;
  	errors.push(...findability?.errors ?? []);
  	io.info(`${color("Checking", ANSI.bold, ANSI.cyan)} ${color(formatDisplayPath(resolvedRoot, resolvedRoot), ANSI.dim)}`);
  	if (shouldValidateAppFiles) {
 diff --git a/dist/cli/main.js b/dist/cli/main.js
-index 951c174..7d6b93d 100644
+index 951c174..0586cb6 100644
 --- a/dist/cli/main.js
 +++ b/dist/cli/main.js
 @@ -47,10 +47,10 @@ async function runAcp(argv) {
@@ -675,16 +675,16 @@ index 951c174..7d6b93d 100644
  }
  async function runAdmin(argv) {
 -	return await (await import("../admin-DQ9gQ-2c.js")).runAdmin(argv, process.env);
-+	return await (await import("../admin-B8yDWvmX.js")).runAdmin(argv, process.env);
++	return await (await import("../admin-DdR6cYv5.js")).runAdmin(argv, process.env);
  }
  async function runServiceAccount(argv, pluginSet) {
 -	return await (await import("../service-account-YgZc2odP.js")).runServiceAccount(argv, { pluginSet: pluginSet ?? void 0 });
-+	return await (await import("../service-account-B5dzu6uH.js")).runServiceAccount(argv, { pluginSet: pluginSet ?? void 0 });
++	return await (await import("../service-account-CEIMwT0v.js")).runServiceAccount(argv, { pluginSet: pluginSet ?? void 0 });
  }
  function topLevelCommand(argv) {
  	return (argv[0] === "--" ? argv.slice(1) : argv)[0];
 diff --git a/dist/cli/plugins.js b/dist/cli/plugins.js
-index 5e2061c..f9acecf 100644
+index 5e2061c..9a73d7c 100644
 --- a/dist/cli/plugins.js
 +++ b/dist/cli/plugins.js
 @@ -1,12 +1,12 @@
@@ -693,19 +693,19 @@ index 5e2061c..f9acecf 100644
 -import { i as coreCliRegistrations } from "../context-XNN2dlA9.js";
 -import { Br as validatePlugins } from "../channel-access-CT4ocYyK.js";
 -import { t as createPluginCatalogRuntime } from "../registry-DWHkcb70.js";
-+import { i as coreCliRegistrations } from "../context-CykOEfTz.js";
++import { i as coreCliRegistrations } from "../context-r15Okq7a.js";
 +import { Br as validatePlugins } from "../channel-access-ikrnVbrX.js";
 +import { t as createPluginCatalogRuntime } from "../registry-Bbk3x8ij.js";
  import { n as validatePluginRegistrations, t as validatePluginEgressCredentialHooks } from "../validation-Cw1tnjp5.js";
  import { t as loadAppPluginSet } from "../plugin-module-CC53AnNk.js";
  import { pluginCatalogConfigFromPluginSet, pluginCliRegistrationsFromPluginSet, pluginRuntimeRegistrationsFromPluginSet } from "../plugins.js";
 -import { t as withCliAppContext } from "../context-DOiqJFGK.js";
-+import { t as withCliAppContext } from "../context-BJpMEkYA.js";
++import { t as withCliAppContext } from "../context-CFalO9jo.js";
  import { Command, CommanderError } from "commander";
  import { stderr, stdout } from "node:process";
  import { createJiti } from "jiti";
 diff --git a/dist/cli/snapshot-create.js b/dist/cli/snapshot-create.js
-index 07d08d0..20188bf 100644
+index 07d08d0..b676c24 100644
 --- a/dist/cli/snapshot-create.js
 +++ b/dist/cli/snapshot-create.js
 @@ -1,7 +1,7 @@
@@ -716,7 +716,7 @@ index 07d08d0..20188bf 100644
 +import { n as resolve } from "../resolve-BVaLd-pg.js";
 +import { t as create } from "../profile-BgJpYMpg.js";
 +import { Qm as SANDBOX_RUNTIME } from "../channel-access-ikrnVbrX.js";
-+import { t as withCliAppContext } from "../context-BJpMEkYA.js";
++import { t as withCliAppContext } from "../context-CFalO9jo.js";
  // src/cli/snapshot-create.ts
  const DEFAULT_TIMEOUT_MS = 6e5;
  function progressMessage(phase) {
@@ -734,16 +734,16 @@ index eda7e24..41adf2f 100644
  import { a as resolveAppPaths } from "../package-discovery-MoDvYfl4.js";
  import { t as loadAppPluginSet } from "../plugin-module-CC53AnNk.js";
  import { defineJuniorPlugins, pluginCatalogConfigFromEnv, pluginCatalogConfigFromPluginSet } from "../plugins.js";
-diff --git a/dist/context-DOiqJFGK.js b/dist/context-BJpMEkYA.js
+diff --git a/dist/context-DOiqJFGK.js b/dist/context-CFalO9jo.js
 similarity index 92%
 rename from dist/context-DOiqJFGK.js
-rename to dist/context-BJpMEkYA.js
-index 2575e68..ffa9cb2 100644
+rename to dist/context-CFalO9jo.js
+index 2575e68..d74c940 100644
 --- a/dist/context-DOiqJFGK.js
-+++ b/dist/context-BJpMEkYA.js
++++ b/dist/context-CFalO9jo.js
 @@ -1,7 +1,7 @@
 -import { mn as createSandboxProvider, t as createAppContext } from "./context-XNN2dlA9.js";
-+import { mn as createSandboxProvider, t as createAppContext } from "./context-CykOEfTz.js";
++import { mn as createSandboxProvider, t as createAppContext } from "./context-r15Okq7a.js";
  import { i as resolveAppContentPaths, s as withBuiltInSkills } from "./package-discovery-MoDvYfl4.js";
  import { m as runBestEffort } from "./logging-C9yR2vSQ.js";
 -import { a as loadConfig } from "./registry-DWHkcb70.js";
@@ -751,13 +751,13 @@ index 2575e68..ffa9cb2 100644
  import { pluginCatalogConfigFromEnv, pluginCatalogConfigFromPluginSet, pluginRuntimeRegistrationsFromPluginSet } from "./plugins.js";
  // src/cli/context.ts
  async function withCliAppContext(args, run) {
-diff --git a/dist/context-XNN2dlA9.js b/dist/context-CykOEfTz.js
+diff --git a/dist/context-XNN2dlA9.js b/dist/context-r15Okq7a.js
 similarity index 99%
 rename from dist/context-XNN2dlA9.js
-rename to dist/context-CykOEfTz.js
-index 83e5ae7..8c1178a 100644
+rename to dist/context-r15Okq7a.js
+index 83e5ae7..d53c617 100644
 --- a/dist/context-XNN2dlA9.js
-+++ b/dist/context-CykOEfTz.js
++++ b/dist/context-r15Okq7a.js
 @@ -1,28 +1,28 @@
 -import { $ as codeRepositoryUrl, At as credentialContextSchema, B as CORE_ANNOTATION_PLUGIN, Bt as toStoredSlackActor, C as INBOX_SUBJECT_KINDS, Dt as withLock, F as createPluginThreadAnnotations, Ft as createSlackActor, G as withStatementTimeout, Gt as normalizeSlackChannelId, Ht as isDmChannel, Jt as parseSlackTeamId, Kt as parseSlackChannelId, O as subjectTodo, Q as codeChangeUrl, R as listThreadAnnotationsById, X as pluginSubjectKind, Yt as parseSlackUserId, an as HOST_MANAGED_CREDENTIAL_PLACEHOLDER, ct as subqueries, en as parseSlackMessageTs, et as linkedCodeProviders, fn as TURN_REASONING_LEVELS, jt as credentialLogContext, kt as credentialContextForActor, on as resolveAuthTokenPlaceholder, sn as normalizeEmojiName, st as touchThreadDetail, xt as isEncryptedSecret } from "./oauth-service-account-o2mlflhF.js";
 -import { n as createJuniorSqlExecutor, t as createPluginCatalogRuntime } from "./registry-DWHkcb70.js";
@@ -800,7 +800,85 @@ index 83e5ae7..8c1178a 100644
  import * as z from "zod";
  import path from "node:path";
  import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, randomBytes, randomUUID, sign } from "node:crypto";
-@@ -1670,7 +1670,7 @@ const dockerSandboxErrors = {
+@@ -881,53 +881,44 @@ function createLeafKey() {
+ }
+ // src/chat/sandbox/docker/runtime-image.ts
+ const BASE_IMAGE = {
+-	name: "ubuntu",
+-	tag: "26.04"
++	name: "amazonlinux",
++	tag: "2023"
+ };
+ const RUNTIME_REPOSITORY = "junior-sandbox-runtime";
+-const NODE_RELEASES = { "vercel/sandbox/node:24": {
+-	version: "24.24.0",
+-	sha256: {
+-		x64: "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+-		arm64: "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31"
+-	}
+-} };
++/** System packages for each runtime, installed on top of the base image. */
++const RUNTIME_PACKAGES = {
++	node22: ["nodejs22", "nodejs22-npm"],
++	node24: ["nodejs24", "nodejs24-npm"]
++};
+ const COMMON_PACKAGES = [
+-	"ca-certificates",
+-	"curl",
++	"coreutils",
++	"diffutils",
++	"findutils",
+ 	"git",
+-	"iptables",
++	"gzip",
++	"iptables-nft",
+ 	"openssl",
+-	"procps",
++	"procps-ng",
++	"shadow-utils",
+ 	"socat",
+ 	"sudo",
++	"tar",
+ 	"unzip",
+-	"xz-utils"
++	"util-linux",
++	"which"
+ ];
+ function buildScript(runtime) {
+-	const node = NODE_RELEASES[runtime];
+-	if (!node) throw new Error(`The Docker sandbox provider has no runtime ${runtime}`);
+-	const archive = `node-v${node.version}-linux-$arch.tar.xz`;
++	const packages = RUNTIME_PACKAGES[runtime];
++	if (!packages) throw new Error(`The Docker sandbox provider has no runtime ${runtime}`);
+ 	return [
+ 		"set -eu",
+-		"export DEBIAN_FRONTEND=noninteractive",
+-		"apt-get update",
+-		`apt-get install -y --no-install-recommends ${COMMON_PACKAGES.join(" ")}`,
+-		"rm -rf /var/lib/apt/lists/*",
+-		"case \"$(uname -m)\" in",
+-		`  x86_64) arch=x64; sha256=${node.sha256.x64} ;;`,
+-		`  aarch64) arch=arm64; sha256=${node.sha256.arm64} ;;`,
+-		"  *) echo \"unsupported architecture: $(uname -m)\" >&2; exit 1 ;;",
+-		"esac",
+-		`curl --fail --location --silent --show-error --output /tmp/node.tar.xz "https://nodejs.org/dist/v${node.version}/${archive}"`,
+-		"echo \"$sha256  /tmp/node.tar.xz\" | sha256sum -c - >/dev/null",
+-		"tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner",
+-		"rm /tmp/node.tar.xz",
+-		`usermod --home /vercel ${SANDBOX_USER}`,
+-		`mkdir -p ${SANDBOX_WORKSPACE_ROOT}`,
+-		`chown -R ${SANDBOX_USER}:${SANDBOX_USER} /vercel`,
++		`dnf install -y --allowerasing ${[...packages, ...COMMON_PACKAGES].join(" ")}`,
++		"dnf clean all",
++		`useradd --create-home --uid 1000 ${SANDBOX_USER}`,
+ 		`echo '${SANDBOX_USER} ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/${SANDBOX_USER}`,
+ 		`chmod 0440 /etc/sudoers.d/${SANDBOX_USER}`,
++		`mkdir -p ${SANDBOX_WORKSPACE_ROOT}`,
++		`chown ${SANDBOX_USER}:${SANDBOX_USER} ${SANDBOX_WORKSPACE_ROOT}`,
+ 		`mkdir -p -m 1777 ${COMMAND_STATE_DIR}`
+ 	].join("\n");
+ }
+@@ -1670,7 +1661,7 @@ const dockerSandboxErrors = {
  const SNAPSHOT_REPOSITORY = "junior-sandbox-snapshot";
  const MODE_DIR = 2 ** 31;
  function absolute(filePath, cwd) {
@@ -809,7 +887,7 @@ index 83e5ae7..8c1178a 100644
  }
  function notFound(filePath) {
  	return Object.assign(/* @__PURE__ */ new Error(`ENOENT: no such file or directory, '${filePath}'`), { code: "ENOENT" });
-@@ -1828,7 +1828,7 @@ function adaptSession$1(app, container, options) {
+@@ -1828,7 +1819,7 @@ function adaptSession$1(app, container, options) {
  		readFileToBuffer: (input, callOptions) => run(() => readFile(app, id, absolute(input.path, input.cwd), callOptions?.signal)),
  		runCommand: (input) => run(() => runSandboxCommand(app, id, {
  			...input,
@@ -818,7 +896,7 @@ index 83e5ae7..8c1178a 100644
  			signal: input.signal ?? options?.scopeSignal
  		})),
  		snapshot: (snapshotOptions) => run(async () => ({ snapshotId: await commitSnapshot(app, id, container.name, snapshotOptions?.signal) })),
-@@ -1843,7 +1843,7 @@ function adaptSession$1(app, container, options) {
+@@ -1843,7 +1834,7 @@ function adaptSession$1(app, container, options) {
  }
  // src/chat/sandbox/docker/provider.ts
  async function createSession(app, input) {
@@ -827,7 +905,7 @@ index 83e5ae7..8c1178a 100644
  	const container = await createContainer(app, {
  		name: input.name ?? newSandboxName(),
  		image,
-@@ -2401,13 +2401,6 @@ function adaptSession(app, sdk, sandbox, options) {
+@@ -2401,13 +2392,6 @@ function adaptSession(app, sdk, sandbox, options) {
  			throw error;
  		}
  	};
@@ -841,7 +919,7 @@ index 83e5ae7..8c1178a 100644
  	return {
  		sandboxId: sandbox.name,
  		sessionId: session.sessionId,
-@@ -2415,16 +2408,11 @@ function adaptSession(app, sdk, sandbox, options) {
+@@ -2415,16 +2399,11 @@ function adaptSession(app, sdk, sandbox, options) {
  			return sandbox.persistent;
  		},
  		startedAtMs: (session.startedAt ?? session.createdAt).getTime(),
@@ -863,7 +941,7 @@ index 83e5ae7..8c1178a 100644
  		},
  		keepRunningUntil(untilMs) {
  			return run(async () => {
-@@ -2532,7 +2520,7 @@ async function createSandboxSession(app, sdk, input) {
+@@ -2532,7 +2511,7 @@ async function createSandboxSession(app, sdk, input) {
  		}
  	} : {
  		...shared,
@@ -872,7 +950,7 @@ index 83e5ae7..8c1178a 100644
  	}), input);
  	await prepareGuest(session, input.signal);
  	return session;
-@@ -2578,7 +2566,7 @@ async function createWorkspaceSnapshotBuilder(app, sdk, input) {
+@@ -2578,7 +2557,7 @@ async function createWorkspaceSnapshotBuilder(app, sdk, input) {
  		name: input.name,
  		persistent: true,
  		timeout: input.timeoutMs,
@@ -881,7 +959,7 @@ index 83e5ae7..8c1178a 100644
  		signal: input.signal,
  		...clientOptions(app),
  		...input.resources ? { resources: input.resources } : void 0
-@@ -2661,7 +2649,11 @@ var SqlThreadMessageSearchStore = class {
+@@ -2661,7 +2640,11 @@ var SqlThreadMessageSearchStore = class {
  		const tsquery = query ? sql`websearch_to_tsquery('english', ${query})` : void 0;
  		const rank = tsquery ? sql`ts_rank_cd(to_tsvector('english', ${text}), ${tsquery})` : sql`1`;
  		const excerpt = tsquery ? sql`ts_headline('english', ${text}, ${tsquery}, 'MaxFragments=2, MinWords=8, MaxWords=40, FragmentDelimiter=" … ", StartSel=**, StopSel=**')` : sql`left(${text}, ${EXCERPT_WITHOUT_QUERY_CHARS})`;
@@ -893,7 +971,7 @@ index 83e5ae7..8c1178a 100644
  			eq(juniorThreads.source, "slack"),
  			topLevelThread(),
  			isNull(juniorThreads.transcriptPurgedAt),
-@@ -7296,7 +7288,6 @@ async function searchThreads(app, db, args) {
+@@ -7296,7 +7279,6 @@ async function searchThreads(app, db, args) {
  	const { embedder, requesterThreadId, search } = args;
  	const threads = juniorThreads;
  	const roots = alias(juniorThreads, "target_roots");
@@ -901,7 +979,7 @@ index 83e5ae7..8c1178a 100644
  	const embeddings = juniorThreadEmbeddings;
  	const query = search.query?.trim() || void 0;
  	const queryVector = query && embedder ? await embedThreadQuery(embedder, query) : void 0;
-@@ -7305,6 +7296,7 @@ async function searchThreads(app, db, args) {
+@@ -7305,6 +7287,7 @@ async function searchThreads(app, db, args) {
  	const searchVector = threadSearchVector;
  	const [requester] = await db.select({ rootId: threads.rootThreadId }).from(threads).where(eq(threads.threadId, requesterThreadId)).limit(1);
  	const requesterRootId = requester?.rootId ?? requesterThreadId;
@@ -909,7 +987,7 @@ index 83e5ae7..8c1178a 100644
  	const ownTree = eq(threads.rootThreadId, requesterRootId);
  	const runOf = (automationId) => inArray(threads.rootThreadId, db.select({ threadId: juniorAutomationRuns.threadId }).from(juniorAutomationRuns).where(eq(juniorAutomationRuns.automationId, automationId)));
  	const participates = (userId) => exists(db.select({ one: sql`1` }).from(juniorThreadParticipants).where(and(eq(juniorThreadParticipants.rootThreadId, roots.threadId), eq(juniorThreadParticipants.userId, userId))));
-@@ -7313,7 +7305,7 @@ async function searchThreads(app, db, args) {
+@@ -7313,7 +7296,7 @@ async function searchThreads(app, db, args) {
  		listedKind(roots),
  		search.rootsOnly ? or(eq(threads.threadId, threads.rootThreadId), team ? ownTree : void 0) : void 0,
  		team ? ne(threads.threadId, requesterThreadId) : ne(threads.rootThreadId, requesterRootId),
@@ -935,13 +1013,13 @@ index c10ab1d..3f4f638 100644
  import { and, eq } from "drizzle-orm";
  // src/chat/slack/continue-in-slack.ts
  const BUSY = "Wait for the current reply to finish, then try again.";
-diff --git a/dist/credential-sync-ZULW4Ee0.js b/dist/credential-sync-DE73EY-7.js
+diff --git a/dist/credential-sync-ZULW4Ee0.js b/dist/credential-sync-DPlcqQzN.js
 similarity index 99%
 rename from dist/credential-sync-ZULW4Ee0.js
-rename to dist/credential-sync-DE73EY-7.js
-index 854ef56..e46c9b5 100644
+rename to dist/credential-sync-DPlcqQzN.js
+index 854ef56..b7af294 100644
 --- a/dist/credential-sync-ZULW4Ee0.js
-+++ b/dist/credential-sync-DE73EY-7.js
++++ b/dist/credential-sync-DPlcqQzN.js
 @@ -1,43 +1,43 @@
  import { t as __exportAll } from "./rolldown-runtime-BKpuH2hG.js";
 -import { Dt as withLock, F as createPluginThreadAnnotations, Ht as isDmChannel, I as listObjectsCreatedInTurn, L as listThreadAnnotations, Nt as credentialUserSubjectId, Q as codeChangeUrl, Rt as isUserActor, Yt as parseSlackUserId, at as nextDetailVersion, bt as encryptSecret, c as parseOAuthTokenResponse, d as serviceAccountOnly, en as parseSlackMessageTs, gn as resolveGatewayModel, in as pluginEnvValue, j as getOAuthProviderErrorAttributes, k as OAuthProviderError, l as hasRequiredOAuthScope, nt as threadAncestorsOrSelf, s as buildOAuthTokenRequest, st as touchThreadDetail, u as serviceAccountAllows, vt as UnreadableSecretError, yt as decryptSecret } from "./oauth-service-account-o2mlflhF.js";
@@ -953,7 +1031,7 @@ index 854ef56..e46c9b5 100644
 -import { $ as retiredToolText, A as TurnToolCallLimitExceededError, B as noticeText, C as recordFailureNotice, D as GATED_TURN_LIMIT_WRAP_UP_MESSAGE, Dt as buildStoredAttachmentPromptText, Et as attachmentFactLines, F as ACTION_DENIAL_INSTRUCTIONS, I as ToolActionRejectedError, J as codeModeAttemptId, K as CODEMODE_TOOL_NAME, L as ToolActionReviewLimitError, Lt as buildThreadStatePatch, M as CUT_OFF_ERRORS, N as asksPerson, O as TURN_LIMIT_WRAP_UP_MESSAGE, Ot as loadInputAttachments, P as ACTION_CONFIRMATION_INSTRUCTIONS, Q as resolveCatalogToolCall, R as ToolActionReviewUnavailableError, Rt as coerceThreadState, S as endedWithModelRun, St as settledTurnReplies, T as TurnFailedError, V as writeSignInNotice, X as executeToolInputSchema, Y as EXECUTE_TOOL_NAME, Z as prepareCatalogToolCall, _ as settleThreadTitleWork, b as publishTurnSettled, bt as TurnRepliesPendingError, c as getAgentBinding, ct as parameterNames, d as spawnChildAgentInputSchema, dt as CALL_MCP_TOOL_NAME, et as toolInvocation, ft as parseMcpProviderFromToolName, g as scheduleThreadTitle, in as storeThreadEmbedding, it as suggestionCount, j as buildTurnFailureResponse, k as TurnBudgetExceededError, l as PARENT_AGENT_TARGET, ln as buildDispatchRoutingContext, nt as findToolNameHint, ot as zodTool, q as CODE_MODE_CALL_STATUS_TEXT, rt as renderToolNameHint, s as findChildAgentThreadId, st as zodToolDefinition, tn as createThreadEmbedder, tt as ToolNameMissError, ut as disabledToolMessage, v as createDurableLocationConfigurationService, wt as buildTurnThreadContext, x as readTurnSettledMessages, xt as retryWhileRepliesPending, z as isNoticeMessage } from "./context-XNN2dlA9.js";
 -import { c as SANDBOX_SCRATCH_ROOT, u as SANDBOX_WORKSPACE_ROOT } from "./paths-D2KNwf6F.js";
 +import { $c as createPluginEmbedder, $m as sleep$1, $o as readThreadLineage, Ac as readInputMessage, An as withSlackRetries, Ao as coreTurnInbox, At as recordMcpProviderConnected, B as readThreadSpace, Ba as completeText, Bf as McpAuthorizationRequiredError, Bo as findRootThreadId, Bs as getAgentContextCompactionTriggerTokens, Cc as getThreadStoppedAtMs, Ct as loadThreadSkillNames, Dc as answerDestinationsSchema, Do as appendCoreAgentInput, Dt as recordAuthorizationCompleted, En as getSlackClient, Et as recordAuthenticationLinked, Fc as pluginTaskId, Ff as createMcpOAuthClientProvider, Ft as historyItemProvenance, Gc as readIdentityById, Gf as McpToolError, Gm as credentialAuditAttributes, Hf as McpProviderError, Hm as webActorUserIds, Ho as inThreadLogContext, Hp as refreshLastMessageAt, Hs as getAgentIdleCompactionMarkTokens, Ic as pluginTaskParamsSchema, If as finalizeMcpAuthorization, In as isThreadDeliveryPaused, Ir as createPluginEventPublisher, Is as calculateContextCompactionTargetTokens, It as projectThreadEvents, Ja as providerCacheTtlMs, Jf as getMcpAwareTelemetryMessage, Jm as manifestDomains, Jo as inputProvenance, Ka as tracedModelStreamFor, Kc as readIdentityByIdFromSql, Kf as McpToolResultError, Km as credentialAuditSource, Ko as findTurnRequester, Kp as startLocationSlackThread, Lc as queueCallback, Lm as parseSandboxEgressAuthRequiredSignal, Lo as schedulingContext, Ls as calculateContextCompactionTriggerTokens, Lt as readThreadMetadata, Ma as juniorToolOutputSchema, Mc as startedTaskDefinition, Mo as eventDestinations, Ms as normalizeThreadText, Na as makeStructuredToolOutput, Nn as SlackActionError, No as withDestinationKey, Np as writeMessageLinks, Nt as recordToolExecutionStarted, Oc as turnInputPayloadSchema, Op as createSqlThreadEventStore, Ot as recordAuthorizationRequested, Pc as createVercelPluginTaskSender, Pd as escapeHtml, Pn as resolveThreadRouting, Pp as readAncestorAndDescendantIds, Pt as authorizationCompletedText, Qo as readsFirstTurnInputs, Qr as isEventInboundMessageId, Qs as billedUsage, Ra as completeDecision, Ro as logTurnStarted, Rs as calculateContextInputLimitTokens, Sc as getThreadHolds, Sf as readLiveAnnotations, St as loadThreadProjection, Tc as setAutomatedTurnLimit, Uc as readActorIdentity, Uf as McpServiceAccountRequiredError, Uo as requesterLogContext, Up as createSqlStore, Us as getModelContextBudget, Vf as PluginMcpClient, Vo as findTurnEventTypes, Vs as getAgentContextInputLimitTokens, Wf as McpServiceAccountToolError, Wm as resolvePluginOAuthAccount, Wo as runMessageAttributes, Wp as withThreadMutationLock, Wr as createPluginTurnEventReader, Ws as getSlackFileId, X as resolveSlackChannelContext, Xa as findActorTimezone, Xo as isAutomationRunInput, Yf as getMcpProviderErrorAttributes, Yo as instructionText, Ys as toStoredThreadMessage, Zc as createPluginState, Zf as deleteMcpAuthSession, Zo as isInstructionInput, Zr as renderEventTaskBatch, _c as signedTopic, _m as bufferBody, _p as getDashboardThreadLink, _s as parentMessageAuthorId, _t as readAttachmentVisionSummary, as as loadTurnAgentHistory, bc as readAgentConfig, bl as formatSlackLink, br as labelMentions, bt as storeSlackFile, cc as isStopCancelled, ci as loadTurnThreadNotes, cp as createPluginEgress, cs as withSpan$1, dd as updateEventKey, dl as getDispatchIdForThread, ec as endFailedTurn, el as createPluginModel, es as renderTaskInput, fc as publishEndedTurns, fs as isPersonMessageId, ft as isExperimentalFeatureEnabled, gc as publishWake, gs as isParentMessageAuthor, hc as createWakeConsumer, hi as ownLocalDestination, hn as postSlackMessage, hs as parentTaskText, ip as patchMcpAuthSession, is as loadAgentHistory, ja as injectContinuationToolName, jc as createPluginTaskStarter, jo as writeCoreAgentInput, jp as recordInputParticipants, jt as recordSkillLoaded, kp as encodeEventPayload, kt as recordGuardianActionReviewed, lc as turnStartedKey, lp as pluginEgressAuthSignal, mm as isSpaceRoot, mn as postSlackEphemeralMessage, mp as getDashboardSettingsLink, ms as withMessageAuthor, nc as reconcileTurn, ni as findUpdateWatches, nl as GEN_AI_PROVIDER_NAME, nn as getConfigDefaults, np as getMcpAuthSession, ns as REPLY_REFUSED_FAILURE_REASON, oc as takeUnreadInputs, ol as slackMentionedUserIds, om as threadTakesDestination, os as loadTurnAgentHistoryEntries, pc as readTurnEndedWork, pl as getDispatchRecord, pm as topLevelThread, ps as legacyInputMessage, qf as getMcpAwareErrorType, qo as findTurnRequesterSource, qp as claimProviderThread, qs as hydrateThreadMessages, rd as WORKSPACE_SNAPSHOT_NAMESPACE, rl as getGatewayApiKey, rp as getMcpStoredOAuthCredentials, rs as turnFailureLabels, sc as wakeForInput, si as addThreadNote, ss as turnTriggerLogContext, tc as placeInputs, tm as replaceThreadMetrics, tp as forgetMcpClientRegistration, ts as isVerifiedPerson, up as PluginCredentialFailureError, us as inputMessageId, vc as turnAgentUpdateSenders, vt as recordSlackAttachment, wc as resumeThreadTree, xc as agentConfigSchema, xf as annotationLabel, xs as eventBatchWaitMs, xt as loadConnectedMcpProviders, yc as inputSource, yl as escapeSlackMrkdwnText, za as completeObject, zc as createPluginUsers, zm as createUserTokenStore, zo as readTurnThread, zr as getRegistrations, zs as getAgentBackgroundCompactionMarkTokens, zt as writeThreadMetadata } from "./channel-access-ikrnVbrX.js";
-+import { $ as retiredToolText, A as TurnToolCallLimitExceededError, B as noticeText, C as recordFailureNotice, D as GATED_TURN_LIMIT_WRAP_UP_MESSAGE, Dt as buildStoredAttachmentPromptText, Et as attachmentFactLines, F as ACTION_DENIAL_INSTRUCTIONS, I as ToolActionRejectedError, J as codeModeAttemptId, K as CODEMODE_TOOL_NAME, L as ToolActionReviewLimitError, Lt as buildThreadStatePatch, M as CUT_OFF_ERRORS, N as asksPerson, O as TURN_LIMIT_WRAP_UP_MESSAGE, Ot as loadInputAttachments, P as ACTION_CONFIRMATION_INSTRUCTIONS, Q as resolveCatalogToolCall, R as ToolActionReviewUnavailableError, Rt as coerceThreadState, S as endedWithModelRun, St as settledTurnReplies, T as TurnFailedError, V as writeSignInNotice, X as executeToolInputSchema, Y as EXECUTE_TOOL_NAME, Z as prepareCatalogToolCall, _ as settleThreadTitleWork, b as publishTurnSettled, bt as TurnRepliesPendingError, c as getAgentBinding, ct as parameterNames, d as spawnChildAgentInputSchema, dt as CALL_MCP_TOOL_NAME, et as toolInvocation, ft as parseMcpProviderFromToolName, g as scheduleThreadTitle, in as storeThreadEmbedding, it as suggestionCount, j as buildTurnFailureResponse, k as TurnBudgetExceededError, l as PARENT_AGENT_TARGET, ln as buildDispatchRoutingContext, nt as findToolNameHint, ot as zodTool, q as CODE_MODE_CALL_STATUS_TEXT, rt as renderToolNameHint, s as findChildAgentThreadId, st as zodToolDefinition, tn as createThreadEmbedder, tt as ToolNameMissError, ut as disabledToolMessage, v as createDurableLocationConfigurationService, wt as buildTurnThreadContext, x as readTurnSettledMessages, xt as retryWhileRepliesPending, z as isNoticeMessage } from "./context-CykOEfTz.js";
++import { $ as retiredToolText, A as TurnToolCallLimitExceededError, B as noticeText, C as recordFailureNotice, D as GATED_TURN_LIMIT_WRAP_UP_MESSAGE, Dt as buildStoredAttachmentPromptText, Et as attachmentFactLines, F as ACTION_DENIAL_INSTRUCTIONS, I as ToolActionRejectedError, J as codeModeAttemptId, K as CODEMODE_TOOL_NAME, L as ToolActionReviewLimitError, Lt as buildThreadStatePatch, M as CUT_OFF_ERRORS, N as asksPerson, O as TURN_LIMIT_WRAP_UP_MESSAGE, Ot as loadInputAttachments, P as ACTION_CONFIRMATION_INSTRUCTIONS, Q as resolveCatalogToolCall, R as ToolActionReviewUnavailableError, Rt as coerceThreadState, S as endedWithModelRun, St as settledTurnReplies, T as TurnFailedError, V as writeSignInNotice, X as executeToolInputSchema, Y as EXECUTE_TOOL_NAME, Z as prepareCatalogToolCall, _ as settleThreadTitleWork, b as publishTurnSettled, bt as TurnRepliesPendingError, c as getAgentBinding, ct as parameterNames, d as spawnChildAgentInputSchema, dt as CALL_MCP_TOOL_NAME, et as toolInvocation, ft as parseMcpProviderFromToolName, g as scheduleThreadTitle, in as storeThreadEmbedding, it as suggestionCount, j as buildTurnFailureResponse, k as TurnBudgetExceededError, l as PARENT_AGENT_TARGET, ln as buildDispatchRoutingContext, nt as findToolNameHint, ot as zodTool, q as CODE_MODE_CALL_STATUS_TEXT, rt as renderToolNameHint, s as findChildAgentThreadId, st as zodToolDefinition, tn as createThreadEmbedder, tt as ToolNameMissError, ut as disabledToolMessage, v as createDurableLocationConfigurationService, wt as buildTurnThreadContext, x as readTurnSettledMessages, xt as retryWhileRepliesPending, z as isNoticeMessage } from "./context-r15Okq7a.js";
 +import { c as SANDBOX_SCRATCH_ROOT, u as SANDBOX_WORKSPACE_ROOT } from "./paths-BVzz7vLc.js";
  import { t as mapBounded } from "./fan-out-DjAwQL0W.js";
  import { A as toGenAiPayloadTraceAttributes, D as resolveThreadPrivacy, E as getCurrentThreadPrivacy, O as runWithThreadPrivacy, _ as ProviderError, b as findProviderError, c as hasCompactedThreadContext, d as estimateMessagesTokens, f as estimateRequestOverheadTokens, i as withChatRequestTelemetry, k as toGenAiPayloadMetadata, l as isCompactionSummaryText, m as textCharsForTokens, o as withChatStreamTelemetry, p as estimateTextTokens, s as COMPACTION_SUMMARY_PREFIX, x as getProviderErrorAttributes, y as createProviderError } from "./chat-span-DjxHp8am.js";
@@ -988,7 +1066,7 @@ index 854ef56..e46c9b5 100644
 -import { A as readOAuthGatewayLink, C as formatProviderLabel, F as findVisibleAgentsInstructions, I as renderAgentsInstructions, L as showsAgentsInstructions, M as wasOAuthBrowserRefusedSince, N as AGENTS_REMOVAL_NOTICE, O as claimOAuthGatewayBrowser, P as AGENTS_REPLACEMENT_NOTICE, S as deliverOAuthAuthorization, T as startOAuthFlow, _ as withPluginHookSpan, a as toolExecutionInput, b as htmlCallbackResponse, c as withToolResultNudges, i as createPluginHookRunner, j as recordOAuthBrowserRefused, k as isOAuthCallbackFromGatewayBrowser, l as PluginToolDeniedError, m as readConnectedOAuthTokens, r as formatSandboxCommandResult, s as renderToolResultNudge, t as createSandbox, u as transcriptEntriesFromReportEvents, v as finishMcpSignIn, w as parseOAuthStatePayload, x as OAUTH_STATE_TTL_MS } from "./sandbox-CtAwfY5i.js";
 +import { i as lookupSlackUserProfile } from "./users-DMIAXqnX.js";
 +import { $n as readLastUserMessageAtByThread, An as withTurnSource, Bn as deleteWebAuthorization, Cr as idleHorizonMs, Dr as waitingGapSegment, En as writeHeldInputs, Er as timerFloorMaxDueIdleMs, Fn as readUserCustomization, In as createPluginModelCostRecorder, Ln as createPluginThreadEvents, Mn as readThreadSpaceConfiguration, On as runTurnHooks, Qn as listThreadWork, Rn as createWebAuthorization, Sr as gapSegment, Tn as stopChildAgentsOf, Tr as segmentNeedsParent, Vn as getWebAuthorization, Zn as isThreadWorkDone, _n as readThreadEventPage, ar as incrementStat, br as chooseIdleCompaction, cr as breakerOpen, dr as connectedState, er as idlePeriodOutcome, fr as sendWarmup, gr as MINUTE_MS, hr as IDLE_HORIZON_MS, in as listWorkspaces, kn as startTurnProgress, lr as cacheTtlMs, mr as warmupTooLate, nn as getWorkspace, nr as recordIdlePeriodSavings, pr as warmupTiming, rr as recordWarmupCost, sr as KEY_PREFIX, tr as idlePeriodSavings, ur as cachedPrefixTokens, vr as NO_REPLY_GAP_MS, wr as parentGapSegment, xr as decideWarmup, yr as TIMER_START_DELAY_MS, zn as deleteLegacyWebAuthorization } from "./update-space-Y52z-EDT.js";
-+import { A as AgentDepthLimitError, C as listCapabilities, D as planToolExposure, E as effectiveToolExposure, I as buildDeploymentSystemPrompt, L as invocationPluginContext, M as AgentNameInUseError, N as AgentStoppedError, O as mcpSchemaDisclosureKey, P as ChildAgentLimitError, R as safeErrorMessage, S as catalogToolEntry, T as summarizeModelVisibleDescription, _ as inferMimeType, b as PARAMS_PREVIEW_HINT, c as switchOnSnapshotReady, i as createToolState, j as AgentMessageTargetError, k as toActiveMcpCatalogSummaries, l as actionFromGuardian, n as mcpSourceId, r as mcpToolEntries, t as capabilityPool, u as guardianContext, v as sandboxGeneratedFilePath, w as searchCapabilities, x as SEARCH_TOOLS_NAME, z as createContextImageFitter } from "./capability-pool-B-rOnYtB.js";
++import { A as AgentDepthLimitError, C as listCapabilities, D as planToolExposure, E as effectiveToolExposure, I as buildDeploymentSystemPrompt, L as invocationPluginContext, M as AgentNameInUseError, N as AgentStoppedError, O as mcpSchemaDisclosureKey, P as ChildAgentLimitError, R as safeErrorMessage, S as catalogToolEntry, T as summarizeModelVisibleDescription, _ as inferMimeType, b as PARAMS_PREVIEW_HINT, c as switchOnSnapshotReady, i as createToolState, j as AgentMessageTargetError, k as toActiveMcpCatalogSummaries, l as actionFromGuardian, n as mcpSourceId, r as mcpToolEntries, t as capabilityPool, u as guardianContext, v as sandboxGeneratedFilePath, w as searchCapabilities, x as SEARCH_TOOLS_NAME, z as createContextImageFitter } from "./capability-pool-DNq8NEXh.js";
 +import { A as claimOAuthGatewayBrowser, C as OAUTH_STATE_TTL_MS, D as startOAuthFlow, E as parseOAuthStatePayload, F as AGENTS_REMOVAL_NOTICE, I as AGENTS_REPLACEMENT_NOTICE, L as findVisibleAgentsInstructions, M as readOAuthGatewayLink, N as recordOAuthBrowserRefused, P as wasOAuthBrowserRefusedSince, R as renderAgentsInstructions, S as htmlCallbackResponse, T as formatProviderLabel, a as formatSandboxCommandResult, b as finishMcpSignIn, d as PluginToolDeniedError, f as transcriptEntriesFromReportEvents, g as readConnectedOAuthTokens, j as isOAuthCallbackFromGatewayBrowser, l as renderToolResultNudge, n as renewPreviewOrigins, o as createPluginHookRunner, r as createSandbox, s as toolExecutionInput, u as withToolResultNudges, w as deliverOAuthAuthorization, y as withPluginHookSpan, z as showsAgentsInstructions } from "./preview-origins-k6mHkAaX.js";
  import { t as runPluginHooksAtOnce } from "./hook-runner-8Xuy7tZw.js";
 -import { a as toPromptContributionContext, d as renderPluginContextSection, l as readSystemPromptFiles, o as buildCapabilitySections, s as buildTurnContextPrompt, u as readPluginContributions } from "./system-prompt-table-D-pQn3Jb.js";
@@ -1861,18 +1939,18 @@ index bcda734..75a4fb2 100644
  import * as z from "zod";
  import { actorSchema } from "@sentry/junior-plugin-api";
  // src/turn-inputs/sender-actors.ts
-diff --git a/dist/service-account-YgZc2odP.js b/dist/service-account-B5dzu6uH.js
+diff --git a/dist/service-account-YgZc2odP.js b/dist/service-account-CEIMwT0v.js
 similarity index 96%
 rename from dist/service-account-YgZc2odP.js
-rename to dist/service-account-B5dzu6uH.js
-index 5237e68..17707ef 100644
+rename to dist/service-account-CEIMwT0v.js
+index 5237e68..3605c47 100644
 --- a/dist/service-account-YgZc2odP.js
-+++ b/dist/service-account-B5dzu6uH.js
++++ b/dist/service-account-CEIMwT0v.js
 @@ -1,5 +1,5 @@
 -import { a as startServiceAccountSignIn, i as serviceAccountPlugins, n as finishServiceAccountSignIn, r as getServiceAccountStatus, t as disconnectServiceAccount } from "./service-accounts-Dxzwb3Y2.js";
 -import { t as withCliAppContext } from "./context-DOiqJFGK.js";
 +import { a as startServiceAccountSignIn, i as serviceAccountPlugins, n as finishServiceAccountSignIn, r as getServiceAccountStatus, t as disconnectServiceAccount } from "./service-accounts-DhKqI8rV.js";
-+import { t as withCliAppContext } from "./context-BJpMEkYA.js";
++import { t as withCliAppContext } from "./context-CFalO9jo.js";
  import { CLI_USAGE } from "./cli/run.js";
  import { createServer } from "node:http";
  // src/cli/service-account.ts
