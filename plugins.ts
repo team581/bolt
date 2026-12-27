@@ -1,4 +1,4 @@
-import { defineJuniorPlugins } from "@sentry/junior";
+import { defineJuniorPlugins } from "@sentry/junior/plugins";
 import { getVercelOidcToken } from "@vercel/oidc";
 import { boltRuntimePlugin } from "./app/plugins/bolt-runtime.ts";
 import { githubMembershipPlugin } from "./app/plugins/github-membership.ts";

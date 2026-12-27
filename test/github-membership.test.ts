@@ -11,7 +11,11 @@ type MembershipTool = typeof addTool | typeof removeTool;
 
 async function execute(tool: MembershipTool, input: unknown) {
 	if (!tool.execute || !tool.prepareArguments) throw new Error("Membership tool is not executable");
-	const result = await tool.execute(tool.prepareArguments(input), {});
+	const result = await tool.execute(
+		tool.prepareArguments(input),
+		{},
+		{} as Parameters<NonNullable<typeof tool.execute>>[2],
+	);
 	return result;
 }
 

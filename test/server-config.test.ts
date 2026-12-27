@@ -1,17 +1,11 @@
-import { pathToFileURL } from "node:url";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { expect, it, vi } from "vitest";
-import app from "../server.ts";
+import app, { context } from "../server.ts";
 import { config } from "../src/config.ts";
-import { juniorBundle } from "./junior-bundle.ts";
 
-it("keeps Bolt's model and high reasoning after replacing model profiles", async () => {
-	const bundle = juniorBundle("config-");
-	const name = /getChatConfig as (\w+)/u.exec(bundle.source)?.[1];
-	if (name === undefined) throw new Error("Junior no longer exports its runtime configuration");
-	const module = (await import(pathToFileURL(bundle.path).href)) as Record<string, unknown>;
-	const getChatConfig = module[name] as () => { bot: object };
-	expect(getChatConfig().bot).toMatchObject({
+it("keeps Bolt's model and high reasoning after replacing model profiles", () => {
+	expect(context.config.memory).toMatchObject({ disableExtraction: true, disableRecall: true });
+	expect(context.config.bot).toMatchObject({
 		modelId: config.BOLT_MODEL_ID,
 		reasoningLevel: "high",
 		fastModelId: config.BOLT_REPLY_GATE_MODEL_ID,

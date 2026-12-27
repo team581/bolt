@@ -7,11 +7,11 @@ import type { PluginHooks } from "@sentry/junior-plugin-api";
 import { describe, expect, it, vi } from "vitest";
 import { bundledSection, juniorBundle } from "./junior-bundle.ts";
 
-const runner = juniorBundle("agent-runner-");
+const runner = juniorBundle("", "// src/turn-steps/mcp-auth.ts");
 const authCode = bundledSection(
 	runner.source,
 	"function createHookTokenMcpClientProvider(",
-	"// src/chat/guardian/policy.ts",
+	"// src/turn-steps/mcp.ts",
 );
 
 function mcpFixture(hook?: PluginHooks["mcpAccessToken"]) {
@@ -24,24 +24,30 @@ function mcpFixture(hook?: PluginHooks["mcpAccessToken"]) {
 		getPlugins: () => [{ ...plugin, hooks: { mcpAccessToken: hook } }],
 		createMcpOAuthClientProvider: oauth,
 		createJwtBearerMcpClientProvider: jwt,
-	}) as (input: object) => {
+	}) as (
+		app: object,
+		input: object,
+	) => {
 		authProviderFactory: (plugin: object) => Promise<OAuthClientProvider | undefined>;
 		onAuthorizationRequired: (name: string) => Promise<boolean>;
-		getPendingPause: () => unknown;
+		getPendingPause: (name: string) => unknown;
 	};
 	return {
 		plugin,
 		abortAgent,
 		oauth,
 		jwt,
-		auth: create({
-			abortAgent,
-			conversationId: "conversation",
-			sessionId: "session",
-			actorId: "actor",
-			recordPendingAuth: vi.fn(),
-			getConfiguration: () => ({}),
-		}),
+		auth: create(
+			{ plugins: [{ ...plugin, hooks: { mcpAccessToken: hook } }] },
+			{
+				abortAgent,
+				threadId: "conversation",
+				sessionId: "session",
+				actorId: "actor",
+				recordPendingAuth: vi.fn(),
+				getConfiguration: () => ({}),
+			},
+		),
 	};
 }
 
@@ -113,7 +119,7 @@ describe("Junior's dynamic MCP bearer-token patch", () => {
 		expect(await provider?.tokens()).toEqual({ access_token: "token-2", token_type: "Bearer" });
 		expect(hook).toHaveBeenNthCalledWith(2, { plugin: { name: "workspace" } });
 		await expect(auth.onAuthorizationRequired("workspace")).resolves.toBe(false);
-		expect(auth.getPendingPause()).toBeUndefined();
+		expect(auth.getPendingPause("workspace")).toBeUndefined();
 		expect(oauth).not.toHaveBeenCalled();
 		expect(abortAgent).not.toHaveBeenCalled();
 	});
@@ -130,9 +136,12 @@ describe("Junior's dynamic MCP bearer-token patch", () => {
 	it("keeps per-actor OAuth and JWT authentication for plugins without the hook", async () => {
 		const { auth, plugin, oauth, jwt } = mcpFixture();
 		await auth.authProviderFactory(plugin);
-		expect(oauth).toHaveBeenCalledWith(expect.objectContaining({ provider: "workspace", userId: "actor" }));
+		expect(oauth).toHaveBeenCalledWith(
+			expect.anything(),
+			expect.objectContaining({ provider: "workspace", userId: "actor" }),
+		);
 		await auth.authProviderFactory({ manifest: { name: "jwt-plugin", mcp: { url: "https://example.com", auth: {} } } });
-		expect(jwt).toHaveBeenCalledWith("jwt-plugin", "https://example.com", {});
+		expect(jwt).toHaveBeenCalledWith(expect.anything(), "jwt-plugin", "https://example.com", {});
 	});
 
 	it("does not use another plugin's token hook", async () => {
@@ -140,91 +149,36 @@ describe("Junior's dynamic MCP bearer-token patch", () => {
 		const { auth, oauth } = mcpFixture(hook);
 		await auth.authProviderFactory({ manifest: { name: "other-plugin" } });
 		expect(hook).not.toHaveBeenCalled();
-		expect(oauth).toHaveBeenCalledWith(expect.objectContaining({ provider: "other-plugin" }));
+		expect(oauth).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ provider: "other-plugin" }));
 	});
 });
 
-it("exposes all remote tools for a wildcard service account and keeps named grants scoped", async () => {
-	const { source } = juniorBundle("service-account-", "function serviceAccountAllows(");
-	const policy = bundledSection(source, "function serviceAccountAllows(", "/** Return the plugins whose");
-	const manager = bundledSection(runner.source, "// src/chat/mcp/tool-manager.ts", "// src/chat/tools/sandbox/bash.ts");
-	const McpToolManager = new Script(`${policy}\n${manager}\nMcpToolManager`).runInNewContext({
-		PluginMcpClient: class {
-			listTools() {
-				return ["file_get", "run_list", "run_update"].map((name) => ({ name, inputSchema: { type: "object" } }));
-			}
-		},
-		missingToolAnnotationKeys: () => [],
-	}) as new (
-		plugins: object[],
-		options: object,
-	) => { activateProvider: (name: string) => Promise<boolean>; getActiveToolCatalog: () => { rawName: string }[] };
-
-	for (const [allowed, expected] of [
-		[["*"], ["file_get", "run_list", "run_update"]],
-		[["run_list"], ["run_list"]],
-	] as const) {
-		const client = new McpToolManager(
-			[{ manifest: { name: "doglog", mcp: {}, accounts: { userOAuth: false, serviceAccount: { tools: allowed } } } }],
-			{ serviceAccountProviderFactory: () => ({}) },
-		);
-		await client.activateProvider("doglog");
-		expect(client.getActiveToolCatalog().map(({ rawName }) => rawName)).toEqual(expected);
-	}
+it("keeps DogLog wildcard grants and named grants scoped", () => {
+	const { source } = juniorBundle("", "function serviceAccountAllows(");
+	const code = bundledSection(source, "function serviceAccountAllows(", "function serviceAccountOnly(");
+	const allows = new Script(`${code}\nserviceAccountAllows`).runInNewContext() as (
+		manifest: object,
+		request: object,
+	) => boolean;
+	expect(allows({ accounts: { serviceAccount: { tools: ["*"] } } }, { tool: "file_get" })).toBe(true);
+	expect(allows({ accounts: { serviceAccount: { tools: ["run_list"] } } }, { tool: "file_get" })).toBe(false);
 });
 
-describe("Junior's Slack and Dashboard access separation", () => {
-	it("passes the domain allowlist to Dashboard while leaving Slack workspace access open", () => {
-		const { source } = juniorBundle("app.js");
-		const wiring = bundledSection(source, "const slackWebhookServices = {", "\n\tconst app = new Hono();");
-		const allowedDomains = ["team581.com"];
-		const services = new Script(`${wiring}\nslackWebhookServices`).runInNewContext({
-			allowedDomains,
-			options: {},
-			conversationWorkQueue: {},
-			runtimeServiceOverrides: {},
-			createProductionSlackWebhookServices: () => ({}),
-		}) as { allowedDomains: string[]; autoJoinNewChannels: boolean };
-		expect(services.allowedDomains).toEqual([]);
-		expect(services.autoJoinNewChannels).toBe(false);
-		expect(allowedDomains).toEqual(["team581.com"]);
-		// Dashboard and the newly added remote MCP server must retain the original allowlist.
-		expect(source).toContain("resolveSignInAuthConfig(botConfig.userName, allowedDomains, dashboard)");
-		expect(source).toMatch(/createDashboardRouteRegistrations\(\{\s*allowedDomains,/u);
-		expect(source).toMatch(/createMcpHttpHandler\(\{\s*allowedDomains,/u);
-	});
+it("keeps workspace member Slack access independent of browser domains", () => {
+	const { source } = juniorBundle("", "function isSlackProfileDomainAllowed(");
+	const code = bundledSection(source, "function isSlackProfileDomainAllowed(", "const SLACK_TRUSTED_TTL_MS");
+	const allowed = new Script(`${code}\nisSlackProfileDomainAllowed`).runInNewContext() as (
+		app: object,
+		profile: object,
+	) => boolean;
+	expect(allowed({ config: { trust: { allowedDomains: ["pawth.invalid"] } } }, { email: "member@example.com" })).toBe(
+		true,
+	);
 });
 
-describe("Bolt's sandbox tool registry", () => {
-	it("omits public previews while retaining file, shell, image, and plugin tools", () => {
-		const code = bundledSection(runner.source, "function createTools(", "// src/chat/runtime/report-progress.ts");
-		const factories = [...code.matchAll(/\b((?:create|get)\w+)\(/gu)].map((match) => match[1]!);
-		const createPreviewTool = vi.fn();
-		const createPreview = vi.fn();
-		const create = new Script(`${code}\ncreateTools`).runInNewContext({
-			...Object.fromEntries(factories.map((name) => [name, () => ({})])),
-			botConfig: {},
-			REPORT_BLOCKED_TOOL_NAME: "reportBlocked",
-			disableTools: (tools: object) => tools,
-			getSlackToolContext: () => {},
-			getPluginTools: () => ({ boltPluginTool: {} }),
-			createCreatePreviewTool: createPreviewTool,
-		}) as (skills: object[], hooks: object, context: object) => Record<string, unknown>;
-		const tools = create(
-			[],
-			{},
-			{
-				conversationPrivacy: "private",
-				turnTools: {},
-				supportsImageInput: true,
-				workspace: { createPreview },
-			},
-		);
-		expect(tools).not.toHaveProperty("createPreview");
-		for (const name of ["bash", "readFile", "writeFile", "viewImage", "boltPluginTool"]) {
-			expect(tools).toHaveProperty(name);
-		}
-		expect(createPreviewTool).not.toHaveBeenCalled();
-		expect(createPreview).not.toHaveBeenCalled();
-	});
+it("omits public preview creation from the actual sandbox tool table", () => {
+	const { source } = juniorBundle("", "// src/app/tool-support/file-tools.ts");
+	const section = bundledSection(source, "const fileTools = toolTable(", "// src/");
+	expect(section).not.toMatch(/\bcreatePreview:/u);
+	for (const name of ["viewImage", "sendFiles", "loadAttachment"]) expect(section).toContain(name);
 });

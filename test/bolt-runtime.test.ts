@@ -19,6 +19,7 @@ function createSandbox(
 		root: "/workspace",
 		run,
 		writeFile,
+		writeFileStream: vi.fn(() => Promise.resolve()),
 	};
 }
 

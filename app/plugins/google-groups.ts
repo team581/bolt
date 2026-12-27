@@ -28,7 +28,7 @@ export function createListStudentsTool() {
 export function createAddStudentTool() {
 	return definePluginTool({
 		description: "Add a student's personal Google account to students@team581.com as a regular member.",
-		approvalMode: "review",
+		approvalMode: "approve",
 		annotations: { destructiveHint: false, idempotentHint: true, openWorldHint: true, readOnlyHint: false },
 		inputSchema,
 		outputSchema: z.object({
@@ -48,7 +48,7 @@ export function createAddStudentTool() {
 export function createRemoveStudentTool() {
 	return definePluginTool({
 		description: "Remove a graduating or departing student's regular membership from students@team581.com.",
-		approvalMode: "review",
+		approvalMode: "approve",
 		annotations: { destructiveHint: true, idempotentHint: true, openWorldHint: true, readOnlyHint: false },
 		inputSchema,
 		outputSchema: z.object({

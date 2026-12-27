@@ -1,0 +1,16 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index 8f652b6..6c85aa8 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -3666,6 +3666,11 @@ export interface ThreadTitleContextHookContext extends PluginContext {
+   text: string;
+ }
+ export interface PluginHooks {
++  mcpAccessToken?(ctx: {
++    plugin: {
++      name: string;
++    };
++  }): Promise<string> | string;
+   threadTitleContext?(ctx: ThreadTitleContextHookContext): Promise<string[] | undefined> | string[] | undefined;
+   threadSidebar?(ctx: ThreadSidebarHookContext): Promise<ThreadSidebarResult> | ThreadSidebarResult;
+   systemPrompt?(ctx: SystemPromptBuildContext): Promise<PromptMessage[]> | PromptMessage[];

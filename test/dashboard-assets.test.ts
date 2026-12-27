@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createDashboardApp } from "@sentry/junior-dashboard";
 import { expect, it } from "vitest";
+import { context } from "../server.ts";
 
 const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
@@ -18,7 +19,9 @@ it("serves the exact rebuilt Dashboard browser assets from both server entries",
 	const assets = readdirSync(publicDir, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
 	for (const create of [createDashboardApp, standalone.createDashboardApp]) {
 		const app = create({
-			mockConversations: true,
+			app: context,
+			agentName: "Bolt",
+			mockThreads: true,
 			allowedDomains: ["fixture.invalid"],
 			auth: {
 				getSession: () => Promise.resolve(null),
