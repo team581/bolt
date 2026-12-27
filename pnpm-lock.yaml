@@ -196,7 +196,7 @@ packageExtensionsChecksum: sha256-Z0uQcLFYiXv2GkFf8YMCT+hCewoQN0hoCS+jy5mPi68=
 patchedDependencies:
   '@sentry/junior-dashboard@0.364.0': ddb0f9b7a1e8e41f0a19ba379810203b210a8cef0b2a2fbe63b184b4e5539b78
   '@sentry/junior-plugin-api@0.364.0': 7b751ee887991e539e6ba06af92bbd68e7b3392631ebb4205183a4fba7baea14
-  '@sentry/junior@0.364.0': f3c3a16a9f89992f1085c630a029209b68a9791c0cc42fd8d50584e1792a03e7
+  '@sentry/junior@0.364.0': 02504facbf8abb07be36c4b121ff8f0ec367cb58632b0d39447cf2af8e5f7d82
 
 importers:
 
@@ -213,10 +213,10 @@ importers:
         version: 10.0.19
       '@sentry/junior':
         specifier: 0.364.0
-        version: 0.364.0(patch_hash=f3c3a16a9f89992f1085c630a029209b68a9791c0cc42fd8d50584e1792a03e7)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0)
+        version: 0.364.0(patch_hash=02504facbf8abb07be36c4b121ff8f0ec367cb58632b0d39447cf2af8e5f7d82)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0)
       '@sentry/junior-dashboard':
         specifier: 0.364.0
-        version: 0.364.0(patch_hash=ddb0f9b7a1e8e41f0a19ba379810203b210a8cef0b2a2fbe63b184b4e5539b78)(@sentry/junior@0.364.0(patch_hash=f3c3a16a9f89992f1085c630a029209b68a9791c0cc42fd8d50584e1792a03e7)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(typescript@7.1.2)(yjs@13.6.33)
+        version: 0.364.0(patch_hash=ddb0f9b7a1e8e41f0a19ba379810203b210a8cef0b2a2fbe63b184b4e5539b78)(@sentry/junior@0.364.0(patch_hash=02504facbf8abb07be36c4b121ff8f0ec367cb58632b0d39447cf2af8e5f7d82)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(typescript@7.1.2)(yjs@13.6.33)
       '@sentry/junior-plugin-api':
         specifier: 0.364.0
         version: 0.364.0(patch_hash=7b751ee887991e539e6ba06af92bbd68e7b3392631ebb4205183a4fba7baea14)
@@ -6513,14 +6513,14 @@ snapshots:
     dependencies:
       http-cache-semantics: 4.3.0
 
-  '@sentry/junior-dashboard@0.364.0(patch_hash=ddb0f9b7a1e8e41f0a19ba379810203b210a8cef0b2a2fbe63b184b4e5539b78)(@sentry/junior@0.364.0(patch_hash=f3c3a16a9f89992f1085c630a029209b68a9791c0cc42fd8d50584e1792a03e7)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(typescript@7.1.2)(yjs@13.6.33)':
+  '@sentry/junior-dashboard@0.364.0(patch_hash=ddb0f9b7a1e8e41f0a19ba379810203b210a8cef0b2a2fbe63b184b4e5539b78)(@sentry/junior@0.364.0(patch_hash=02504facbf8abb07be36c4b121ff8f0ec367cb58632b0d39447cf2af8e5f7d82)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0))(@types/react@19.3.3)(redux@5.0.1)(typescript@7.1.2)(yjs@13.6.33)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/core': 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       '@lexical/react': 0.53.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(yjs@13.6.33)
       '@sentry/browser': 11.29.0
-      '@sentry/junior': 0.364.0(patch_hash=f3c3a16a9f89992f1085c630a029209b68a9791c0cc42fd8d50584e1792a03e7)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0)
+      '@sentry/junior': 0.364.0(patch_hash=02504facbf8abb07be36c4b121ff8f0ec367cb58632b0d39447cf2af8e5f7d82)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0)
       '@sentry/junior-plugin-api': 0.364.0(patch_hash=7b751ee887991e539e6ba06af92bbd68e7b3392631ebb4205183a4fba7baea14)
       '@tanstack/react-query': 5.102.8(react@19.2.8)
       '@tanstack/react-virtual': 3.14.28(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -6570,7 +6570,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@sentry/junior@0.364.0(patch_hash=f3c3a16a9f89992f1085c630a029209b68a9791c0cc42fd8d50584e1792a03e7)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0)':
+  '@sentry/junior@0.364.0(patch_hash=02504facbf8abb07be36c4b121ff8f0ec367cb58632b0d39447cf2af8e5f7d82)(@aws-sdk/credential-provider-node@3.972.82)(@aws-sdk/credential-provider-web-identity@3.972.76)(@opentelemetry/api@1.9.1)(@smithy/signature-v4@5.7.0)(@types/node@26.6.12)(@types/react@19.3.3)(debug@4.4.3)(nitro@3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.1.2)(vitest@5.1.2)(ws@8.23.0)':
     dependencies:
       '@agentclientprotocol/sdk': 2.16.0(@modelcontextprotocol/server@2.6.0)(zod@4.6.7)
       '@ai-sdk/gateway': 4.0.131(zod@4.6.7)
