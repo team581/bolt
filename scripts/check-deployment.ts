@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 
-type Deployment = { crons?: Array<{ path: string; schedule: string }> };
+type Deployment = {
+	crons?: Array<{ path: string; schedule: string }>;
+	routes?: Array<{ src?: string; dest?: string }>;
+};
 const deployment = JSON.parse(readFileSync(".vercel/output/config.json", "utf8")) as Deployment;
 const crons = deployment.crons ?? [];
 assert.equal(crons.find((cron) => cron.path === "/api/internal/heartbeat")?.schedule, "0 0 * * *");
@@ -41,3 +44,16 @@ assert.deepEqual(
 	].toSorted(),
 );
 console.log(`Deployment function checks passed: ${functionConfigs.length} functions retain all 13 queue consumers.`);
+
+for (const src of [
+	"/api/internal/automations/turn-ended",
+	"/api/internal/slack/turn-ended",
+	"/api/internal/turn/end-tasks",
+]) {
+	const index = deployment.routes?.findIndex((route) => route.src === src) ?? -1;
+	assert.ok(index >= 0, `${src} must retain its private function alias`);
+	assert.equal(deployment.routes?.[index]?.dest, "/api/internal/turn/settled");
+	const catchAll = deployment.routes?.findIndex((route) => route.dest === "/__server") ?? -1;
+	assert.ok(catchAll >= 0, "The public application server route must remain available");
+	assert.ok(index < catchAll, `${src} must never fall through to the public server`);
+}

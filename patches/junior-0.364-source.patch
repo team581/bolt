@@ -164,10 +164,38 @@ index 57cbee00c..19f69622a 100644
  
  export async function startDevQueue(nitro: Nitro): Promise<void> {
 diff --git a/packages/junior/src/build/nitro-setup.ts b/packages/junior/src/build/nitro-setup.ts
-index f0035e8f8..fa8f45855 100644
+index f0035e8f8..70d3f1126 100644
 --- a/packages/junior/src/build/nitro-setup.ts
 +++ b/packages/junior/src/build/nitro-setup.ts
-@@ -134,11 +134,24 @@ function configureVercelDeployment(
+@@ -18,6 +18,10 @@ import type { Env } from "@/config/fields";
+ import {
+   JUNIOR_AUTO_ARCHIVE_CRON_SCHEDULE,
+   JUNIOR_AUTO_ARCHIVE_ROUTE,
++  JUNIOR_AUTOMATION_TURN_ENDED_CALLBACK_ROUTE,
++  JUNIOR_SLACK_TURN_ENDED_CALLBACK_ROUTE,
++  JUNIOR_TURN_END_TASKS_CALLBACK_ROUTE,
++  JUNIOR_TURN_SETTLED_CALLBACK_ROUTE,
+   JUNIOR_HEARTBEAT_CRON_SCHEDULE,
+   JUNIOR_HEARTBEAT_ROUTE,
+   JUNIOR_RETENTION_CRON_SCHEDULE,
+@@ -129,16 +133,41 @@ function configureVercelDeployment(
+     });
+   }
+ 
++  nitro.options.vercel.config.routes ??= [];
++  for (const route of [
++    JUNIOR_AUTOMATION_TURN_ENDED_CALLBACK_ROUTE,
++    JUNIOR_SLACK_TURN_ENDED_CALLBACK_ROUTE,
++    JUNIOR_TURN_END_TASKS_CALLBACK_ROUTE,
++  ]) {
++    nitro.options.vercel.config.routes.unshift({
++      src: route,
++      dest: JUNIOR_TURN_SETTLED_CALLBACK_ROUTE,
++    });
++  }
++
+   nitro.options.vercel.functions ??= {};
+   nitro.options.vercel.functions.maxDuration = defaultMaxDuration;
  
    nitro.options.vercel.functionRules ??= {};
    const functionRules = nitro.options.vercel.functionRules;
@@ -193,7 +221,7 @@ index f0035e8f8..fa8f45855 100644
      functionRules[route] = {
        ...existingRule,
        maxDuration: defaultMaxDuration,
-@@ -146,7 +159,7 @@ function configureVercelDeployment(
+@@ -146,7 +175,7 @@ function configureVercelDeployment(
          ...existingTriggers.filter(
            (trigger) => trigger.type !== VERCEL_QUEUE_TRIGGER_TYPE,
          ),

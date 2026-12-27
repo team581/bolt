@@ -1363,7 +1363,7 @@ index 74fbbaa..408d21c 100644
  export type JuniorNitroDashboardOptions = JuniorDashboardOptions;
  export interface JuniorPluginModuleReference {
 diff --git a/dist/nitro.js b/dist/nitro.js
-index 73caf36..2ade90a 100644
+index 73caf36..efc100f 100644
 --- a/dist/nitro.js
 +++ b/dist/nitro.js
 @@ -1,9 +1,10 @@
@@ -1374,7 +1374,7 @@ index 73caf36..2ade90a 100644
  import { n as TURN_SETTLED_TOPIC, r as SLACK_PASSIVE_ROUTE_TOPIC, t as ASSISTANT_THREAD_TITLE_TOPIC } from "./title-topic-BRGqXlEi.js";
  import { t as DELIVERY_RETRY_TOPIC } from "./topic-C_JyRbF8.js";
 -import { S as getDeploymentServiceVersion, _ as JUNIOR_TURN_END_TASKS_CALLBACK_ROUTE, a as JUNIOR_AUTO_ARCHIVE_ROUTE, c as JUNIOR_DELIVERY_RETRY_CALLBACK_ROUTE, d as JUNIOR_PLUGIN_TASK_CALLBACK_ROUTE, f as JUNIOR_RETENTION_CRON_SCHEDULE, g as JUNIOR_TURN_ENDED_CALLBACK_ROUTE, h as JUNIOR_SLACK_TURN_ENDED_CALLBACK_ROUTE, i as JUNIOR_AUTO_ARCHIVE_CRON_SCHEDULE, l as JUNIOR_HEARTBEAT_CRON_SCHEDULE, m as JUNIOR_SLACK_PASSIVE_ROUTE_CALLBACK_ROUTE, n as JUNIOR_ASSISTANT_THREAD_TITLE_CALLBACK_ROUTE, o as JUNIOR_CACHE_WARMUP_CALLBACK_ROUTE, p as JUNIOR_RETENTION_ROUTE, r as JUNIOR_AUTOMATION_TURN_ENDED_CALLBACK_ROUTE, s as JUNIOR_CONTEXT_COMPACTION_CALLBACK_ROUTE, t as JUNIOR_ARTIFACT_PUBLISH_CALLBACK_ROUTE, u as JUNIOR_HEARTBEAT_ROUTE, v as JUNIOR_TURN_WAKE_CALLBACK_ROUTE, y as JUNIOR_WORKSPACE_SNAPSHOT_JOB_CALLBACK_ROUTE } from "./deployment-B7X9iBJ3.js";
-+import { C as getDeploymentServiceVersion, a as JUNIOR_AUTO_ARCHIVE_ROUTE, b as JUNIOR_WORKSPACE_SNAPSHOT_JOB_CALLBACK_ROUTE, c as JUNIOR_DELIVERY_RETRY_CALLBACK_ROUTE, d as JUNIOR_PLUGIN_TASK_CALLBACK_ROUTE, f as JUNIOR_RETENTION_CRON_SCHEDULE, g as JUNIOR_TURN_ENDED_CALLBACK_ROUTE, i as JUNIOR_AUTO_ARCHIVE_CRON_SCHEDULE, l as JUNIOR_HEARTBEAT_CRON_SCHEDULE, m as JUNIOR_SLACK_PASSIVE_ROUTE_CALLBACK_ROUTE, n as JUNIOR_ASSISTANT_THREAD_TITLE_CALLBACK_ROUTE, o as JUNIOR_CACHE_WARMUP_CALLBACK_ROUTE, p as JUNIOR_RETENTION_ROUTE, s as JUNIOR_CONTEXT_COMPACTION_CALLBACK_ROUTE, t as JUNIOR_ARTIFACT_PUBLISH_CALLBACK_ROUTE, u as JUNIOR_HEARTBEAT_ROUTE, v as JUNIOR_TURN_SETTLED_CALLBACK_ROUTE, y as JUNIOR_TURN_WAKE_CALLBACK_ROUTE } from "./deployment-BvLTxvR3.js";
++import { C as getDeploymentServiceVersion, _ as JUNIOR_TURN_END_TASKS_CALLBACK_ROUTE, a as JUNIOR_AUTO_ARCHIVE_ROUTE, b as JUNIOR_WORKSPACE_SNAPSHOT_JOB_CALLBACK_ROUTE, c as JUNIOR_DELIVERY_RETRY_CALLBACK_ROUTE, d as JUNIOR_PLUGIN_TASK_CALLBACK_ROUTE, f as JUNIOR_RETENTION_CRON_SCHEDULE, g as JUNIOR_TURN_ENDED_CALLBACK_ROUTE, h as JUNIOR_SLACK_TURN_ENDED_CALLBACK_ROUTE, i as JUNIOR_AUTO_ARCHIVE_CRON_SCHEDULE, l as JUNIOR_HEARTBEAT_CRON_SCHEDULE, m as JUNIOR_SLACK_PASSIVE_ROUTE_CALLBACK_ROUTE, n as JUNIOR_ASSISTANT_THREAD_TITLE_CALLBACK_ROUTE, o as JUNIOR_CACHE_WARMUP_CALLBACK_ROUTE, p as JUNIOR_RETENTION_ROUTE, r as JUNIOR_AUTOMATION_TURN_ENDED_CALLBACK_ROUTE, s as JUNIOR_CONTEXT_COMPACTION_CALLBACK_ROUTE, t as JUNIOR_ARTIFACT_PUBLISH_CALLBACK_ROUTE, u as JUNIOR_HEARTBEAT_ROUTE, v as JUNIOR_TURN_SETTLED_CALLBACK_ROUTE, y as JUNIOR_TURN_WAKE_CALLBACK_ROUTE } from "./deployment-BvLTxvR3.js";
  import { c as isValidPackageName, l as resolvePackageDir, o as resolveHomeDir, t as discoverInstalledPluginPackageContent } from "./package-discovery-MoDvYfl4.js";
  import { pluginCatalogConfigFromPluginSet, pluginRuntimeRegistrationsFromPluginSet } from "./plugins.js";
  import { n as loadPluginSetFromModule, r as resolvePluginModule } from "./plugin-module-CC53AnNk.js";
@@ -1422,7 +1422,20 @@ index 73caf36..2ade90a 100644
  		const built = await buildSystemPrompts(await options.loadPlugins(), options.bot, options.home);
  		return [`export const systemPrompts = ${JSON.stringify(built.systemPrompts)};`, `export const personality = ${JSON.stringify(built.personality)};`].join("\n");
  	};
-@@ -308,16 +302,18 @@ function configureVercelDeployment(nitro, options, env) {
+@@ -304,20 +298,31 @@ function configureVercelDeployment(nitro, options, env) {
+ 		path: JUNIOR_AUTO_ARCHIVE_ROUTE,
+ 		schedule: JUNIOR_AUTO_ARCHIVE_CRON_SCHEDULE
+ 	});
++	nitro.options.vercel.config.routes ??= [];
++	for (const route of [
++		JUNIOR_AUTOMATION_TURN_ENDED_CALLBACK_ROUTE,
++		JUNIOR_SLACK_TURN_ENDED_CALLBACK_ROUTE,
++		JUNIOR_TURN_END_TASKS_CALLBACK_ROUTE
++	]) nitro.options.vercel.config.routes.unshift({
++		src: route,
++		dest: JUNIOR_TURN_SETTLED_CALLBACK_ROUTE
++	});
+ 	nitro.options.vercel.functions ??= {};
  	nitro.options.vercel.functions.maxDuration = defaultMaxDuration;
  	nitro.options.vercel.functionRules ??= {};
  	const functionRules = nitro.options.vercel.functionRules;
