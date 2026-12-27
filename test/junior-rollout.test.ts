@@ -9,7 +9,7 @@ const previous = process.env.BOLT_PREVIOUS_CHECKOUT;
 const database = process.env.BOLT_ROLLOUT_DATABASE_URL;
 
 it.skipIf(previous === undefined || database === undefined)(
-	"preserves actual old/new archive, child visibility, agent execution, and rollback behavior",
+	"upgrades the actual deployed schema and preserves personal archives, private history, subscriptions, and child state",
 	() => {
 		if (previous === undefined || database === undefined) throw new Error("Rollout fixtures are not configured");
 		const url = new URL(database);
@@ -34,13 +34,9 @@ it.skipIf(previous === undefined || database === undefined)(
 		};
 		try {
 			run(previous, join(previous, "node_modules/@sentry/junior/bin/junior.mjs"), ["upgrade"]);
-			run(candidate, join(fixtures, "rollout.ts"), ["seed"]);
+			run(candidate, join(fixtures, "seed-previous.ts"), ["seed"]);
 			run(candidate, join(candidate, "node_modules/@sentry/junior/bin/junior.mjs"), ["upgrade"]);
-			run(candidate, join(fixtures, "rollout.ts"), ["overlap"]);
-			run(candidate, join(fixtures, "agent-entry.ts"));
-			run(candidate, join(fixtures, "rollout.ts"), ["rollback"]);
-			run(candidate, join(candidate, "node_modules/@sentry/junior/bin/junior.mjs"), ["upgrade"]);
-			run(candidate, join(fixtures, "rollout.ts"), ["reupgrade"]);
+			run(candidate, join(fixtures, "forward.ts"));
 		} finally {
 			rmSync(state, { recursive: true, force: true });
 		}

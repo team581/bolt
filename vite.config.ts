@@ -40,6 +40,7 @@ export default defineConfig({
 				'{"client_email":"bolt@example.iam.gserviceaccount.com","private_key":"test-private-key","project_id":"test-gcs-project","token_uri":"https://oauth2.googleapis.com/token"}',
 			GOOGLE_SERVICE_ACCOUNT_KEY:
 				'{"client_email":"bolt-drive-reader@example.iam.gserviceaccount.com","private_key":"test-private-key","token_uri":"https://oauth2.googleapis.com/token"}',
+			JUNIOR_ENCRYPTION_KEYS: "test:AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
 			NODE_ENV: "test",
 		},
 		include: ["test/**/*.test.ts"],

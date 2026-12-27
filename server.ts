@@ -12,13 +12,16 @@ const [{ createApp }, { config }, { plugins }] = await Promise.all([
 const baseURL = config.JUNIOR_BASE_URL ?? "http://localhost:3000";
 const dashboard = { baseURL, authRequired: true, auth: pawthAuth(baseURL) };
 
-export default await createApp({
+export const { app, context } = await createApp({
 	allowedDomains: [identityDomain],
 	dashboard,
 	experimental: { "passive-routing": true },
 	fastModelId: config.BOLT_REPLY_GATE_MODEL_ID,
 	guardianModelId: config.BOLT_REPLY_GATE_MODEL_ID,
 	modelId: config.BOLT_MODEL_ID,
+	memory: { disableExtraction: true, disableRecall: true },
 	plugins,
 	sandbox: { vcpus: 2 },
 });
+
+export default app;

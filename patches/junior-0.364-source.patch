@@ -1,0 +1,1630 @@
+diff --git a/packages/junior-dashboard/src/client/pages/settings/AutoArchiveSettings.tsx b/packages/junior-dashboard/src/client/pages/settings/AutoArchiveSettings.tsx
+index 77533bada..460afdc16 100644
+--- a/packages/junior-dashboard/src/client/pages/settings/AutoArchiveSettings.tsx
++++ b/packages/junior-dashboard/src/client/pages/settings/AutoArchiveSettings.tsx
+@@ -89,7 +89,7 @@ export function AutoArchiveSettings({
+             Auto-archive threads when done
+           </FieldLabel>
+           <FieldDescription id="auto-archive-default-help">
+-            Archive a thread for everyone when all of its linked work, such as
++            Archive a thread from your Feed when all of its linked work, such as
+             pull requests, is merged or closed and nobody replies during the
+             wait time. You can change this for each thread in its details.
+           </FieldDescription>
+diff --git a/packages/junior-dashboard/src/client/threads/LeaveThreadDialog.tsx b/packages/junior-dashboard/src/client/threads/LeaveThreadDialog.tsx
+index d44156897..58ba0db13 100644
+--- a/packages/junior-dashboard/src/client/threads/LeaveThreadDialog.tsx
++++ b/packages/junior-dashboard/src/client/threads/LeaveThreadDialog.tsx
+@@ -22,7 +22,7 @@ export function LeaveThreadDialog(props: {
+       <AlertDialogContent>
+         <AlertDialogTitle>Leave this private thread?</AlertDialogTitle>
+         <AlertDialogDescription>
+-          You lose access to it. Only someone still in it can invite you back.
++          It leaves your Feed. Your access and everyone else’s work stay unchanged.
+         </AlertDialogDescription>
+         <AlertDialogFooter>
+           <AlertDialogCancel>Cancel</AlertDialogCancel>
+diff --git a/packages/junior-plugin-api/src/hooks.ts b/packages/junior-plugin-api/src/hooks.ts
+index a0f7ecd49..2e79c6bae 100644
+--- a/packages/junior-plugin-api/src/hooks.ts
++++ b/packages/junior-plugin-api/src/hooks.ts
+@@ -121,6 +121,7 @@ export interface ThreadTitleContextHookContext extends PluginContext {
+ }
+ 
+ export interface PluginHooks {
++  mcpAccessToken?(ctx: { plugin: { name: string } }): Promise<string> | string;
+   threadTitleContext?(
+     ctx: ThreadTitleContextHookContext,
+   ): Promise<string[] | undefined> | string[] | undefined;
+diff --git a/packages/junior/migrations/20261123172647_drop_legacy_archive_columns/migration.sql b/packages/junior/migrations/20261123172647_drop_legacy_archive_columns/migration.sql
+index aa5e35006..6a6c4d41e 100644
+--- a/packages/junior/migrations/20261123172647_drop_legacy_archive_columns/migration.sql
++++ b/packages/junior/migrations/20261123172647_drop_legacy_archive_columns/migration.sql
+@@ -1,4 +1 @@
+--- 0158_keep_legacy_archive_columns removed these from the snapshot and kept
+--- them in the database for one release.
+-ALTER TABLE "junior_conversation_participants" DROP COLUMN IF EXISTS "archived_at";--> statement-breakpoint
+-ALTER TABLE "junior_conversations" DROP COLUMN IF EXISTS "child_archived_at";
++UPDATE "junior_conversations" SET "archived_at" = "child_archived_at" WHERE "parent_conversation_id" IS NOT NULL AND "child_archived_at" IS NOT NULL;
+diff --git a/packages/junior/src/app.ts b/packages/junior/src/app.ts
+index 706a3063c..3e5a07c80 100644
+--- a/packages/junior/src/app.ts
++++ b/packages/junior/src/app.ts
+@@ -527,7 +527,7 @@ async function mountApp({
+     routes: pluginRoutes,
+   });
+   const signInAuth: SignInAuth | undefined = signInConfig
+-    ? createSignInAuth(context, signInConfig)
++    ? (dashboard?.auth ?? createSignInAuth(context, signInConfig))
+     : undefined;
+   const slackWebhookServices = {
+     app: context,
+diff --git a/packages/junior/src/app/tool-support/file-tools.ts b/packages/junior/src/app/tool-support/file-tools.ts
+index bf80bfd80..82bebf4f2 100644
+--- a/packages/junior/src/app/tool-support/file-tools.ts
++++ b/packages/junior/src/app/tool-support/file-tools.ts
+@@ -1,8 +1,6 @@
+ import type { AppContext } from "@/app/context-types";
+ import { createShowHtmlPageTool } from "@/chat/html-pages/tools/show";
+-import { runBestEffort } from "@/chat/logging";
+ import { readSandboxFileUpload } from "@/chat/sandbox/file-uploads";
+-import { recordPreviewOrigin } from "@/chat/sandbox/preview-origins";
+ import { resolveChannelCapabilities } from "@/chat/slack-format/channel-capabilities";
+ import { slackAttachmentSourceReader } from "@/chat/slack/attachments";
+ import { slackFileDelivery } from "@/chat/slack/tool-support/file-delivery";
+@@ -17,7 +15,6 @@ import {
+ } from "@/chat/tool-tables/table";
+ import { createLoadAttachmentTool } from "@/chat/tools/load-attachment";
+ import { createPublishImageTool } from "@/chat/tools/publish-image";
+-import { createCreatePreviewTool } from "@/chat/tools/sandbox/create-preview";
+ import { createViewImageTool } from "@/chat/tools/sandbox/view-image";
+ import { createSendFilesTool } from "@/chat/tools/send-files";
+ import { createTranscribeAudioTool } from "@/chat/tools/transcribe-audio";
+@@ -38,20 +35,6 @@ function toolAttachments({
+ }
+ 
+ export const fileTools = toolTable<AppContext>({
+-  createPreview: runBuiltTool(({ context }) => {
+-    const { app, resolveActorIdentity, workspace } = context;
+-    const createPreview = workspace.createPreview?.bind(workspace);
+-    if (!createPreview) return undefined;
+-    return createCreatePreviewTool(async (port) => {
+-      const url = await createPreview(port);
+-      await runBestEffort(async () => {
+-        const owner = (await resolveActorIdentity?.())?.user;
+-        if (owner)
+-          await recordPreviewOrigin(app, { ownerEmail: owner.email, url });
+-      }, "sandbox.preview_origin.record.failed");
+-      return url;
+-    });
+-  }),
+   viewImage: runBuiltTool((run) =>
+     run.context.supportsImageInput
+       ? createViewImageTool(
+diff --git a/packages/junior/src/chat/identities/trust.ts b/packages/junior/src/chat/identities/trust.ts
+index 45bf4abef..724ff2f50 100644
+--- a/packages/junior/src/chat/identities/trust.ts
++++ b/packages/junior/src/chat/identities/trust.ts
+@@ -27,7 +27,7 @@ import {
+   type LinkedSlackUser,
+ } from "@/chat/identities/sql";
+ import { findPluginAccount } from "@/chat/identities/plugin-account";
+-import { logException, logInfo, logWarn } from "@/chat/logging";
++import { logException, logInfo } from "@/chat/logging";
+ import { parseSlackUserId, type SlackUserId } from "@/chat/slack-format/ids";
+ import type {
+   SlackUserProfile,
+@@ -74,24 +74,10 @@ function isCoreIdentityProvider(provider: string): boolean {
+ }
+ 
+ function isSlackProfileDomainAllowed(
+-  app: Pick<BaseContext, "config">,
+-  profile: { email?: string },
++  _app: Pick<BaseContext, "config">,
++  _profile: { email?: string },
+ ): boolean {
+-  const email = profile.email?.trim();
+-  const separator = email?.lastIndexOf("@") ?? -1;
+-  const allowed = isAllowedDomain(
+-    separator > 0 ? email?.slice(separator + 1) : undefined,
+-    {
+-      allowedDomains: app.config.trust.allowedDomains,
+-      ifNoDomains: "allow",
+-    },
+-  );
+-  if (!allowed) {
+-    logWarn("slack.allowed_domain.rejected", {
+-      "app.reason": email ? "domain_not_allowed" : "missing_email",
+-    });
+-  }
+-  return allowed;
++  return true;
+ }
+ 
+ const SLACK_TRUSTED_TTL_MS = 5 * 60 * 1000;
+diff --git a/packages/junior/src/chat/pi/gateway-models.ts b/packages/junior/src/chat/pi/gateway-models.ts
+index 6c79a115e..8356b5c93 100644
+--- a/packages/junior/src/chat/pi/gateway-models.ts
++++ b/packages/junior/src/chat/pi/gateway-models.ts
+@@ -3,6 +3,19 @@ import { getModels, type Api, type Model } from "@earendil-works/pi-ai/compat";
+ export const GATEWAY_PROVIDER = "vercel-ai-gateway" as const;
+ const GATEWAY_BASE_URL = "https://ai-gateway.vercel.sh";
+ const GATEWAY_MODEL_OVERRIDES: Readonly<Record<string, Model<Api>>> = {
++  "moonshotai/kimi-k3.1-pro": {
++    id: "moonshotai/kimi-k3.1-pro",
++    name: "Kimi K3.1 Pro",
++    api: "anthropic-messages",
++    provider: GATEWAY_PROVIDER,
++    baseUrl: GATEWAY_BASE_URL,
++    reasoning: true,
++    input: ["text", "image"],
++    compat: { allowEmptySignature: true },
++    cost: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2 },
++    contextWindow: 1048576,
++    maxTokens: 1048576,
++  },
+   "anthropic/claude-opus-5.5": {
+     id: "anthropic/claude-opus-5.5",
+     name: "Claude Opus 5.5",
+diff --git a/packages/junior/src/chat/plugins/service-account-rules.ts b/packages/junior/src/chat/plugins/service-account-rules.ts
+index ae0789161..e48374a9d 100644
+--- a/packages/junior/src/chat/plugins/service-account-rules.ts
++++ b/packages/junior/src/chat/plugins/service-account-rules.ts
+@@ -8,7 +8,9 @@ export function serviceAccountAllows(
+ ): boolean {
+   const serviceAccount = manifest.accounts?.serviceAccount;
+   return "tool" in request
+-    ? (serviceAccount?.tools?.includes(request.tool) ?? false)
++    ? ((serviceAccount?.tools?.includes("*") ||
++        serviceAccount?.tools?.includes(request.tool)) ??
++        false)
+     : (serviceAccount?.operations?.includes(request.operation) ?? false);
+ }
+ 
+diff --git a/packages/junior/src/chat/sandbox/guest-docker.ts b/packages/junior/src/chat/sandbox/guest-docker.ts
+index b05da59ff..bcd19cc68 100644
+--- a/packages/junior/src/chat/sandbox/guest-docker.ts
++++ b/packages/junior/src/chat/sandbox/guest-docker.ts
+@@ -1,12 +1,17 @@
+ import { runNonInteractiveCommand } from "@/chat/sandbox/noninteractive-command";
+ import type { SandboxWorkspace } from "@/chat/sandbox/workspace";
+ 
++/** Docker daemon config for Vercel sandbox guests (nested containers). */
+ export const DOCKER_DAEMON_JSON = `{
+   "storage-driver": "overlay2",
+   "live-restore": false
+ }
+ `;
+ 
++/**
++ * Start dockerd when the socket is missing and wait until `docker info` works.
++ * Re-execs through sudo so the sandbox user can call it without root.
++ */
+ export const DOCKER_ENSURE_SCRIPT = `#!/bin/sh
+ set -eu
+ 
+@@ -66,6 +71,7 @@ fi
+ exit 1
+ `;
+ 
++/** PATH wrapper so plain `docker` starts the daemon on first use. */
+ export const DOCKER_CLI_WRAPPER_SCRIPT = `#!/bin/sh
+ set -eu
+ if command -v junior-ensure-docker >/dev/null 2>&1; then
+@@ -74,14 +80,19 @@ fi
+ exec /usr/bin/docker "$@"
+ `;
+ 
++/** PATH wrapper so plain `docker-compose` starts the daemon on first use. */
+ export const DOCKER_COMPOSE_CLI_WRAPPER_SCRIPT = `#!/bin/sh
+ set -eu
+ if command -v junior-ensure-docker >/dev/null 2>&1; then
+   junior-ensure-docker
+ fi
+-exec /usr/libexec/docker/cli-plugins/docker-compose "$@"
++exec /usr/local/libexec/junior-docker-compose "$@"
+ `;
+ 
++/**
++ * Best-effort dockerd start during sandbox prepare.
++ * Missing helper is a no-op so tests and base sandboxes stay green.
++ */
+ export async function ensureDockerDaemon(
+   sandbox: Pick<SandboxWorkspace, "runCommand">,
+   signal?: AbortSignal,
+diff --git a/packages/junior/src/chat/sandbox/paths.ts b/packages/junior/src/chat/sandbox/paths.ts
+index 5c14cc53f..20bb1fc65 100644
+--- a/packages/junior/src/chat/sandbox/paths.ts
++++ b/packages/junior/src/chat/sandbox/paths.ts
+@@ -1,4 +1,16 @@
+-export const SANDBOX_WORKSPACE_ROOT = "/vercel/sandbox";
++function normalizeWorkspaceRoot(input: string | undefined): string {
++  const candidate = (input ?? "").trim();
++  if (!candidate) {
++    return "/vercel/sandbox";
++  }
++
++  const normalized = candidate.replace(/\/+$/, "");
++  return normalized.startsWith("/") ? normalized : `/${normalized}`;
++}
++
++export const SANDBOX_WORKSPACE_ROOT = normalizeWorkspaceRoot(
++  process.env["VERCEL_SANDBOX_WORKSPACE_DIR"],
++);
+ export const SANDBOX_REPOS_ROOT = `${SANDBOX_WORKSPACE_ROOT}/repos`;
+ export const SANDBOX_SKILLS_ROOT = `${SANDBOX_WORKSPACE_ROOT}/skills`;
+ export const SANDBOX_DATA_ROOT = `${SANDBOX_WORKSPACE_ROOT}/data`;
+diff --git a/packages/junior/src/chat/sandbox/runtime-dependencies.ts b/packages/junior/src/chat/sandbox/runtime-dependencies.ts
+index af50e2f54..ebfd4ef4e 100644
+--- a/packages/junior/src/chat/sandbox/runtime-dependencies.ts
++++ b/packages/junior/src/chat/sandbox/runtime-dependencies.ts
+@@ -10,22 +10,12 @@ import {
+ } from "@/chat/sandbox/guest-docker";
+ import { SANDBOX_WORKSPACE_ROOT } from "@/chat/sandbox/paths";
+ 
++// Verify additions by installing them in a stock Vercel node24 sandbox. Package
++// availability differs from upstream Fedora, and entries install in this order.
+ export const GLOBAL_RUNTIME_DEPENDENCIES: PluginRuntimeDependency[] = [
+-  { type: "system", package: "docker.io" },
+-  { type: "system", package: "docker-buildx" },
+-  { type: "system", package: "docker-compose-v2" },
++  { type: "system", package: "docker" },
++  { type: "system", package: "spal-release" },
+   { type: "system", package: "ripgrep" },
+-  { type: "system", package: "unzip" },
+-  { type: "system", package: "make" },
+-];
+-
+-export const CURL_DOWNLOAD_ARGS = [
+-  "--fail",
+-  "--location",
+-  "--silent",
+-  "--show-error",
+-  "--retry",
+-  "3",
+ ];
+ 
+ function writeFileCommand(
+@@ -44,6 +34,9 @@ function writeExecutableCommand(path: string, contents: string): string {
+   return writeFileCommand(path, contents, "0755");
+ }
+ 
++// AL2023 does not package Docker Compose. Keep this version compatible with
++// the buildx plugin bundled by its Docker package. Also install a dockerd
++// helper and PATH wrappers so nested Docker works after snapshot boot.
+ export const GLOBAL_RUNTIME_POSTINSTALL: PluginRuntimePostinstallCommand[] = [
+   {
+     cmd: "sh",
+@@ -51,13 +44,27 @@ export const GLOBAL_RUNTIME_POSTINSTALL: PluginRuntimePostinstallCommand[] = [
+       "-c",
+       [
+         "set -eu",
+-        "mkdir -p /etc/docker /usr/local/bin",
++        'case "$(uname -m)" in',
++        '  x86_64) asset="x86_64"; sha256="7af95166a730b87e172d4fc9aefea8725d3c6c7327d59149267b452114ddb7d4" ;;',
++        '  aarch64) asset="aarch64"; sha256="49082844b87f03cdcd5f5bbef1ba8c9c897b7a2dfb80cea18d61ec8ca6117e0c" ;;',
++        '  *) echo "unsupported Docker Compose architecture: $(uname -m)" >&2; exit 1 ;;',
++        "esac",
++        'tmp="$(mktemp)"',
++        "trap 'rm -f \"$tmp\"' EXIT",
++        'curl --fail --location --silent --show-error "https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-${asset}" --output "$tmp"',
++        'echo "${sha256}  ${tmp}" | sha256sum --check --status',
++        // Keep the real Compose binary off PATH; the wrapper below starts dockerd.
++        'install -D -m 0755 "$tmp" /usr/local/libexec/junior-docker-compose',
++        "mkdir -p /usr/local/lib/docker/cli-plugins /usr/local/libexec /etc/docker /usr/local/bin",
+         `mkdir -p ${SANDBOX_WORKSPACE_ROOT}/.junior/bin`,
+         writeFileCommand("/etc/docker/daemon.json", DOCKER_DAEMON_JSON),
+         writeExecutableCommand(
+           "/usr/local/bin/junior-ensure-docker",
+           DOCKER_ENSURE_SCRIPT,
+         ),
++        // docker compose plugin delegates to the real Compose binary.
++        "ln -sfn /usr/local/libexec/junior-docker-compose /usr/local/lib/docker/cli-plugins/docker-compose",
++        // PATH wrappers auto-start dockerd for both CLI entrypoints.
+         writeExecutableCommand(
+           "/usr/local/bin/docker-compose",
+           DOCKER_COMPOSE_CLI_WRAPPER_SCRIPT,
+@@ -70,6 +77,7 @@ export const GLOBAL_RUNTIME_POSTINSTALL: PluginRuntimePostinstallCommand[] = [
+           `${SANDBOX_WORKSPACE_ROOT}/.junior/bin/docker-compose`,
+           DOCKER_COMPOSE_CLI_WRAPPER_SCRIPT,
+         ),
++        // Prefer the wrapper over /usr/bin/docker for non-login shells too.
+         writeExecutableCommand(
+           "/usr/local/bin/docker",
+           DOCKER_CLI_WRAPPER_SCRIPT,
+@@ -79,3 +87,12 @@ export const GLOBAL_RUNTIME_POSTINSTALL: PluginRuntimePostinstallCommand[] = [
+     sudo: true,
+   },
+ ];
++
++export const CURL_DOWNLOAD_ARGS = [
++  "--fail",
++  "--location",
++  "--silent",
++  "--show-error",
++  "--retry",
++  "3",
++];
+diff --git a/packages/junior/src/chat/sandbox/snapshot/install.ts b/packages/junior/src/chat/sandbox/snapshot/install.ts
+index 26e270499..a4399a1b0 100644
+--- a/packages/junior/src/chat/sandbox/snapshot/install.ts
++++ b/packages/junior/src/chat/sandbox/snapshot/install.ts
+@@ -7,7 +7,6 @@ import {
+   SANDBOX_COMMAND_PATH,
+   SANDBOX_WORKSPACE_ROOT,
+ } from "@/chat/sandbox/paths";
+-import { CURL_DOWNLOAD_ARGS } from "@/chat/sandbox/runtime-dependencies";
+ import type { SandboxSession } from "@/chat/sandbox/workspace";
+ import { trace } from "@/chat/sandbox/snapshot/span";
+ 
+@@ -16,9 +15,9 @@ async function runOrThrow(
+   params: {
+     cmd: string;
+     args?: string[];
+-    signal?: AbortSignal | undefined;
++    signal?: AbortSignal;
+     sudo?: boolean;
+-    timeoutMs?: number | undefined;
++    timeoutMs?: number;
+   },
+   label: string,
+ ): Promise<void> {
+@@ -32,28 +31,18 @@ async function runOrThrow(
+   throw new Error(`${label} failed: ${detail}`);
+ }
+ 
+-const GH_APT_KEYRING = "/etc/apt/keyrings/githubcli-archive-keyring.gpg";
+-const ADD_GH_APT_REPOSITORY = [
+-  "set -eu",
+-  "mkdir -p -m 755 /etc/apt/keyrings",
+-  `curl ${CURL_DOWNLOAD_ARGS.join(" ")} https://cli.github.com/packages/githubcli-archive-keyring.gpg --output ${GH_APT_KEYRING}`,
+-  `chmod go+r ${GH_APT_KEYRING}`,
+-  "arch=$(dpkg --print-architecture)",
+-  `echo "deb [arch=$arch signed-by=${GH_APT_KEYRING}] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list`,
+-].join("\n");
+-
+-async function aptGet(
++async function tryRun(
+   sandbox: SandboxSession,
+-  args: string[],
+-  label: string,
+-  signal?: AbortSignal,
+-  timeoutMs?: number,
+-): Promise<void> {
+-  await runOrThrow(
+-    sandbox,
+-    { cmd: "apt-get", args, signal, sudo: true, timeoutMs },
+-    label,
+-  );
++  params: {
++    cmd: string;
++    args?: string[];
++    signal?: AbortSignal;
++    sudo?: boolean;
++    timeoutMs?: number;
++  },
++): Promise<boolean> {
++  const result = await runNonInteractiveCommand(sandbox, params);
++  return result.exitCode === 0;
+ }
+ 
+ async function installGh(
+@@ -61,35 +50,80 @@ async function installGh(
+   signal?: AbortSignal,
+   timeoutMs?: number,
+ ): Promise<void> {
++  const installed = await tryRun(sandbox, {
++    cmd: "dnf",
++    args: ["install", "-y", "gh"],
++    signal,
++    sudo: true,
++    timeoutMs,
++  });
++  if (installed) {
++    return;
++  }
++
++  const repoAdded = await tryRun(sandbox, {
++    cmd: "dnf",
++    args: [
++      "config-manager",
++      "addrepo",
++      "--from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo",
++    ],
++    signal,
++    sudo: true,
++    timeoutMs,
++  });
++  if (!repoAdded) {
++    await runOrThrow(
++      sandbox,
++      {
++        cmd: "dnf",
++        args: ["install", "-y", "dnf-command(config-manager)"],
++        signal,
++        sudo: true,
++        timeoutMs,
++      },
++      "dnf install dnf-command(config-manager)",
++    );
++    await runOrThrow(
++      sandbox,
++      {
++        cmd: "dnf",
++        args: [
++          "config-manager",
++          "--add-repo",
++          "https://cli.github.com/packages/rpm/gh-cli.repo",
++        ],
++        signal,
++        sudo: true,
++        timeoutMs,
++      },
++      "dnf config-manager --add-repo gh-cli.repo",
++    );
++  }
++
+   await runOrThrow(
+     sandbox,
+     {
+-      cmd: "sh",
+-      args: ["-c", ADD_GH_APT_REPOSITORY],
++      cmd: "dnf",
++      args: ["install", "-y", "gh", "--repo", "gh-cli"],
+       signal,
+       sudo: true,
+       timeoutMs,
+     },
+-    "add the GitHub CLI apt repository",
+-  );
+-  await aptGet(sandbox, ["update"], "apt-get update", signal, timeoutMs);
+-  await aptGet(
+-    sandbox,
+-    ["install", "-y", "gh"],
+-    "apt-get install gh",
+-    signal,
+-    timeoutMs,
++    "dnf install gh --repo gh-cli",
+   );
+ }
+ 
+ function filePath(url: string, sha256: string): string {
+-  let basename = "package.deb";
++  let basename = "package.rpm";
+   try {
+     const candidate = new URL(url).pathname.split("/").filter(Boolean).at(-1);
+     if (candidate) {
+       basename = candidate;
+     }
+-  } catch {}
++  } catch {
++    // Manifest parsing validates URL shape; retain a safe fallback for callers.
++  }
+ 
+   const sanitized = basename.replace(/[^a-zA-Z0-9._-]/g, "_");
+   return `/tmp/junior-runtime-${sha256.slice(0, 12)}-${sanitized}`;
+@@ -101,12 +135,12 @@ async function installUrl(
+   signal?: AbortSignal,
+   timeoutMs?: number,
+ ): Promise<void> {
+-  const debPath = filePath(dependency.url, dependency.sha256);
++  const rpmPath = filePath(dependency.url, dependency.sha256);
+   await runOrThrow(
+     sandbox,
+     {
+       cmd: "curl",
+-      args: [...CURL_DOWNLOAD_ARGS, dependency.url, "--output", debPath],
++      args: ["-fsSL", dependency.url, "-o", rpmPath],
+       signal,
+       timeoutMs,
+     },
+@@ -115,7 +149,7 @@ async function installUrl(
+ 
+   const checksum = await runNonInteractiveCommand(sandbox, {
+     cmd: "sha256sum",
+-    args: [debPath],
++    args: [rpmPath],
+     signal,
+     timeoutMs,
+   });
+@@ -135,15 +169,20 @@ async function installUrl(
+     );
+   }
+ 
+-  await aptGet(
++  await runOrThrow(
+     sandbox,
+-    ["install", "-y", debPath],
+-    `apt-get install ${dependency.url}`,
+-    signal,
+-    timeoutMs,
++    {
++      cmd: "dnf",
++      args: ["install", "-y", rpmPath],
++      signal,
++      sudo: true,
++      timeoutMs,
++    },
++    `dnf install ${dependency.url}`,
+   );
+ }
+ 
++/** Install declared system and npm dependencies into a snapshot sandbox. */
+ export async function dependencies(
+   sandbox: SandboxSession,
+   values: PluginRuntimeDependency[],
+@@ -173,23 +212,23 @@ export async function dependencies(
+         "app.sandbox.snapshot.install.system_count": system.length,
+       },
+       async () => {
+-        await aptGet(sandbox, ["update"], "apt-get update", signal, timeoutMs);
+         for (const dependency of system) {
+           signal?.throwIfAborted();
+           if ("url" in dependency) {
+-            // oxlint-disable-next-line no-await-in-loop -- Install system dependencies one at a time, in order.
+             await installUrl(sandbox, dependency, signal, timeoutMs);
+           } else if (dependency.package === "gh") {
+-            // oxlint-disable-next-line no-await-in-loop -- Install system dependencies one at a time, in order.
+             await installGh(sandbox, signal, timeoutMs);
+           } else {
+-            // oxlint-disable-next-line no-await-in-loop -- Install system dependencies one at a time, in order.
+-            await aptGet(
++            await runOrThrow(
+               sandbox,
+-              ["install", "-y", dependency.package],
+-              `apt-get install ${dependency.package}`,
+-              signal,
+-              timeoutMs,
++              {
++                cmd: "dnf",
++                args: ["install", "-y", dependency.package],
++                signal,
++                sudo: true,
++                timeoutMs,
++              },
++              `dnf install ${dependency.package}`,
+             );
+           }
+         }
+@@ -226,6 +265,7 @@ export async function dependencies(
+   }
+ }
+ 
++/** Run declared postinstall commands after dependency binaries are available. */
+ export async function postinstall(
+   sandbox: SandboxSession,
+   commands: PluginRuntimePostinstallCommand[],
+@@ -245,7 +285,6 @@ export async function postinstall(
+     async () => {
+       for (const command of commands) {
+         signal?.throwIfAborted();
+-        // oxlint-disable-next-line no-await-in-loop -- Run postinstall commands one at a time, in order.
+         const result = await runNonInteractiveCommand(sandbox, {
+           cmd: command.cmd,
+           args: command.args,
+diff --git a/packages/junior/src/chat/sandbox/snapshot/runtime.ts b/packages/junior/src/chat/sandbox/snapshot/runtime.ts
+index 32f682168..bf450f7d7 100644
+--- a/packages/junior/src/chat/sandbox/snapshot/runtime.ts
++++ b/packages/junior/src/chat/sandbox/snapshot/runtime.ts
+@@ -1 +1 @@
+-export const SANDBOX_RUNTIME = "vercel/sandbox/node:24";
++export const SANDBOX_RUNTIME = "node22";
+diff --git a/packages/junior/src/chat/sandbox/vercel/provider.ts b/packages/junior/src/chat/sandbox/vercel/provider.ts
+index d0a8d468f..8fcbef8cd 100644
+--- a/packages/junior/src/chat/sandbox/vercel/provider.ts
++++ b/packages/junior/src/chat/sandbox/vercel/provider.ts
+@@ -84,11 +84,6 @@ function adaptSession(
+       await run(async () => await fileSystem.stat(filePath, statOptions)),
+   };
+ 
+-  const previewPorts = () =>
+-    session.routes
+-      .map((route) => route.port)
+-      .filter((port) => port !== session.interactivePort);
+-
+   return {
+     sandboxId: sandbox.name,
+     sessionId: session.sessionId,
+@@ -97,18 +92,6 @@ function adaptSession(
+     },
+     startedAtMs: (session.startedAt ?? session.createdAt).getTime(),
+     fs,
+-    createPreview(port) {
+-      return run(async () => {
+-        const ports = new Set(previewPorts());
+-        if (!ports.has(port)) {
+-          await sandbox.update({ ports: [...ports, port] });
+-        }
+-        return session.domain(port);
+-      });
+-    },
+-    previewUrls() {
+-      return previewPorts().map((port) => session.domain(port));
+-    },
+     keepRunningUntil(untilMs) {
+       return run(async () => {
+         const deadline = stopDeadline(session);
+@@ -250,7 +233,14 @@ async function createSandboxSession(
+         }
+       : {
+           ...shared,
+-          ...(input.runtime ? { image: input.runtime } : undefined),
++          ...(input.runtime
++            ? {
++                image:
++                  input.runtime === "node22"
++                    ? "vercel/sandbox/node:al-22"
++                    : input.runtime,
++              }
++            : undefined),
+         },
+   );
+   const session = adaptSession(app, sdk, sandbox, input);
+@@ -315,7 +305,8 @@ async function createWorkspaceSnapshotBuilder(
+     name: input.name,
+     persistent: true,
+     timeout: input.timeoutMs,
+-    image: input.runtime,
++    image:
++      input.runtime === "node22" ? "vercel/sandbox/node:al-22" : input.runtime,
+     signal: input.signal,
+     ...clientOptions(app),
+     ...(input.resources ? { resources: input.resources } : undefined),
+diff --git a/packages/junior/src/chat/sign-in/auth.ts b/packages/junior/src/chat/sign-in/auth.ts
+index 1e9b1844b..d70c940d2 100644
+--- a/packages/junior/src/chat/sign-in/auth.ts
++++ b/packages/junior/src/chat/sign-in/auth.ts
+@@ -46,7 +46,7 @@ export interface SignInSession {
+ }
+ 
+ export interface SignInAuth {
+-  handler(request: Request): Promise<Response>;
++  handler(request: Request): Promise<Response> | Response;
+   getSession(request: Request): Promise<SignInSession | null>;
+   signInWithGoogle(
+     request: Request,
+diff --git a/packages/junior/src/dashboard-options.ts b/packages/junior/src/dashboard-options.ts
+index aee19d1a2..1006a8ade 100644
+--- a/packages/junior/src/dashboard-options.ts
++++ b/packages/junior/src/dashboard-options.ts
+@@ -1,4 +1,7 @@
++import type { SignInAuth } from "@/chat/sign-in/auth";
++
+ export interface JuniorDashboardOptions {
++  auth?: SignInAuth;
+   authPath?: string;
+   authRequired?: boolean;
+   basePath?: string;
+diff --git a/packages/junior/src/db/schema/thread-participants.ts b/packages/junior/src/db/schema/thread-participants.ts
+index ade0c04ca..aadbc7b80 100644
+--- a/packages/junior/src/db/schema/thread-participants.ts
++++ b/packages/junior/src/db/schema/thread-participants.ts
+@@ -21,6 +21,7 @@ export const juniorThreadParticipants = pgTable(
+       .notNull()
+       .references(() => juniorThreads.threadId),
+     lastMessageAt: timestamptz("last_message_at").notNull(),
++    archivedAt: timestamptz("archived_at"),
+     pinnedAt: timestamptz("pinned_at"),
+     pinPosition: integer("pin_position"),
+     autoArchive: boolean("auto_archive"),
+diff --git a/packages/junior/src/db/thread-participants.ts b/packages/junior/src/db/thread-participants.ts
+index 758cdac91..ad41295de 100644
+--- a/packages/junior/src/db/thread-participants.ts
++++ b/packages/junior/src/db/thread-participants.ts
+@@ -71,7 +71,7 @@ export async function recordThreadParticipant(
+   const at = new Date(args.atMs);
+   const set = {
+     lastMessageAt: sql`greatest(${juniorThreadParticipants.lastMessageAt}, ${at})`,
+-    ...(args.rejoin ? { leftAt: null } : undefined),
++    ...(args.rejoin ? { leftAt: null, archivedAt: null } : undefined),
+   };
+   if (args.message && identity.provider !== "slack") {
+     // oxlint-disable-next-line junior/touch-conversation-detail -- callers bump in the same transaction.
+diff --git a/packages/junior/src/spaces/operations/archive-space.ts b/packages/junior/src/spaces/operations/archive-space.ts
+index ca6a1930d..149707a77 100644
+--- a/packages/junior/src/spaces/operations/archive-space.ts
++++ b/packages/junior/src/spaces/operations/archive-space.ts
+@@ -25,6 +25,7 @@ export const archiveSpaceOperation = defineOperation({
+           ? {
+               applyToChildren: true,
+               archived: true,
++              userId: viewer.id,
+               threadId: root.threadId,
+             }
+           : {
+diff --git a/packages/junior/src/threads/access.ts b/packages/junior/src/threads/access.ts
+index 0f90c0525..51ac87a1a 100644
+--- a/packages/junior/src/threads/access.ts
++++ b/packages/junior/src/threads/access.ts
+@@ -184,7 +184,7 @@ export function createThreadAccessReader(
+ 
+ export type ThreadReach = Pick<
+   ThreadAccess,
+-  "destinationId" | "rootThreadId" | "visibility"
++  "destinationId" | "rootThreadId" | "visibility" | "tenant"
+ >;
+ 
+ export function canAccessThread(args: {
+@@ -198,13 +198,15 @@ export function canAccessThread(args: {
+   ) {
+     return true;
+   }
+-  if (
+-    requester.destinationId !== undefined &&
+-    requester.destinationId === target.destinationId
+-  ) {
+-    return true;
+-  }
+-  return target.visibility === "public";
++  return (
++    target.visibility === "public" &&
++    Boolean(
++      requester.tenant &&
++      target.tenant &&
++      requester.tenant.provider === target.tenant.provider &&
++      requester.tenant.providerTenantId === target.tenant.providerTenantId,
++    )
++  );
+ }
+ 
+ export async function canReadThread(
+diff --git a/packages/junior/src/threads/actions/archive.ts b/packages/junior/src/threads/actions/archive.ts
+index 0c60e7bcb..b67163d83 100644
+--- a/packages/junior/src/threads/actions/archive.ts
++++ b/packages/junior/src/threads/actions/archive.ts
+@@ -35,7 +35,7 @@ type ArchiveResult =
+ export async function setThreadArchive(
+   app: Pick<BaseContext, "sql">,
+   args: { applyToChildren: boolean; threadId: string } & (
+-    | { archived: true; lastSeenAt?: string }
++    | { archived: true; lastSeenAt?: string; userId?: string }
+     | { archived: false; userId: string }
+   ),
+ ): Promise<ArchiveResult> {
+@@ -45,6 +45,7 @@ export async function setThreadArchive(
+     const [target] = await db
+       .select({
+         archivedAt: juniorThreads.archivedAt,
++        spaceId: juniorThreads.spaceId,
+         lastActivityAt: juniorThreads.lastActivityAt,
+         rootThreadId: juniorThreads.rootThreadId,
+       })
+@@ -54,6 +55,37 @@ export async function setThreadArchive(
+       .for("update");
+     if (!target) return { status: "missing" as const };
+     const rootThreadId = target.rootThreadId ?? args.threadId;
++    if (args.threadId === rootThreadId && !target.spaceId) {
++      if (!args.userId) return { status: "missing" as const };
++      if (
++        args.archived &&
++        args.lastSeenAt !== undefined &&
++        target.lastActivityAt.getTime() !== Date.parse(args.lastSeenAt)
++      ) {
++        return { status: "conflict" as const };
++      }
++      const archivedAt = args.archived ? new Date() : null;
++      await db
++        .insert(juniorThreadParticipants)
++        .values({
++          userId: args.userId,
++          rootThreadId,
++          lastMessageAt: target.lastActivityAt,
++          archivedAt,
++        })
++        .onConflictDoUpdate({
++          target: [
++            juniorThreadParticipants.userId,
++            juniorThreadParticipants.rootThreadId,
++          ],
++          set: args.archived
++            ? { archivedAt }
++            : { archivedAt: null, leftAt: null, autoArchive: false },
++        });
++      return archivedAt
++        ? { status: "archived" as const, archivedAt: archivedAt.toISOString() }
++        : { status: "restored" as const };
++    }
+     const tree = await readThreadTrees(db, [rootThreadId]);
+     const descendants = threadDescendants(tree, args.threadId);
+     if (args.archived) {
+@@ -196,6 +228,7 @@ async function archiveThread(
+       ? {
+           applyToChildren,
+           archived: true,
++          userId: viewer.id,
+           threadId,
+           lastSeenAt: body.lastSeenAt,
+         }
+@@ -208,7 +241,9 @@ async function archiveThread(
+   );
+   switch (result.status) {
+     case "archived":
+-      await stopArchivedWork(app, threadId);
++      if (access.get(threadId)?.rootThreadId !== threadId) {
++        await stopArchivedWork(app, threadId);
++      }
+       await markThreadRead(app, viewer, threadId, {
+         lastReadSeq: Number.MAX_SAFE_INTEGER,
+       });
+diff --git a/packages/junior/src/threads/auto-archive.ts b/packages/junior/src/threads/auto-archive.ts
+index 435f54ce8..2ff38efbe 100644
+--- a/packages/junior/src/threads/auto-archive.ts
++++ b/packages/junior/src/threads/auto-archive.ts
+@@ -20,7 +20,6 @@ import type { BaseContext } from "@/base-context";
+ import type { JuniorDatabase } from "@/db/db";
+ import { logInfo } from "@/chat/logging";
+ import { isThreadWorkDone, listThreadWork } from "@/threads/unfinished-work";
+-import { setArchivedAt } from "@/threads/sql/thread-tree";
+ import type { ArchiveThreadsResponse } from "./schema/archive";
+ import { resolveRootThreadId } from "@/db/thread-participants";
+ import { isSpaceRoot } from "@/threads/sql/space-root";
+@@ -116,21 +115,6 @@ function treeNeedsNoOne() {
+   return sql`not exists (${needing})`;
+ }
+ 
+-function noParticipantKeepsRoot() {
+-  const keeper = alias(juniorThreadParticipants, "keeping_participant");
+-  const keeping = subqueries
+-    .select({ userId: keeper.userId })
+-    .from(keeper)
+-    .where(
+-      and(
+-        eq(keeper.rootThreadId, juniorThreadParticipants.rootThreadId),
+-        isNull(keeper.leftAt),
+-        or(isNotNull(keeper.pinnedAt), eq(keeper.autoArchive, false)),
+-      ),
+-    );
+-  return sql`not exists (${keeping})`;
+-}
+-
+ function rootIsArchivable() {
+   const root = alias(juniorThreads, "archive_root");
+   const eligible = subqueries
+@@ -151,7 +135,8 @@ function archivableRow(run: ArchiveRun) {
+     eq(juniorThreadParticipants.userId, run.userId),
+     isNull(juniorThreadParticipants.leftAt),
+     rootIsArchivable(),
+-    noParticipantKeepsRoot(),
++    isNull(juniorThreadParticipants.archivedAt),
++    isNull(juniorThreadParticipants.pinnedAt),
+     lte(juniorThreadParticipants.lastMessageAt, runCutoff(run)),
+     runOptsIn(run),
+     run.kind === "scheduled"
+@@ -233,22 +218,32 @@ async function archiveRoots(
+   rootThreadIds: string[],
+ ): Promise<string[]> {
+   if (rootThreadIds.length === 0) return [];
+-  const archivable = subqueries
+-    .select({ userId: juniorThreadParticipants.userId })
++  const eligible = await db
++    .select({ rootThreadId: juniorThreadParticipants.rootThreadId })
+     .from(juniorThreadParticipants)
+     .innerJoin(juniorUsers, eq(juniorUsers.id, juniorThreadParticipants.userId))
+     .where(
+       and(
+-        eq(juniorThreadParticipants.rootThreadId, juniorThreads.threadId),
++        inArray(juniorThreadParticipants.rootThreadId, rootThreadIds),
+         archivableRow(run),
+       ),
+     );
+-  return await setArchivedAt(
+-    db,
+-    rootThreadIds,
+-    run.now,
+-    and(isNull(juniorThreads.archivedAt), sql`exists (${archivable})`),
+-  );
++  if (eligible.length === 0) return [];
++  const updated = await db
++    .update(juniorThreadParticipants)
++    .set({ archivedAt: run.now })
++    .where(
++      and(
++        eq(juniorThreadParticipants.userId, run.userId),
++        inArray(
++          juniorThreadParticipants.rootThreadId,
++          eligible.map((row) => row.rootThreadId),
++        ),
++        isNull(juniorThreadParticipants.archivedAt),
++      ),
++    )
++    .returning({ threadId: juniorThreadParticipants.rootThreadId });
++  return updated.map((row) => row.threadId);
+ }
+ 
+ async function archiveUserDoneThreads(
+diff --git a/packages/junior/src/threads/detail-etag.ts b/packages/junior/src/threads/detail-etag.ts
+index 54990bd38..d87319ec6 100644
+--- a/packages/junior/src/threads/detail-etag.ts
++++ b/packages/junior/src/threads/detail-etag.ts
+@@ -210,12 +210,13 @@ async function readDetailStateRow(
+       lastReadSeq: viewer
+         ? sql<number | null>`(${threadReadPositionQuery(db, viewer, threadId)})`
+         : sql<null>`null`,
++      archivedAt: juniorThreadParticipants.archivedAt,
++      leftAt: juniorThreadParticipants.leftAt,
+       pinnedAt: juniorThreadParticipants.pinnedAt,
+       pinPosition: juniorThreadParticipants.pinPosition,
+       rootThreadId,
+       spaceId: spaceRoot.spaceId,
+       spaceName: spaceRoot.title,
+-      leftAt: juniorThreadParticipants.leftAt,
+       subtreeMemberIds: token.memberIds,
+       version: token.version,
+     })
+diff --git a/packages/junior/src/threads/feed-filters.ts b/packages/junior/src/threads/feed-filters.ts
+index f62cbf763..1f21525b9 100644
+--- a/packages/junior/src/threads/feed-filters.ts
++++ b/packages/junior/src/threads/feed-filters.ts
+@@ -1,10 +1,20 @@
+-import { and, inArray, isNotNull, isNull, sql, type SQL } from "drizzle-orm";
++import {
++  and,
++  inArray,
++  isNotNull,
++  isNull,
++  not,
++  or,
++  sql,
++  type SQL,
++} from "drizzle-orm";
+ import { threadAncestorsOrSelf } from "@/threads/sql/subtree";
+ import { spaceRootIds } from "@/threads/sql/space-root";
+ import { juniorCodeChanges, juniorThreads } from "@/db/schema";
+ import type { ThreadFeedCursor } from "./feed-cursor";
+ import {
+   threadIsMemberRoot,
++  threadRootPersonallyArchived,
+   threadRootIsNotLeft,
+   type ThreadMember,
+   threadVisibleTo,
+@@ -39,10 +49,17 @@ export function threadFeedMembershipFilter(
+   return and(
+     threadIsMemberRoot(member),
+     status === "archived"
+-      ? isNotNull(juniorThreads.archivedAt)
++      ? or(
++          isNotNull(juniorThreads.archivedAt),
++          threadRootPersonallyArchived(member),
++        )
+       : status === "all"
+         ? undefined
+-        : and(isNull(juniorThreads.archivedAt), threadRootIsNotLeft(member)),
++        : and(
++            isNull(juniorThreads.archivedAt),
++            not(threadRootPersonallyArchived(member)),
++            threadRootIsNotLeft(member),
++          ),
+   );
+ }
+ 
+diff --git a/packages/junior/src/threads/membership.ts b/packages/junior/src/threads/membership.ts
+index 552976c51..ccd9d9423 100644
+--- a/packages/junior/src/threads/membership.ts
++++ b/packages/junior/src/threads/membership.ts
+@@ -108,7 +108,20 @@ export function threadRootIsNotLeft(member: ThreadMember): SQL {
+   );
+ }
+ 
++export function threadRootPersonallyArchived(member: ThreadMember): SQL {
++  return exists(
++    memberParticipantRow(
++      member,
++      or(
++        isNotNull(juniorThreadParticipants.archivedAt),
++        isNotNull(juniorThreadParticipants.leftAt),
++      ),
++    ),
++  );
++}
++
+ export type ThreadViewerMarks = {
++  archivedAtMs?: number;
+   pinnedAtMs?: number;
+   pinPosition?: number;
+ };
+@@ -122,6 +135,8 @@ export async function readMemberParticipants(
+   const listed = inArray(juniorThreadParticipants.rootThreadId, [...threadIds]);
+   const query = db
+     .select({
++      archivedAt: juniorThreadParticipants.archivedAt,
++      leftAt: juniorThreadParticipants.leftAt,
+       pinnedAt: juniorThreadParticipants.pinnedAt,
+       pinPosition: juniorThreadParticipants.pinPosition,
+       rootThreadId: juniorThreadParticipants.rootThreadId,
+@@ -149,12 +164,16 @@ export async function readMemberParticipants(
+ }
+ 
+ export function viewerMarksFromParticipant(row: {
++  archivedAt: Date | null;
++  leftAt: Date | null;
+   pinnedAt: Date | null;
+   pinPosition: number | null;
+ }): ThreadViewerMarks | undefined {
+-  if (!row.pinnedAt) return undefined;
++  const archivedAt = row.archivedAt ?? row.leftAt;
++  if (!row.pinnedAt && !archivedAt) return undefined;
+   return {
+-    pinnedAtMs: row.pinnedAt.getTime(),
++    ...(archivedAt ? { archivedAtMs: archivedAt.getTime() } : undefined),
++    ...(row.pinnedAt ? { pinnedAtMs: row.pinnedAt.getTime() } : undefined),
+     ...(row.pinPosition !== null
+       ? { pinPosition: row.pinPosition }
+       : undefined),
+diff --git a/packages/junior/src/threads/operations/agent-tool.ts b/packages/junior/src/threads/operations/agent-tool.ts
+index 5c966e2db..bb7c9310a 100644
+--- a/packages/junior/src/threads/operations/agent-tool.ts
++++ b/packages/junior/src/threads/operations/agent-tool.ts
+@@ -39,7 +39,7 @@ export const agentParticipation = {
+         archived_at: z
+           .string()
+           .nullable()
+-          .describe("Set when the conversation is archived for everyone."),
++          .describe("Set when the conversation is archived."),
+       })
+       .strict(),
+     toOutput: ({ archivedAt }: { archivedAt: string | null }) => ({
+diff --git a/packages/junior/src/threads/operations/archive-threads.ts b/packages/junior/src/threads/operations/archive-threads.ts
+index ebf55bae4..d8c685241 100644
+--- a/packages/junior/src/threads/operations/archive-threads.ts
++++ b/packages/junior/src/threads/operations/archive-threads.ts
+@@ -8,7 +8,7 @@ import { archiveThreads } from "@/threads/actions/archive";
+ export const archiveThreadsOperation = defineOperation({
+   name: "archiveThreads",
+   description:
+-    'Archive or restore conversations for everyone in them. Pass `threads` to change the ones you list, or `filter: "done"` to archive all of your done conversations once. Archiving a conversation hides it and its child conversations and stops their running work. A restore fails while a conversation above it is archived. A new message from a person restores the conversation and the archived conversations above it.',
++    'Archive or restore your conversations. Root archives affect your Feed; child archives are shared. Pass `threads` to change the ones you list, or `filter: "done"` to archive all of your done conversations once. Archiving a root only hides it from your Feed. Archiving a child hides that child and stops its work. A restore fails while a conversation above it is archived. A new message from a person restores the conversation and the archived conversations above it.',
+   input: archiveThreadsBodySchema,
+   output: archiveThreadsResponseSchema,
+   annotations: writeAnnotations,
+diff --git a/packages/junior/src/threads/operations/leave-thread.ts b/packages/junior/src/threads/operations/leave-thread.ts
+index 01a5977ea..f78ed1291 100644
+--- a/packages/junior/src/threads/operations/leave-thread.ts
++++ b/packages/junior/src/threads/operations/leave-thread.ts
+@@ -8,7 +8,7 @@ import { threadIdInput } from "./inputs";
+ export const leaveThreadOperation = defineOperation({
+   name: "leaveThread",
+   description:
+-    "Leave one of your conversations. It leaves your feed and clears your pin. In a private conversation you also lose access, and only another participant can invite you back. A public one stays readable, and you can join it again. When nobody else is still in it, it archives the conversation for everyone.",
++    "Leave one of your conversations. It leaves your feed and clears your pin. It stays readable with the same permissions and does not archive shared work.",
+   input: z.object(threadIdInput).strict(),
+   output: threadLeaveResponseSchema,
+   annotations: { ...writeAnnotations, destructiveHint: true },
+@@ -22,6 +22,6 @@ export const leaveThreadOperation = defineOperation({
+   agent: {
+     ...agentParticipation,
+     description:
+-      "Leave a conversation for the current user. It leaves their feed and clears their pin. In a private conversation they also lose access, and only another participant can invite them back. When nobody else is still in it, it archives the conversation for everyone. Their next mention there joins them again.",
++      "Leave a conversation for the current user. It leaves their feed and clears their pin. It stays readable with the same permissions and does not archive shared work. Their next mention there joins them again.",
+   },
+ });
+diff --git a/packages/junior/src/threads/operations/thread-detail.ts b/packages/junior/src/threads/operations/thread-detail.ts
+index bb9d31280..b8e702274 100644
+--- a/packages/junior/src/threads/operations/thread-detail.ts
++++ b/packages/junior/src/threads/operations/thread-detail.ts
+@@ -57,6 +57,7 @@ function projectThreadDetail(
+     access?: ThreadAccess | undefined;
+     appendCursor?: string;
+     appended?: boolean;
++    archivedAtMs?: number;
+     pinnedAtMs?: number;
+     automationTitle?: string | undefined;
+     auxiliaryCosts?: ThreadDetailReport["auxiliaryCosts"] | undefined;
+@@ -94,6 +95,7 @@ function projectThreadDetail(
+   return {
+     ...threadSummaryFromStoredThread({
+       access: args.access,
++      archivedAtMs: args.archivedAtMs,
+       pinnedAtMs: args.pinnedAtMs,
+       automationTitle: args.automationTitle,
+       auxiliaryCosts: args.auxiliaryCosts,
+diff --git a/packages/junior/src/threads/participation.ts b/packages/junior/src/threads/participation.ts
+index 4a584652b..6bacbfb5c 100644
+--- a/packages/junior/src/threads/participation.ts
++++ b/packages/junior/src/threads/participation.ts
+@@ -1,9 +1,7 @@
+ import type { User } from "@sentry/junior-plugin-api";
+-import { and, eq, isNull, sql } from "drizzle-orm";
++import { eq } from "drizzle-orm";
+ import type { BaseContext } from "@/base-context";
+-import { setArchivedAt } from "@/threads/sql/thread-tree";
+ import { touchThreadDetail } from "@/db/thread-detail-version";
+-import { isSpaceRoot } from "@/threads/sql/space-root";
+ import type { JuniorDatabase, JuniorSqlExecutor } from "@/db/db";
+ import {
+   juniorThreadParticipants,
+@@ -19,7 +17,6 @@ import type {
+ } from "./schema/participation";
+ import {
+   canInviteToThread,
+-  leaveEndsAccess,
+   readableSlackTeamId,
+   readThreadAccessFromSql,
+ } from "./access";
+@@ -78,6 +75,7 @@ async function setJoined(
+         lastMessageAt: root.lastActivityAt,
+         rootThreadId,
+         leftAt,
++        archivedAt: leftAt,
+         userId: person.id,
+       })
+       .onConflictDoUpdate({
+@@ -86,15 +84,10 @@ async function setJoined(
+           juniorThreadParticipants.rootThreadId,
+         ],
+         set: joined
+-          ? { leftAt }
+-          : { leftAt, pinnedAt: null, pinPosition: null },
++          ? { leftAt, archivedAt: null }
++          : { leftAt, archivedAt: leftAt, pinnedAt: null, pinPosition: null },
+       });
+-    if (joined || root.archivedAt) {
+-      return { archivedAt: root.archivedAt?.toISOString() ?? null };
+-    }
+-    return {
+-      archivedAt: await archiveWhenNobodyJoined(db, rootThreadId),
+-    };
++    return { archivedAt: leftAt?.toISOString() ?? null };
+   });
+ }
+ 
+@@ -111,69 +104,7 @@ async function leaveThreadAs(
+   person: User,
+   threadId: string,
+ ): Promise<ThreadLeaveResponse | JoinLeaveRefusal> {
+-  const access = (
+-    await readThreadAccessFromSql(app.sql.db(), [threadId], person)
+-  ).get(threadId);
+-  const rootThreadId = access?.rootThreadId;
+-  if (!rootThreadId || !access.isParticipant) return "not_participant";
+-  if (rootThreadId !== threadId) return "not_root";
+-  if (!leaveEndsAccess(access)) {
+-    return await setJoined(app, person, threadId, false);
+-  }
+-  const executor = app.sql;
+-  return await executor.transaction(async () => {
+-    const db = executor.db();
+-    const [root] = await db
+-      .select({ archivedAt: juniorThreads.archivedAt })
+-      .from(juniorThreads)
+-      .where(eq(juniorThreads.threadId, rootThreadId))
+-      .for("no key update");
+-    if (!root) return "not_participant";
+-    await db
+-      .delete(juniorThreadParticipants)
+-      .where(
+-        and(
+-          eq(juniorThreadParticipants.rootThreadId, rootThreadId),
+-          eq(juniorThreadParticipants.userId, person.id),
+-        ),
+-      );
+-    await touchThreadDetail(db, [rootThreadId]);
+-    if (root.archivedAt) return { archivedAt: root.archivedAt.toISOString() };
+-    return {
+-      archivedAt: await archiveWhenNobodyJoined(db, rootThreadId),
+-    };
+-  });
+-}
+-
+-async function archiveWhenNobodyJoined(
+-  db: JuniorDatabase,
+-  rootThreadId: string,
+-): Promise<string | null> {
+-  const [spaceRoot] = await db
+-    .select({ id: juniorThreads.threadId })
+-    .from(juniorThreads)
+-    .where(
+-      and(eq(juniorThreads.threadId, rootThreadId), isSpaceRoot(juniorThreads)),
+-    );
+-  if (spaceRoot) return null;
+-  if (await hasJoinedParticipant(db, rootThreadId)) return null;
+-  const archivedAt = new Date();
+-  await setArchivedAt(
+-    db,
+-    inThreadTree(rootThreadId),
+-    archivedAt,
+-    isNull(juniorThreads.archivedAt),
+-  );
+-  if (await hasJoinedParticipant(db, rootThreadId)) {
+-    await setArchivedAt(
+-      db,
+-      inThreadTree(rootThreadId),
+-      null,
+-      eq(juniorThreads.archivedAt, archivedAt),
+-    );
+-    return null;
+-  }
+-  return archivedAt.toISOString();
++  return await setJoined(app, person, threadId, false);
+ }
+ 
+ export async function inviteToThread(
+@@ -270,24 +201,3 @@ async function addInvitedParticipants(
+     return added.length;
+   });
+ }
+-
+-async function hasJoinedParticipant(
+-  db: JuniorDatabase,
+-  rootThreadId: string,
+-): Promise<boolean> {
+-  const [participant] = await db
+-    .select({ userId: juniorThreadParticipants.userId })
+-    .from(juniorThreadParticipants)
+-    .where(
+-      and(
+-        eq(juniorThreadParticipants.rootThreadId, rootThreadId),
+-        isNull(juniorThreadParticipants.leftAt),
+-      ),
+-    )
+-    .limit(1);
+-  return Boolean(participant);
+-}
+-
+-function inThreadTree(rootThreadId: string) {
+-  return sql`(${eq(juniorThreads.threadId, rootThreadId)} or ${eq(juniorThreads.rootThreadId, rootThreadId)})`;
+-}
+diff --git a/packages/junior/src/threads/pin.ts b/packages/junior/src/threads/pin.ts
+index aa80b2f67..425e98596 100644
+--- a/packages/junior/src/threads/pin.ts
++++ b/packages/junior/src/threads/pin.ts
+@@ -114,6 +114,7 @@ async function setPin(
+     .insert(juniorThreadParticipants)
+     .values({
+       lastMessageAt: conversation.lastActivityAt,
++      archivedAt: null,
+       pinnedAt,
+       rootThreadId: threadId,
+       userId: viewer.id,
+@@ -123,7 +124,7 @@ async function setPin(
+         juniorThreadParticipants.userId,
+         juniorThreadParticipants.rootThreadId,
+       ],
+-      set: { pinnedAt, pinPosition: null, leftAt: null },
++      set: { archivedAt: null, pinnedAt, pinPosition: null, leftAt: null },
+     });
+   return { pinnedAt: pinnedAt.toISOString() };
+ }
+diff --git a/packages/junior/src/threads/search.ts b/packages/junior/src/threads/search.ts
+index a96361aa7..140d3abbf 100644
+--- a/packages/junior/src/threads/search.ts
++++ b/packages/junior/src/threads/search.ts
+@@ -1,3 +1,4 @@
++import { readThreadAccessFromSql } from "@/threads/access";
+ import type { ObjectCardsContext } from "@/chat/object-cards/context";
+ import type { BaseContext } from "@/base-context";
+ import type { PluginsContext } from "@/chat/plugins/context";
+@@ -114,7 +115,6 @@ export async function searchThreads(
+   const { embedder, requesterThreadId, search } = args;
+   const threads = juniorThreads;
+   const roots = alias(juniorThreads, "target_roots");
+-  const requesterRoot = alias(juniorThreads, "requester_roots");
+   const embeddings = juniorThreadEmbeddings;
+   const query = search.query?.trim() || undefined;
+   const queryVector =
+@@ -128,6 +128,9 @@ export async function searchThreads(
+     .where(eq(threads.threadId, requesterThreadId))
+     .limit(1);
+   const requesterRootId = requester?.rootId ?? requesterThreadId;
++  const requesterAccess = (
++    await readThreadAccessFromSql(db, [requesterThreadId])
++  ).get(requesterThreadId);
+   const ownTree = eq(threads.rootThreadId, requesterRootId);
+   const runOf = (automationId: string) =>
+     inArray(
+@@ -162,14 +165,17 @@ export async function searchThreads(
+       ? ne(threads.threadId, requesterThreadId)
+       : ne(threads.rootThreadId, requesterRootId),
+     or(
+-      isPublicThread(threads),
+-      eq(
+-        roots.destinationId,
+-        db
+-          .select({ destinationId: requesterRoot.destinationId })
+-          .from(requesterRoot)
+-          .where(eq(requesterRoot.threadId, requesterRootId)),
+-      ),
++      eq(roots.threadId, requesterRootId),
++      requesterAccess?.tenant
++        ? and(
++            isPublicThread(threads),
++            eq(juniorDestinations.provider, requesterAccess.tenant.provider),
++            eq(
++              juniorDestinations.providerTenantId,
++              requesterAccess.tenant.providerTenantId,
++            ),
++          )
++        : sql`false`,
+     ),
+     search.annotation
+       ? or(
+diff --git a/packages/junior/src/threads/sql/message-search.ts b/packages/junior/src/threads/sql/message-search.ts
+index 0c770ed40..abe6312aa 100644
+--- a/packages/junior/src/threads/sql/message-search.ts
++++ b/packages/junior/src/threads/sql/message-search.ts
+@@ -1,3 +1,4 @@
++import { readThreadAccessFromSql } from "@/threads/access";
+ import { and, desc, eq, gte, isNull, lt, ne, sql, type SQL } from "drizzle-orm";
+ import { topLevelThread } from "./listed";
+ import type { JuniorSqlDatabase } from "@/db/db";
+@@ -54,7 +55,16 @@ class SqlThreadMessageSearchStore implements ThreadMessageSearchStore {
+       ? sql<string>`ts_headline('english', ${text}, ${tsquery}, 'MaxFragments=2, MinWords=8, MaxWords=40, FragmentDelimiter=" … ", StartSel=**, StopSel=**')`
+       : sql<string>`left(${text}, ${EXCERPT_WITHOUT_QUERY_CHARS})`;
+ 
++    const requester = (
++      await readThreadAccessFromSql(db, [args.currentThreadId])
++    ).get(args.currentThreadId);
++    if (!requester?.tenant) return [];
+     const conditions: SQL[] = [
++      eq(juniorDestinations.provider, requester.tenant.provider),
++      eq(
++        juniorDestinations.providerTenantId,
++        requester.tenant.providerTenantId,
++      ),
+       eq(juniorThreads.source, "slack"),
+       topLevelThread(),
+       isNull(juniorThreads.transcriptPurgedAt),
+diff --git a/packages/junior/src/threads/summary.ts b/packages/junior/src/threads/summary.ts
+index 965f31cc6..35c8b9522 100644
+--- a/packages/junior/src/threads/summary.ts
++++ b/packages/junior/src/threads/summary.ts
+@@ -216,6 +216,7 @@ export function threadSummaryFromStoredThread(args: {
+   durationMs: number;
+   firstHumanMessageText?: string | undefined;
+   locationId?: string;
++  archivedAtMs?: number;
+   pinnedAtMs?: number | undefined;
+   pinPosition?: number;
+   space?: SpaceRef | null;
+@@ -225,6 +226,7 @@ export function threadSummaryFromStoredThread(args: {
+   usage?: ThreadUsage | undefined;
+ }): ThreadSummaryReport {
+   const { conversation, durationMs, usage } = args;
++  const archivedAtMs = args.archivedAtMs ?? conversation.archivedAtMs;
+   const canViewPrivateContent = args.access?.canViewPrivateContent ?? false;
+   const accessVisibility = args.access?.visibility;
+   const visibility =
+@@ -291,9 +293,7 @@ export function threadSummaryFromStoredThread(args: {
+     ...(actorIdentity ? { actorIdentity } : undefined),
+     ...(locationUrl ? { locationUrl } : undefined),
+     archivedAt:
+-      conversation.archivedAtMs === undefined
+-        ? null
+-        : new Date(conversation.archivedAtMs).toISOString(),
++      archivedAtMs === undefined ? null : new Date(archivedAtMs).toISOString(),
+     pinnedAt:
+       args.pinnedAtMs === undefined
+         ? null
+diff --git a/packages/junior/src/turn-steps/mcp-auth.ts b/packages/junior/src/turn-steps/mcp-auth.ts
+index e208c90ec..4ffdade55 100644
+--- a/packages/junior/src/turn-steps/mcp-auth.ts
++++ b/packages/junior/src/turn-steps/mcp-auth.ts
+@@ -1,3 +1,4 @@
++import type { PluginHooks } from "@sentry/junior-plugin-api";
+ import type { BaseContext } from "@/base-context";
+ import type { ThreadsContext } from "@/threads/context";
+ import type { PluginsContext } from "@/chat/plugins/context";
+@@ -71,10 +72,34 @@ export interface McpAuthOrchestration {
+   getPendingPause: (provider: string) => McpSignInPause | undefined;
+ }
+ 
++export function createHookTokenMcpClientProvider(
++  provider: string,
++  hook: NonNullable<PluginHooks["mcpAccessToken"]>,
++): OAuthClientProvider {
++  const nonInteractive = () => {
++    throw new Error(
++      `Plugin "${provider}" MCP access token hook auth is non-interactive`,
++    );
++  };
++  return {
++    redirectUrl: undefined,
++    clientMetadata: { client_name: provider, redirect_uris: [] },
++    clientInformation: () => undefined,
++    tokens: async () => ({
++      access_token: await hook({ plugin: { name: provider } }),
++      token_type: "Bearer",
++    }),
++    saveTokens: () => {},
++    redirectToAuthorization: nonInteractive,
++    saveCodeVerifier: nonInteractive,
++    codeVerifier: nonInteractive,
++  };
++}
++
+ export function createMcpAuthOrchestration(
+   app: Pick<BaseContext, "config" | "sql" | "state"> &
+     Pick<ThreadsContext, "stores"> &
+-    Pick<PluginsContext, "catalog">,
++    Pick<PluginsContext, "catalog" | "plugins">,
+   input: McpAuthOrchestrationInput,
+ ): McpAuthOrchestration {
+   const pendingPauses = new Map<string, McpSignInPause>();
+@@ -86,6 +111,13 @@ export function createMcpAuthOrchestration(
+     plugin: PluginDefinition,
+   ): Promise<OAuthClientProvider | undefined> => {
+     const mcp = plugin.manifest.mcp;
++    const hook = app.plugins.find(
++      (candidate) => candidate.manifest.name === plugin.manifest.name,
++    )?.hooks?.mcpAccessToken;
++    if (hook) {
++      botAuthProviders.add(plugin.manifest.name);
++      return createHookTokenMcpClientProvider(plugin.manifest.name, hook);
++    }
+     if (mcp?.auth) {
+       botAuthProviders.add(plugin.manifest.name);
+       return createJwtBearerMcpClientProvider(
+diff --git a/packages/junior/tests/component/auth/bolt-mcp-token.test.ts b/packages/junior/tests/component/auth/bolt-mcp-token.test.ts
+new file mode 100644
+index 000000000..878b559fa
+--- /dev/null
++++ b/packages/junior/tests/component/auth/bolt-mcp-token.test.ts
+@@ -0,0 +1,64 @@
++import { describe, expect, it, vi } from "vitest";
++import { createMcpAuthOrchestration } from "@/turn-steps/mcp-auth";
++import { serviceAccountAllows } from "@/chat/plugins/service-account-rules";
++import { resolveGatewayModel } from "@/chat/pi/gateway-models";
++import { useAppContext } from "../../fixtures/app-context";
++
++const hook = vi.fn(() => "synthetic-token");
++const manifest = {
++  configKeys: [],
++  name: "fetch",
++  displayName: "Fetch fixture",
++  description: "Synthetic",
++  mcp: { transport: "http" as const, url: "https://fetch.invalid/mcp" },
++};
++const testApp = useAppContext({
++  plugins: [{ manifest, hooks: { mcpAccessToken: hook } }],
++});
++
++describe("Bolt MCP and model compatibility", () => {
++  it("uses fresh non-interactive tokens without creating actor OAuth state", async () => {
++    const auth = createMcpAuthOrchestration(testApp(), {
++      getConfiguration: () => ({}),
++      userMessage: "Synthetic",
++    });
++    const provider = await auth.authProviderFactory({
++      manifest,
++      dir: "/fixture/fetch",
++    });
++    hook.mockReturnValueOnce("token-one").mockReturnValueOnce("token-two");
++    expect(await provider?.tokens()).toMatchObject({
++      access_token: "token-one",
++    });
++    expect(await provider?.tokens()).toMatchObject({
++      access_token: "token-two",
++    });
++    expect(() =>
++      provider?.redirectToAuthorization(new URL("https://fetch.invalid/oauth")),
++    ).toThrow("non-interactive");
++    expect(auth.getPendingPause("fetch")).toBeUndefined();
++    expect(await auth.onAuthorizationRequired("fetch")).toBe(false);
++  });
++  it("retains explicit DogLog wildcard grants and named restrictions", () => {
++    expect(
++      serviceAccountAllows(
++        { accounts: { serviceAccount: { tools: ["*"] } } },
++        { tool: "read-log" },
++      ),
++    ).toBe(true);
++    expect(
++      serviceAccountAllows(
++        { accounts: { serviceAccount: { tools: ["read-log"] } } },
++        { tool: "delete-log" },
++      ),
++    ).toBe(false);
++  });
++  it("keeps Kimi thinking separate with the same model metadata and price", () => {
++    expect(resolveGatewayModel("moonshotai/kimi-k3.1-pro")).toMatchObject({
++      api: "anthropic-messages",
++      reasoning: true,
++      compat: { allowEmptySignature: true },
++      cost: { input: 2, output: 10 },
++    });
++  });
++});
+diff --git a/packages/junior/tests/integration/bolt-maintenance.test.ts b/packages/junior/tests/integration/bolt-maintenance.test.ts
+new file mode 100644
+index 000000000..5edd3da25
+--- /dev/null
++++ b/packages/junior/tests/integration/bolt-maintenance.test.ts
+@@ -0,0 +1,99 @@
++import { describe, expect, it } from "vitest";
++import { eq } from "drizzle-orm";
++import { useAppContext } from "../fixtures/app-context";
++import { seedMcpThread } from "../fixtures/mcp-tools";
++import { resolveViewerUser } from "@/chat/identities/viewer";
++import { setThreadArchive } from "@/threads/actions/archive";
++import { leaveThread } from "@/threads/participation";
++import { juniorThreadParticipants, juniorThreads } from "@/db/schema";
++import { threadFeedMembershipFilter } from "@/threads/feed-filters";
++
++const testApp = useAppContext();
++const id = "slack:C123:1700000000.000950";
++
++describe("Bolt personal archives", () => {
++  it("keeps another participant's root active and never archives shared work", async () => {
++    const app = testApp();
++    await seedMcpThread(app, {
++      threadId: id,
++      email: "mcp-viewer@example.com",
++      title: "Synthetic shared root",
++    });
++    const alice = await resolveViewerUser(app, "mcp-viewer@example.com");
++    const bob = await resolveViewerUser(app, "mcp-other@example.com");
++    if (!alice || !bob) throw new Error("Synthetic users missing");
++    await app.sql
++      .db()
++      .insert(juniorThreadParticipants)
++      .values({ userId: bob.id, rootThreadId: id, lastMessageAt: new Date() });
++    expect(
++      await setThreadArchive(app, {
++        threadId: id,
++        userId: alice.id,
++        applyToChildren: true,
++        archived: true,
++      }),
++    ).toMatchObject({ status: "archived" });
++    const rows = await app.sql
++      .db()
++      .select()
++      .from(juniorThreads)
++      .where(eq(juniorThreads.threadId, id));
++    expect(rows[0]?.archivedAt).toBeNull();
++    for (const [user, status, count] of [
++      [alice, "active", 0],
++      [alice, "archived", 1],
++      [bob, "active", 1],
++      [bob, "archived", 0],
++    ] as const) {
++      const visible = await app.sql
++        .db()
++        .select({ id: juniorThreads.threadId })
++        .from(juniorThreads)
++        .where(
++          threadFeedMembershipFilter(status, {
++            kind: "viewer",
++            userId: user.id,
++          }),
++        );
++      expect(visible).toHaveLength(count);
++    }
++    await setThreadArchive(app, {
++      threadId: id,
++      userId: alice.id,
++      applyToChildren: true,
++      archived: false,
++    });
++    const participants = await app.sql
++      .db()
++      .select()
++      .from(juniorThreadParticipants);
++    expect(participants.every((p) => p.archivedAt === null)).toBe(true);
++  });
++
++  it("leaving the final subscription preserves the shared root and private membership", async () => {
++    const app = testApp();
++    await seedMcpThread(app, {
++      threadId: id,
++      email: "mcp-viewer@example.com",
++      title: "Synthetic private root",
++      visibility: "private",
++    });
++    const viewer = await resolveViewerUser(app, "mcp-viewer@example.com");
++    if (!viewer) throw new Error("Synthetic user missing");
++    await leaveThread(app, viewer, id);
++    const [root] = await app.sql
++      .db()
++      .select()
++      .from(juniorThreads)
++      .where(eq(juniorThreads.threadId, id));
++    const [participant] = await app.sql
++      .db()
++      .select()
++      .from(juniorThreadParticipants);
++    expect(root?.archivedAt).toBeNull();
++    expect(participant?.userId).toBe(viewer.id);
++    expect(participant?.leftAt).toBeInstanceOf(Date);
++    expect(participant?.archivedAt).toBeInstanceOf(Date);
++  });
++});

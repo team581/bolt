@@ -9,8 +9,8 @@
 		"nitro.config.ts",
 		"plugins.ts",
 		"server.ts",
-		"test/fixtures/junior-rollout/rollout.ts",
-		"test/fixtures/junior-rollout/agent-entry.ts",
+		"test/fixtures/junior-rollout/seed-previous.ts",
+		"test/fixtures/junior-rollout/forward.ts",
 	],
 	// Dependencies used without a direct static import:
 	// - h3: Nitro's HTTP engine, bundled at runtime and pinned via traceDeps in nitro.config.ts

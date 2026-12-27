@@ -16,7 +16,7 @@ function checkMembershipRoute(username: string): void {
 export function createAddStudentTool() {
 	return definePluginTool({
 		description: "Add a GitHub user to Team 581's Students team.",
-		approvalMode: "review",
+		approvalMode: "approve",
 		annotations: {
 			destructiveHint: false,
 			idempotentHint: true,
@@ -56,7 +56,7 @@ export function createAddStudentTool() {
 export function createRemoveStudentTool() {
 	return definePluginTool({
 		description: "Remove a GitHub user from Team 581's Students team.",
-		approvalMode: "review",
+		approvalMode: "approve",
 		annotations: {
 			destructiveHint: true,
 			idempotentHint: true,

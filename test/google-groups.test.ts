@@ -47,7 +47,11 @@ const memberships = api.groups.memberships;
 
 async function execute(tool: PluginToolDefinition, input: unknown, signal?: AbortSignal) {
 	if (!tool.execute || !tool.prepareArguments) throw new Error("Group tool is not executable");
-	return await tool.execute(tool.prepareArguments(input), { signal });
+	return await tool.execute(
+		tool.prepareArguments(input),
+		{ signal },
+		{} as Parameters<NonNullable<typeof tool.execute>>[2],
+	);
 }
 
 function apiError(status: number) {
