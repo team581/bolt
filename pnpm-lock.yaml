@@ -267,8 +267,8 @@ importers:
         specifier: 4.7.10
         version: 4.7.10
       hono:
-        specifier: 4.13.28
-        version: 4.13.28
+        specifier: 5.0.7
+        version: 5.0.7
       nitro:
         specifier: 3.0.260522-beta
         version: 3.0.260522-beta(@vercel/queue@0.2.1)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(drizzle-orm@1.0.0-rc.6(@neondatabase/serverless@1.1.0)(@opentelemetry/api@1.9.1)(@sinclair/typebox@0.34.52)(pg@8.23.0)(zod@4.6.7))(jiti@2.7.0)
@@ -3558,6 +3558,10 @@ packages:
   hono@4.13.28:
     resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
     engines: {node: '>=16.9.0'}
+
+  hono@5.0.7:
+    resolution: {integrity: sha512-YZ0M/t5liB3gN9ik2qzVucEixBVRT/Yv3RL4WrQH+LHD1Bkxk3GKaHJ+eAj+4LtLq+2rA1Ce2tsaO2pNW3e5nQ==}
+    engines: {node: '>=22.12.0'}
 
   hookable@6.1.1:
     resolution: {integrity: sha512-U9LYDy1CwhMCnprUfeAZWZGByVbhd54hwepegYTK7Pi5NvqEj63ifz5z+xukznehT7i6NIZRu89Ay1AZmRsLEQ==}
@@ -8114,6 +8118,8 @@ snapshots:
   he@1.2.0: {}
 
   hono@4.13.28: {}
+
+  hono@5.0.7: {}
 
   hookable@6.1.1: {}
 
